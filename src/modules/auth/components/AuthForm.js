@@ -66,7 +66,7 @@ export default function AuthForm({ mode, redirectTo = "/dashboard", initialError
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 [@media(max-height:640px)]:gap-3">
       {message && <Alert>{message}</Alert>}
 
       <GithubButton href={githubLoginHref(redirectTo)} />
@@ -187,7 +187,7 @@ function PasswordField({ autoComplete, value, onChange, errors, showRule }) {
           name="password"
           type={visible ? "text" : "password"}
           autoComplete={autoComplete}
-          placeholder={showRule ? `At least ${MIN_PASSWORD} characters` : "Your password"}
+          placeholder={showRule ? "Create a password" : "Your password"}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={hasError}

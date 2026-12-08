@@ -9,7 +9,7 @@ export default function AuthLayout({ children }) {
     <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <AuthShowcase />
 
-      <div className="flex min-h-dvh flex-col bg-surface">
+      <div className="flex min-h-dvh flex-col bg-surface dark:bg-background">
         <header className="flex h-16 shrink-0 items-center justify-between gap-4 px-5 sm:px-8 lg:justify-end">
           {/* On big screens the name is on the left panel instead */}
           <Logo className="lg:hidden" />

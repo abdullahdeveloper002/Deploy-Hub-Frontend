@@ -79,7 +79,7 @@ export default function DashboardShell({ user, github, projects: initialProjects
     { id: "logout", group: "Account", label: "Log out", icon: <LogOut />, onSelect: logout },
   ];
 
-  const sidebarProps = { github, projects, pathname };
+  const sidebarProps = { projects, pathname };
 
   return (
     <div className="flex flex-1">

@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, LayoutGrid, LogOut, Plus, Rocket, Settings, X } from "lucide-react";
+import { LayoutGrid, LogOut, Plus, Rocket, Settings, X } from "lucide-react";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
-import { githubConnectHref } from "@/modules/github/lib/github";
-import GithubIcon from "@/shared/components/GithubIcon";
 import Logo from "@/shared/components/Logo";
 import { IconButton, buttonStyles } from "@/shared/components/ui/button";
 
@@ -45,12 +43,11 @@ function RowIcon({ active = false, children }) {
   );
 }
 
-// The sidebar: brand, "New project", the pages grouped by section, and at the
-// bottom a box with the GitHub connection and Log out. (Your profile is at the
-// top right of the header.) It is always black: the shell gives it the `dark`
+// The sidebar: brand, "New project", the pages grouped by section, and Log out
+// at the bottom. (Your profile is at the top right of the header.) It is always black: the shell gives it the `dark`
 // class, so the usual color classes here resolve to their dark values.
 // Also used inside the phone navigation drawer (`onClose` shows the X).
-export default function Sidebar({ github, projects, pathname, onNavigate, onClose }) {
+export default function Sidebar({ projects, pathname, onNavigate, onClose }) {
   const { logout, loggingOut } = useLogout();
   const buildingCount = projects.filter((p) => p.latestDeployment?.isActive).length;
 
@@ -121,56 +118,19 @@ export default function Sidebar({ github, projects, pathname, onNavigate, onClos
         </nav>
       </div>
 
-      <div className="p-3">
-        <div className="flex flex-col gap-1 rounded-lg border border-border p-1.5">
-          <GithubStatus github={github} pathname={pathname} onNavigate={onNavigate} />
-          <button
-            type="button"
-            onClick={logout}
-            disabled={loggingOut}
-            className={`${ROW} text-fg-muted hover:bg-muted hover:text-danger disabled:opacity-60`}
-          >
-            <RowIcon>
-              <LogOut />
-            </RowIcon>
-            {loggingOut ? "Logging out…" : "Log out"}
-          </button>
-        </div>
+      <div className="border-t border-border px-4 py-3">
+        <button
+          type="button"
+          onClick={logout}
+          disabled={loggingOut}
+          className={`${ROW} text-fg-muted hover:bg-muted hover:text-danger disabled:opacity-60`}
+        >
+          <RowIcon>
+            <LogOut />
+          </RowIcon>
+          {loggingOut ? "Logging out…" : "Log out"}
+        </button>
       </div>
     </div>
-  );
-}
-
-// Whether GitHub is connected, just above Log out. Hidden when GitHub login
-// isn't set up on the server at all.
-function GithubStatus({ github, pathname, onNavigate }) {
-  if (!github.configured) return null;
-  const row = `${ROW} text-fg-muted hover:bg-muted hover:text-foreground`;
-
-  if (github.connected) {
-    return (
-      <Link href="/dashboard/settings#login-methods" onClick={onNavigate} className={row}>
-        <RowIcon>
-          <GithubIcon />
-        </RowIcon>
-        <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate font-medium text-foreground">{github.login}</span>
-          <span className="mt-0.5 flex items-center gap-1.5 text-xs text-fg-subtle">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
-            Connected
-          </span>
-        </span>
-      </Link>
-    );
-  }
-  return (
-    // A full page load: connecting leaves for github.com.
-    <a href={githubConnectHref(pathname)} className={row}>
-      <RowIcon>
-        <GithubIcon />
-      </RowIcon>
-      <span className="flex-1">Connect GitHub</span>
-      <ArrowUpRight className="size-3.5 text-fg-subtle" />
-    </a>
   );
 }
