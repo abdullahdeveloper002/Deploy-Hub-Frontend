@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ExternalLink, FolderPlus, Rocket } from "lucide-react";
+import { ArrowRight, ExternalLink, FolderPlus, GitBranch, Rocket } from "lucide-react";
 import { useState } from "react";
 import GithubErrorAlert from "@/modules/github/components/GithubErrorAlert";
 import PrivateIcon from "@/modules/github/components/PrivateIcon";
 import FolderPicker from "@/modules/projects/components/FolderPicker";
+import ProjectAvatar from "@/modules/projects/components/ProjectAvatar";
+import CommandSearch from "@/shared/components/CommandSearch";
 import Alert from "@/shared/components/ui/alert";
 import Avatar from "@/shared/components/ui/avatar";
+import Badge from "@/shared/components/ui/badge";
 import { Button, IconButton, buttonStyles } from "@/shared/components/ui/button";
 import { Card, CardFooter } from "@/shared/components/ui/card";
 import { SearchInput } from "@/shared/components/ui/input";
@@ -26,8 +29,10 @@ import { apiRequest } from "@/shared/lib/api-client";
 // effects twice to catch bugs.)
 //
 // `limit`: show only the newest few until you search. `returnTo`: the page to
-// come back to after reconnecting GitHub.
-export default function RepoList({ repos, projects, error, limit, returnTo = "/dashboard/new" }) {
+// come back to after reconnecting GitHub. `detailed`: the Overview look, with a
+// repository count and two-line rows (name, then owner and the branch that
+// gets deployed).
+export default function RepoList({ repos, projects, error, limit, returnTo = "/dashboard/new", detailed = false }) {
   const router = useRouter();
   // repo id → its project ids, newest first
   const imported = {};
@@ -79,17 +84,43 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
   const hidden = matches.length - visible.length;
 
   return (
-    <Card>
-      <div className="flex min-h-[4.5rem] flex-col gap-3 border-b border-border px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="min-w-0 text-base font-semibold text-foreground">Import a repository</h2>
-        <SearchInput
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search repositories…"
-          aria-label="Search repositories"
-          disabled={!repos}
-          className="sm:w-72"
-        />
+    // The Overview search menu has to hang below the card, so the card can't
+    // clip it there; the bottom corners are rounded on the contents instead.
+    <Card
+      className={
+        detailed
+          ? "overflow-visible! [&>*:last-child]:rounded-b-lg [&>ul:last-child>li:last-child>div]:rounded-b-lg"
+          : ""
+      }
+    >
+      <div
+        className={`flex min-h-[4.5rem] gap-3 border-b border-border px-6 py-4 ${
+          detailed ? "flex-wrap items-center justify-between" : "flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+        }`}
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          <h2 className="min-w-0 text-base font-semibold text-foreground">Import a repository</h2>
+          {detailed && repos && <Badge>{repos.length}</Badge>}
+        </div>
+        {detailed ? (
+          <CommandSearch
+            value={query}
+            onChange={setQuery}
+            placeholder="Search repositories and pages…"
+            label="Search repositories, pages and actions"
+            disabled={!repos && !error}
+            openClassName="sm:w-80"
+          />
+        ) : (
+          <SearchInput
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search repositories…"
+            aria-label="Search repositories"
+            disabled={!repos}
+            className="sm:w-72"
+          />
+        )}
       </div>
 
       {importError && <Alert className="mx-6 mt-4">{importError}</Alert>}
@@ -102,9 +133,10 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
         <ul aria-label="Loading repositories" className="divide-y divide-border">
           {[0, 1, 2].map((i) => (
             <li key={i} className="flex items-center gap-4 px-6 py-4">
-              <Skeleton className="size-10" />
+              <Skeleton className={detailed ? "size-11" : "size-10"} />
               <div className="flex-1">
                 <Skeleton className="h-3.5 w-48 max-w-full" />
+                {detailed && <Skeleton className="mt-2 h-3 w-32 max-w-full" />}
               </div>
               <Skeleton className="h-8 w-20" />
             </li>
@@ -117,19 +149,31 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
             : `No repositories match “${query.trim()}”.`}
         </p>
       ) : (
-        <ul className="divide-y divide-border">
+        // @container: rows adapt to the list's own width, which is narrow beside the Git account card.
+        <ul className="@container divide-y divide-border">
           {visible.map((repo) => {
             const projectIds = imported[repo.id] ?? [];
             const busy = importing !== null || checking !== null;
             return (
               <li key={repo.id}>
                 <div className="flex items-center gap-4 px-6 py-4 transition-colors hover:bg-muted/50">
-                  <Avatar name={repo.owner.login} src={repo.owner.avatarUrl} size="size-10 text-sm" />
+                  {detailed ? (
+                    // The same letter circle the repo gets once it is a project.
+                    <ProjectAvatar name={repo.name} />
+                  ) : (
+                    <Avatar name={repo.owner.login} src={repo.owner.avatarUrl} size="size-10 text-sm" />
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-center gap-1.5 text-sm">
-                      <span className="shrink-0 text-fg-muted max-sm:hidden">{repo.owner.login}</span>
-                      <span className="text-fg-faint max-sm:hidden">/</span>
-                      <span className="truncate font-medium text-foreground">{repo.name}</span>
+                      {!detailed && (
+                        <>
+                          <span className="shrink-0 text-fg-muted @max-md:hidden">{repo.owner.login}</span>
+                          <span className="text-fg-faint @max-md:hidden">/</span>
+                        </>
+                      )}
+                      <span className={`truncate font-medium text-foreground ${detailed ? "text-[15px]" : ""}`}>
+                        {repo.name}
+                      </span>
                       {repo.private && <PrivateIcon className="text-fg-muted" />}
                       <a
                         href={repo.htmlUrl}
@@ -142,6 +186,16 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
                         <span className="sr-only">Open {repo.fullName} on GitHub</span>
                       </a>
                     </div>
+                    {detailed && (
+                      <div className="flex min-w-0 items-center gap-3 text-xs text-fg-subtle">
+                        {/* Phones: only the branch, so neither gets cut to a few letters. */}
+                        <span className="truncate max-sm:hidden">{repo.owner.login}</span>
+                        <span className="flex min-w-0 items-center gap-1" title="Branch that gets deployed">
+                          <GitBranch className="size-3" />
+                          <code className="truncate">{repo.defaultBranch}</code>
+                        </span>
+                      </div>
+                    )}
                   </div>
                   {projectIds.length > 0 ? (
                     <div className="flex shrink-0 items-center gap-1">
@@ -160,8 +214,9 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
                     </div>
                   ) : (
                     <Button
-                      variant="soft"
-                      size="sm"
+                      // On Overview a lone repository is the one thing to do, so its button is solid.
+                      variant={detailed && visible.length === 1 ? "primary" : "soft"}
+                      size={detailed ? "md" : "sm"}
                       onClick={() => start(repo)}
                       disabled={busy}
                       aria-label={`Deploy ${repo.fullName}`}

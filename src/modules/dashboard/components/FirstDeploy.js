@@ -7,7 +7,7 @@ import { getGithubRepos } from "@/modules/github/lib/github.server";
 // What the Overview page shows under the numbers before the first project:
 // the next step itself (pick a repository, or connect GitHub).
 export default function FirstDeploy({ github }) {
-  const list = { projects: [], limit: 5, returnTo: "/dashboard" };
+  const list = { projects: [], limit: 5, returnTo: "/dashboard", detailed: true };
 
   if (!github.connected) {
     return (

@@ -32,7 +32,7 @@ export default async function Home() {
             </a>
 
             <h1
-              className="mt-7 max-w-4xl text-5xl font-semibold tracking-tighter text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
+              className="mt-7 max-w-4xl text-[2.75rem] leading-none font-semibold text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "60ms" }}
             >
               Push your code.

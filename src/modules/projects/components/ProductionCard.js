@@ -1,8 +1,9 @@
-import { Clock, Folder, Globe, Layers, RotateCw } from "lucide-react";
+import { Clock, Folder, Globe, RotateCw } from "lucide-react";
 import { queueMessage } from "@/modules/projects/components/BuildLogs";
 import CommitInfo from "@/modules/projects/components/CommitInfo";
 import { StatusBadge } from "@/modules/projects/components/DeploymentStatus";
 import { folderLabel } from "@/modules/projects/components/FolderPicker";
+import FrameworkIcon from "@/shared/components/FrameworkIcon";
 import { Card, CardBody, CardHeader } from "@/shared/components/ui/card";
 import { displayUrl, duration, timeAgo } from "@/shared/lib/format";
 
@@ -49,13 +50,13 @@ export default function ProductionCard({ project, current, latest }) {
             {project.rootDirectory && (
               <span className="mt-1.5 inline-flex min-w-0 items-center gap-1.5 text-sm text-fg-muted">
                 <Folder className="text-fg-subtle" />
-                <span className="truncate font-mono text-xs text-foreground">{folderLabel(project.rootDirectory)}</span>
+                <code className="truncate text-foreground">{folderLabel(project.rootDirectory)}</code>
               </span>
             )}
           </Info>
           <Info label="Framework">
             <span className="inline-flex items-center gap-1.5">
-              <Layers className="text-fg-subtle" />
+              <FrameworkIcon name={shown?.framework} className="size-4" />
               {shown?.framework ?? "Detected during build"}
             </span>
           </Info>

@@ -6,6 +6,7 @@ import Alert from "@/shared/components/ui/alert";
 import Badge from "@/shared/components/ui/badge";
 import { Button, IconButton } from "@/shared/components/ui/button";
 import { Card, CardBody, CardFooter, CardHeader } from "@/shared/components/ui/card";
+import Code from "@/shared/components/ui/code";
 import CopyButton from "@/shared/components/ui/copy-button";
 import { SearchInput, inputStyles } from "@/shared/components/ui/input";
 import { EmptyState } from "@/shared/components/ui/layout";
@@ -75,11 +76,18 @@ export default function EnvVarsCard({
   if (stored === null) {
     return (
       <Card>
-        <CardHeader title="Environment variables" description="Settings your build can read, like API_URL." />
+        <CardHeader
+          title="Environment variables"
+          description={
+            <>
+              Settings your build can read, like <Code>API_URL</Code>.
+            </>
+          }
+        />
         <CardBody>
           <Alert tone="warning">
-            Environment variables are stored encrypted, so they need <code className="font-mono">TOKEN_ENCRYPTION_KEY</code>{" "}
-            in <code className="font-mono">backend/.env</code>. Add it, restart the backend, then reload this page.
+            Environment variables are stored encrypted, so they need <Code>TOKEN_ENCRYPTION_KEY</Code> in{" "}
+            <Code>backend/.env</Code>. Add it, restart the backend, then reload this page.
           </Alert>
         </CardBody>
       </Card>
@@ -162,10 +170,10 @@ export default function EnvVarsCard({
               <ClipboardPaste className="text-fg-subtle" />
               Found {pasted.length} variables in what you pasted
             </p>
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="flex flex-wrap gap-1.5 text-sm">
               {pasted.map((v) => (
                 <li key={v.key}>
-                  <code className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs text-foreground">
+                  <code className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-foreground">
                     {v.key}
                   </code>
                 </li>
@@ -256,7 +264,11 @@ export default function EnvVarsCard({
           <EmptyState
             icon={<KeyRound />}
             title="No environment variables yet"
-            description="Tip: paste a .env file into Name to add them all."
+            description={
+              <>
+                Tip: paste a <Code>.env</Code> file into Name to add them all.
+              </>
+            }
             className="py-10"
           />
         ) : (
@@ -288,9 +300,18 @@ export default function EnvVarsCard({
           </div>
         )}
       </CardBody>
-      <CardFooter className="block text-xs leading-relaxed">
-        Anything your site&apos;s code reads{publicPrefix ? ` (names starting with ${publicPrefix})` : ""} is public.
-        Don&apos;t put secrets there.
+      <CardFooter className="text-xs leading-relaxed">
+        {/* One <p>: the footer is a flex row, which would pull the sentence apart around <Code>. */}
+        <p>
+          Anything your site&apos;s code reads
+          {publicPrefix && (
+            <>
+              {" "}
+              (names starting with <Code>{publicPrefix}</Code>)
+            </>
+          )}{" "}
+          is public. Don&apos;t put secrets there.
+        </p>
       </CardFooter>
     </Card>
   );
@@ -309,9 +330,9 @@ function VariableRow({ variable, isPublic, busy, onSave, onDelete }) {
   }
 
   return (
-    <li className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
+    <li className="flex flex-col gap-2 px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-4">
       <div className="flex min-w-0 items-center gap-2 sm:w-64 sm:shrink-0">
-        <code className="truncate font-mono text-sm font-medium text-foreground">{variable.key}</code>
+        <code className="truncate font-medium text-foreground">{variable.key}</code>
         {isPublic && (
           <span title="Your site's code can read this one, so it ends up in files anyone can download.">
             <Badge tone="warning">
@@ -358,9 +379,9 @@ function VariableRow({ variable, isPublic, busy, onSave, onDelete }) {
       ) : (
         <>
           <div className="flex min-w-0 flex-1 items-center gap-1">
-            <span className="min-w-0 flex-1 truncate font-mono text-sm text-fg-muted">
+            <code className="min-w-0 flex-1 truncate text-fg-muted">
               {revealed ? variable.value || <em className="not-italic text-fg-faint">(empty)</em> : "••••••••••••"}
-            </span>
+            </code>
             <IconButton
               label={revealed ? `Hide ${variable.key}` : `Show ${variable.key}`}
               onClick={() => setRevealed((r) => !r)}

@@ -10,9 +10,9 @@ export default function DashboardLoading() {
         <Skeleton className="h-8 w-40" />
       </Container>
       <Container className="flex flex-col gap-6 py-6">
-        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="grid gap-3 md:grid-cols-3 md:gap-4">
           {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-[142px] rounded-lg" />
+            <Skeleton key={i} className="h-[124px] rounded-lg" />
           ))}
         </div>
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] 2xl:grid-cols-[minmax(0,1fr)_380px]">

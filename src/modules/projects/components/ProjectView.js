@@ -173,7 +173,7 @@ export default function ProjectView({
           >
             <GithubIcon className="size-3.5" />
             {project.repoFullName}
-            {project.rootDirectory && <span className="font-mono text-xs">{folderLabel(project.rootDirectory)}</span>}
+            {project.rootDirectory && <code>{folderLabel(project.rootDirectory)}</code>}
           </a>
         }
         actions={

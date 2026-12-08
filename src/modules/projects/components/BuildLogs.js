@@ -58,7 +58,7 @@ export default function BuildLogs({ build }) {
           ref={logRef}
           tabIndex={0}
           aria-label="Build log"
-          className="max-h-96 min-h-32 overflow-auto rounded-md border border-border bg-background p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words text-fg-muted"
+          className="max-h-96 min-h-32 overflow-auto rounded-md border border-border bg-background p-4 font-mono text-xs leading-6 whitespace-pre-wrap break-words text-fg-muted"
         >
           {log ||
             (status === "queued" ? (

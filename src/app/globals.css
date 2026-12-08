@@ -25,9 +25,15 @@
   pills (rounded-full); icons, avatars and step markers are circles; boxes
   inside a card use rounded-md, cards and menus rounded-lg, dialogs rounded-xl.
 
-  Type: two fonts only. Outfit (font-display) for headings and big numbers,
-  Inter (font-sans) for everything else. Code uses the computer's own
-  monospace font, so no third font is downloaded.
+  Type: the same fonts everywhere.
+  Playfair Display (font-heading)  headings (h1-h3 get it by themselves) and
+                                   the "Deploy Hub" name
+  Poppins (font-sans)              all other text and numbers
+  JetBrains Mono (font-mono)       anything you could type or copy: commands,
+                                   logs, file and folder names, IDs, commit
+                                   hashes, branch and variable names
+  Write those as <code> (or <Code> from ui/code inside a sentence) and don't
+  give them their own text size: they follow the text around them.
 */
 :root {
   --background: #fafafa;
@@ -95,8 +101,9 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-ring: var(--ring);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-outfit);
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 /* Entrance animations for menus, the search dialog, and the mobile navigation drawer. */
@@ -106,8 +113,6 @@
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.25rem;
-
-  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
 
   --animate-dialog-in: dialog-in 140ms ease-out;
   --animate-drawer-in: drawer-in 220ms cubic-bezier(0.32, 0.72, 0, 1);
@@ -147,12 +152,27 @@
     color: var(--foreground);
   }
 
-  /* Every heading uses the display font. */
+  /* Headings: Playfair, a little tighter, with numbers level with the capitals. */
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
+    @apply font-heading;
     letter-spacing: -0.01em;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Code looks the same everywhere: a touch smaller than the text around it,
+     and symbols are never joined up, so what you see is what you type. */
+  code {
+    font-size: 0.925em;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp,
+  .font-mono {
+    font-variant-ligatures: none;
   }
 
   /* One focus ring for every link, button and control (keyboard focus only). */

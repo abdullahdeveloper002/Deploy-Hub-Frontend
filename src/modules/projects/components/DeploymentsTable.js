@@ -119,7 +119,7 @@ export default function DeploymentsTable({ deployments, initialStatus }) {
                             {d.projectName}
                           </Link>
                           <div className="mt-0.5 flex items-center gap-2 text-xs text-fg-subtle">
-                            <code className="font-mono">{d.id.slice(0, 8)}</code>
+                            <code>{d.id.slice(0, 8)}</code>
                             {d.isCurrent && <Badge tone="brand">Current</Badge>}
                           </div>
                         </div>
@@ -137,8 +137,13 @@ export default function DeploymentsTable({ deployments, initialStatus }) {
                       </div>
                       <div className="mt-0.5 flex items-center gap-1.5 text-xs text-fg-subtle">
                         <GitBranch className="size-3.5" />
-                        {d.branch}
-                        {d.commitSha && <code className="font-mono">· {d.commitSha.slice(0, 7)}</code>}
+                        <code>{d.branch}</code>
+                        {d.commitSha && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <code>{d.commitSha.slice(0, 7)}</code>
+                          </>
+                        )}
                       </div>
                     </td>
                     <td className="hidden px-5 py-3 text-right text-fg-subtle sm:table-cell" suppressHydrationWarning>

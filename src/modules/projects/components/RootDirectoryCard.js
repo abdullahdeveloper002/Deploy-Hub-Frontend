@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import Alert from "@/shared/components/ui/alert";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardBody, CardFooter, CardHeader } from "@/shared/components/ui/card";
+import Code from "@/shared/components/ui/code";
 import { inputStyles } from "@/shared/components/ui/input";
 import { apiRequest } from "@/shared/lib/api-client";
 
@@ -70,7 +71,7 @@ export default function RootDirectoryCard({ project, onSaved, onRedeploy, redepl
           {saved && (
             <Alert tone="info">
               Saved. The next deployment builds from{" "}
-              <code className="font-mono text-foreground">/{project.rootDirectory}</code>.{" "}
+              <Code wrap>/{project.rootDirectory}</Code>.{" "}
               <button
                 type="button"
                 onClick={onRedeploy}

@@ -34,7 +34,7 @@ export default function AuthShowcase() {
       {/* Decoration only, so screen readers skip it */}
       <div aria-hidden="true" className="relative flex min-h-0 flex-1 items-center justify-center px-8 pb-8">
         <div className="w-full max-w-md">
-          <p className="font-display text-3xl font-semibold leading-tight tracking-tight xl:text-4xl">
+          <p className="font-heading text-3xl font-semibold leading-tight xl:text-4xl">
             Push your code.
             <br />
             <span className="text-fg-muted">Get a live URL.</span>
@@ -73,7 +73,7 @@ function DeploymentPreview() {
           <p className="truncate font-medium text-foreground">my-portfolio</p>
           <p className="mt-1 flex items-center gap-1.5 text-xs text-fg-subtle">
             <GitBranch className="size-3" />
-            main
+            <code>main</code>
           </p>
         </div>
         <Badge tone="success">
@@ -82,7 +82,7 @@ function DeploymentPreview() {
         </Badge>
       </div>
 
-      <ol className="space-y-2.5 px-5 py-4 font-mono text-xs">
+      <ol className="space-y-2.5 px-5 py-4 text-xs">
         {STEPS.map((step, i) => (
           <li
             key={step.label}
@@ -91,7 +91,7 @@ function DeploymentPreview() {
           >
             <CircleCheck className="size-3.5 text-success" />
             <span className="flex-1 text-fg-muted">{step.label}</span>
-            <span className="text-fg-subtle">{step.time}</span>
+            <span className="tabular-nums text-fg-subtle">{step.time}</span>
           </li>
         ))}
       </ol>

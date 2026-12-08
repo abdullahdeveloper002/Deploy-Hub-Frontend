@@ -52,8 +52,12 @@ export default function RecentActivity({ deployments, limit = 6 }) {
                   {VERBS[d.status] ?? "was updated"}
                 </p>
                 <p className="mt-0.5 truncate text-xs text-fg-subtle">
-                  {d.commitSha && <code className="mr-1.5 font-mono">{d.commitSha.slice(0, 7)}</code>}
-                  {d.commitMessage ?? `on ${d.branch}`}
+                  {d.commitSha && <code className="mr-1.5">{d.commitSha.slice(0, 7)}</code>}
+                  {d.commitMessage ?? (
+                    <>
+                      on <code>{d.branch}</code>
+                    </>
+                  )}
                 </p>
               </div>
               <time dateTime={new Date(d.createdAt).toISOString()} className="shrink-0 pt-0.5 text-xs text-fg-subtle">

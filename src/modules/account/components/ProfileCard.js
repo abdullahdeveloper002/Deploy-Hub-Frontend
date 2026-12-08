@@ -8,7 +8,7 @@ export default function ProfileCard({ user }) {
     <SettingsSection id="profile" title="Profile">
       <div className="flex items-center gap-4 px-6 py-5">
         <Avatar name={user.name} src={user.avatarUrl} size="size-14 text-base" />
-        <p className="min-w-0 truncate text-lg font-semibold tracking-tight text-foreground">{user.name}</p>
+        <p className="min-w-0 truncate font-heading text-lg font-semibold text-foreground">{user.name}</p>
       </div>
 
       <dl className="divide-y divide-border border-t border-border text-sm">
@@ -24,7 +24,7 @@ function DetailRow({ label, value, copyLabel, mono = false }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-6 py-3 sm:grid-cols-[140px_minmax(0,1fr)_auto]">
       <dt className="col-span-2 text-fg-muted sm:col-span-1">{label}</dt>
-      <dd className={`truncate text-foreground ${mono ? "font-mono text-xs" : ""}`}>{value}</dd>
+      <dd className="truncate text-foreground">{mono ? <code>{value}</code> : value}</dd>
       <dd>
         <CopyButton value={value} label={copyLabel} />
       </dd>

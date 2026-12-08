@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOut, Menu, Plus } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
-import HeaderSearch from "@/modules/dashboard/components/HeaderSearch";
 import Sidebar, { NAV } from "@/modules/dashboard/components/Sidebar";
 import UserMenu from "@/modules/dashboard/components/UserMenu";
 import { useLiveProjects } from "@/modules/dashboard/hooks/useLiveProjects";
 import { githubConnectHref } from "@/modules/github/lib/github";
 import { THEME_OPTIONS } from "@/modules/theme/components/ThemeToggle";
 import { setTheme } from "@/modules/theme/lib/theme";
+import { CommandsContext } from "@/shared/components/CommandSearch";
 import GithubIcon from "@/shared/components/GithubIcon";
 import Logo from "@/shared/components/Logo";
 import { IconButton } from "@/shared/components/ui/button";
@@ -34,19 +34,9 @@ function pageFor(pathname, projects) {
   return { title: "Dashboard" };
 }
 
-// Mac keyboards use ⌘, everything else Ctrl. Read safely so the server render
-// (which can't know) and the browser render agree.
-const noSubscribe = () => () => {};
-function useIsMac() {
-  return useSyncExternalStore(
-    noSubscribe,
-    () => /Mac|iPhone|iPad/.test(navigator.platform),
-    () => false,
-  );
-}
-
 // The frame around every dashboard page: sidebar on the left (a slide-out
-// menu on phones), and the header on top (with the search box).
+// menu on phones), and the header on top. It also lists the pages and actions
+// that the Overview search box can open.
 export default function DashboardShell({ user, github, projects: initialProjects, children }) {
   const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
@@ -94,9 +84,10 @@ export default function DashboardShell({ user, github, projects: initialProjects
           page={pageFor(pathname, projects)}
           navOpen={navOpen}
           onOpenNav={() => setNavOpen(true)}
-          searchItems={commands}
         />
-        <main className="flex-1">{children}</main>
+        <CommandsContext value={commands}>
+          <main className="flex-1">{children}</main>
+        </CommandsContext>
       </div>
 
       <MobileNav open={navOpen} onClose={() => setNavOpen(false)}>
@@ -106,9 +97,8 @@ export default function DashboardShell({ user, github, projects: initialProjects
   );
 }
 
-// The bar across the top: where you are, search, and your profile.
-function Header({ user, page, navOpen, onOpenNav, searchItems }) {
-  const isMac = useIsMac();
+// The bar across the top: where you are, and your profile.
+function Header({ user, page, navOpen, onOpenNav }) {
   const parent = page.parent && { href: page.parent, ...PAGES[page.parent] };
 
   return (
@@ -132,17 +122,14 @@ function Header({ user, page, navOpen, onOpenNav, searchItems }) {
               <Separator />
             </li>
           )}
-          <li aria-current="page" className="truncate font-display text-base font-semibold text-foreground">
+          <li aria-current="page" className="truncate text-base font-semibold text-foreground">
             {page.title}
           </li>
         </ol>
       </nav>
 
-      <div className="flex shrink-0 items-center gap-2">
-        <HeaderSearch items={searchItems} isMac={isMac} />
-        {/* The theme switch lives in the profile menu (and in search). */}
-        <UserMenu user={user} />
-      </div>
+      {/* The theme switch lives in the profile menu (and in the Overview search). */}
+      <UserMenu user={user} />
     </header>
   );
 }

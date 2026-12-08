@@ -4,6 +4,7 @@ import { TriangleAlert, X } from "lucide-react";
 import { useId, useState } from "react";
 import Alert from "@/shared/components/ui/alert";
 import { Button, IconButton } from "@/shared/components/ui/button";
+import Code from "@/shared/components/ui/code";
 import { inputStyles } from "@/shared/components/ui/input";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
 
@@ -78,7 +79,7 @@ export default function ConfirmDialog({
           {confirmText && (
             <div className="flex flex-col gap-2">
               <label htmlFor={inputId} className="text-sm text-fg-muted">
-                Type <span className="font-mono font-medium text-foreground">{confirmText}</span> to confirm.
+                Type <Code wrap>{confirmText}</Code> to confirm.
               </label>
               <input
                 id={inputId}

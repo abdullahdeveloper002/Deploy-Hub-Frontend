@@ -36,7 +36,7 @@ export default function ProgressRing({ segments, total, label, size = "size-14",
       </svg>
       <span
         aria-hidden="true"
-        className="absolute inset-0 flex items-center justify-center font-display text-xs font-semibold tabular-nums text-foreground"
+        className="absolute inset-0 flex items-center justify-center text-xs font-semibold tabular-nums text-foreground"
       >
         {children}
       </span>

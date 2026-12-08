@@ -8,10 +8,11 @@ import {
   Share2,
   SquareTerminal,
 } from "lucide-react";
+import FrameworkExplorer from "@/modules/landing/components/FrameworkExplorer";
 import { SECTIONS } from "@/modules/landing/components/LandingHeader";
 import Logo from "@/shared/components/Logo";
 import { ButtonLink } from "@/shared/components/ui/button";
-import { FRAMEWORKS } from "@/shared/lib/frameworks";
+import Code from "@/shared/components/ui/code";
 
 // The parts of the home page below the hero. Everything listed here is
 // something the app really does today.
@@ -44,7 +45,7 @@ function SectionIntro({ eyebrow, title, text }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
       <p className="text-sm font-medium text-fg-subtle">{eyebrow}</p>
-      <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">{title}</h2>
+      <h2 className="mt-2 text-3xl font-semibold text-balance text-foreground sm:text-4xl">{title}</h2>
       {text && <p className="mt-4 text-pretty text-fg-muted">{text}</p>}
     </div>
   );
@@ -53,36 +54,17 @@ function SectionIntro({ eyebrow, title, text }) {
 export function Frameworks() {
   return (
     <section id="frameworks" className="scroll-mt-20 border-y border-border bg-surface/60">
-      <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-        <SectionIntro eyebrow="Frameworks" title="Your framework, detected automatically" />
-        {/* 3 × 3 on wide screens; with two columns the last one takes the full row */}
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {FRAMEWORKS.map(({ name, mark, output }) => (
-            <li
-              key={name}
-              className="group flex items-center gap-3.5 rounded-full border border-border bg-surface py-2 pl-2 pr-5 shadow-xs transition-colors hover:border-border-strong sm:last:col-span-2 lg:last:col-span-1"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-sm font-semibold text-brand-fg transition-colors group-hover:bg-brand group-hover:text-brand-contrast"
-              >
-                {mark}
-              </span>
-              <span className="min-w-0 leading-tight">
-                <span className="block truncate text-sm font-medium text-foreground">{name}</span>
-                <span className="mt-1 block truncate text-xs text-fg-subtle">
-                  {output ? (
-                    <>
-                      Output <code className="font-mono text-fg-muted">{output}</code>
-                    </>
-                  ) : (
-                    "No build step"
-                  )}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
+      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
+        <SectionIntro
+          eyebrow="Frameworks"
+          title="Your framework, detected automatically"
+          text="Pick one to see how it gets built and published."
+        />
+        <FrameworkExplorer />
+        <p className="mt-4 text-center text-sm text-pretty text-fg-subtle">
+          Not listed? Any <Code>npm run build</Code> that writes to <Code>dist</Code>, <Code>build</Code>,{" "}
+          <Code>out</Code>, <Code>public</Code> or <Code>_site</Code> deploys too.
+        </p>
       </div>
     </section>
   );
@@ -100,7 +82,7 @@ export function HowItWorks() {
         />
         {STEPS.map((step, i) => (
           <li key={step.title} className="relative flex flex-col items-center text-center">
-            <span className="flex size-10 items-center justify-center rounded-full bg-brand font-display text-sm font-semibold text-brand-contrast shadow-sm">
+            <span className="flex size-10 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-contrast shadow-sm">
               {i + 1}
             </span>
             <h3 className="mt-5 font-semibold text-foreground">{step.title}</h3>
@@ -142,7 +124,7 @@ export function FinalCta({ signedIn }) {
     <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
       <div className="rounded-3xl border border-border bg-surface px-6 py-16 text-center sm:px-12">
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-semibold text-balance text-foreground sm:text-4xl">
             Your next deploy is a few clicks away
           </h2>
           <p className="mx-auto mt-4 max-w-md text-pretty text-fg-muted">

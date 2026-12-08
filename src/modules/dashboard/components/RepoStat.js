@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Suspense } from "react";
-import StatCard, { StatCardSkeleton } from "@/modules/dashboard/components/StatCard";
+import StatCard, { StatCardSkeleton, StatRing } from "@/modules/dashboard/components/StatCard";
 import { githubConnectHref } from "@/modules/github/lib/github";
 import { getGithubRepos } from "@/modules/github/lib/github.server";
 import GithubIcon from "@/shared/components/GithubIcon";
@@ -8,18 +8,21 @@ import GithubIcon from "@/shared/components/GithubIcon";
 const LABEL = "Git repositories";
 const ICON = <GithubIcon />;
 
+// The card when there is no number to show.
+function NoCount({ hint, ringLabel }) {
+  return <StatCard label={LABEL} value="—" ring={<StatRing icon={ICON} label={ringLabel} />} hint={hint} />;
+}
+
 // The "Git repositories" stat. When connected it waits for GitHub, so it
 // streams in on its own without holding up the rest of the page.
-export default function RepoStat({ github }) {
+export default function RepoStat({ github, projects }) {
   if (!github.configured) {
-    return <StatCard label={LABEL} value="—" icon={ICON} hint="GitHub isn't set up yet" />;
+    return <NoCount ringLabel="GitHub isn't set up" hint="GitHub isn't set up yet" />;
   }
   if (!github.connected) {
     return (
-      <StatCard
-        label={LABEL}
-        value="—"
-        icon={ICON}
+      <NoCount
+        ringLabel="GitHub isn't connected"
         hint={
           <a
             href={githubConnectHref("/dashboard")}
@@ -33,16 +36,36 @@ export default function RepoStat({ github }) {
     );
   }
   return (
-    <Suspense fallback={<StatCardSkeleton label={LABEL} icon={ICON} />}>
-      <RepoCount />
+    <Suspense fallback={<StatCardSkeleton label={LABEL} />}>
+      <RepoCount projects={projects} />
     </Suspense>
   );
 }
 
-async function RepoCount() {
+async function RepoCount({ projects }) {
   const { repos, error } = await getGithubRepos();
-  if (error) return <StatCard label={LABEL} value="—" icon={ICON} hint="Couldn't load from GitHub" />;
+  if (error) return <NoCount ringLabel="Couldn't load from GitHub" hint="Couldn't load from GitHub" />;
+
+  // A monorepo can hold several projects but counts as one imported repository.
+  const importedIds = new Set(projects.map((p) => String(p.repoId)));
+  const imported = repos.filter((r) => importedIds.has(String(r.id))).length;
   // The backend returns at most 100 repositories.
   const count = repos.length >= 100 ? "100+" : repos.length;
-  return <StatCard label={LABEL} value={count} icon={ICON} href="/dashboard/new" />;
+
+  return (
+    <StatCard
+      label={LABEL}
+      value={count}
+      href="/dashboard/new"
+      hint={imported ? `${imported} imported` : "None imported yet"}
+      ring={
+        <StatRing
+          icon={ICON}
+          segments={[{ key: "imported", value: imported, className: "text-brand" }]}
+          total={repos.length}
+          label={`${imported} of ${count} repositories imported`}
+        />
+      }
+    />
+  );
 }

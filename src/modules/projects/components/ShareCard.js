@@ -91,7 +91,7 @@ export default function ShareCard({ projectId, live, share: value, onShareChange
         {state === "live" && previousUrl && (
           <Alert tone="warning">
             <strong className="font-medium">New address.</strong> The old one (
-            <span className="break-all font-mono text-xs">{displayUrl(previousUrl)}</span>) no longer works.
+            <span className="break-all">{displayUrl(previousUrl)}</span>) no longer works.
           </Alert>
         )}
         {state === "reconnecting" && (
@@ -110,7 +110,7 @@ export default function ShareCard({ projectId, live, share: value, onShareChange
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-w-0 flex-1 truncate rounded-full font-mono text-sm text-foreground underline-offset-4 hover:underline"
+                className="min-w-0 flex-1 truncate rounded-full text-sm text-foreground underline-offset-4 hover:underline"
               >
                 {url}
               </a>

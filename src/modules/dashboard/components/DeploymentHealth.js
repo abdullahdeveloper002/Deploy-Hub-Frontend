@@ -1,7 +1,8 @@
-import ProgressRing from "@/shared/components/ui/progress-ring";
+import { Rocket } from "lucide-react";
+import { StatRing } from "@/modules/dashboard/components/StatCard";
 
-// A ring split by deployment result: green = ready, red = failed, amber =
-// still queued or building. The middle shows how many finished builds worked.
+// The Deployments card's ring, split by result: green = ready, red = failed,
+// amber = still queued or building.
 export default function DeploymentHealth({ deployments }) {
   const counts = { ready: 0, error: 0, active: 0 };
   for (const d of deployments) {
@@ -9,8 +10,6 @@ export default function DeploymentHealth({ deployments }) {
     else if (d.status === "error") counts.error++;
     else counts.active++;
   }
-  const total = deployments.length;
-  if (total === 0) return null;
 
   const segments = [
     { key: "ready", label: "ready", className: "text-success" },
@@ -21,12 +20,9 @@ export default function DeploymentHealth({ deployments }) {
     .filter((part) => part.value > 0)
     .map((part) => `${part.value} ${part.label}`)
     .join(", ");
-  const rate = successRate(deployments);
 
   return (
-    <ProgressRing segments={segments} total={total} label={summary} size="size-16">
-      {rate === null ? "—" : `${rate}%`}
-    </ProgressRing>
+    <StatRing icon={<Rocket />} segments={segments} total={deployments.length} label={summary || "No deployments yet"} />
   );
 }
 

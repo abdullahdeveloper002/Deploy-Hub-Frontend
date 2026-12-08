@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { ArrowRight, Folder, FolderInput } from "lucide-react";
 import { useId, useState } from "react";
+import FrameworkIcon from "@/shared/components/FrameworkIcon";
 import { Button } from "@/shared/components/ui/button";
+import Code from "@/shared/components/ui/code";
 import { inputStyles } from "@/shared/components/ui/input";
 
 // How a repository folder is shown: "/" for the top, "/apps/web" otherwise.
@@ -38,7 +40,9 @@ export default function FolderPicker({ repoName, apps, busy, onDeploy, onCancel 
           Which folder of {repoName} do you want to deploy?
         </legend>
         {apps.length === 0 && (
-          <p className="mb-1 text-xs text-fg-muted">No app found. Type the folder that holds its package.json or index.html.</p>
+          <p className="mb-1 text-xs text-fg-muted">
+            No app found. Type the folder that holds its <Code>package.json</Code> or <Code>index.html</Code>.
+          </p>
         )}
 
         {apps.map((app) =>
@@ -48,8 +52,11 @@ export default function FolderPicker({ repoName, apps, busy, onDeploy, onCancel 
               className="flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2.5 text-sm"
             >
               <Folder className="text-fg-subtle" />
-              <span className="min-w-0 flex-1 truncate font-mono text-foreground">{folderLabel(app.path)}</span>
-              <span className="text-xs text-fg-muted max-sm:hidden">{app.framework}</span>
+              <code className="min-w-0 flex-1 truncate text-foreground">{folderLabel(app.path)}</code>
+              <span className="flex items-center gap-1.5 text-xs text-fg-muted max-sm:hidden">
+                <FrameworkIcon name={app.framework} className="size-3.5" />
+                {app.framework}
+              </span>
               <Link
                 href={`/dashboard/projects/${app.projectId}`}
                 className="inline-flex items-center gap-1 rounded-full text-xs font-medium text-foreground underline-offset-4 hover:underline"
@@ -61,8 +68,11 @@ export default function FolderPicker({ repoName, apps, busy, onDeploy, onCancel 
           ) : (
             <Option key={app.path} name={name} value={app.path} choice={choice} onChange={setChoice}>
               <Folder className="text-fg-subtle" />
-              <span className="min-w-0 flex-1 truncate font-mono text-foreground">{folderLabel(app.path)}</span>
-              <span className="text-xs text-fg-muted">{app.framework}</span>
+              <code className="min-w-0 flex-1 truncate text-foreground">{folderLabel(app.path)}</code>
+              <span className="flex items-center gap-1.5 text-xs text-fg-muted">
+                <FrameworkIcon name={app.framework} className="size-3.5" />
+                {app.framework}
+              </span>
             </Option>
           ),
         )}
@@ -92,8 +102,7 @@ export default function FolderPicker({ repoName, apps, busy, onDeploy, onCancel 
       {apps.find((app) => app.path === choice)?.framework === "Next.js" && (
         <p className="rounded-md border border-border bg-surface px-3 py-2 text-xs leading-relaxed text-fg-muted">
           This host serves plain files, so Next.js apps need{" "}
-          <code className="font-mono text-foreground">output: &quot;export&quot;</code> in{" "}
-          <code className="font-mono text-foreground">next.config.js</code>. Pages that need a server (API routes,
+          <Code>output: &quot;export&quot;</Code> in <Code>next.config.js</Code>. Pages that need a server (API routes,
           server actions) won&apos;t work.
         </p>
       )}

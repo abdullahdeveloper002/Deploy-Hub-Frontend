@@ -8,6 +8,7 @@ import { repoAccessLabel } from "@/modules/github/lib/github";
 import GithubIcon from "@/shared/components/GithubIcon";
 import Badge from "@/shared/components/ui/badge";
 import { Button, ButtonAnchor } from "@/shared/components/ui/button";
+import Code from "@/shared/components/ui/code";
 import ConfirmDialog from "@/shared/components/ui/dialog";
 import { apiRequest } from "@/shared/lib/api-client";
 
@@ -34,7 +35,11 @@ export default function LoginMethods({ user, github, connectHref }) {
   let githubDetail = null;
   if (!github.configured) {
     githubBadge = <Badge>Unavailable</Badge>;
-    githubDetail = "Not set up on the server yet (add the keys to backend/.env).";
+    githubDetail = (
+      <>
+        Not set up on the server yet (add the keys to <Code>backend/.env</Code>).
+      </>
+    );
   } else if (github.connected) {
     githubBadge = <Badge tone="success">Connected</Badge>;
     githubDetail = `${github.login} · ${repoAccessLabel(github)}`;

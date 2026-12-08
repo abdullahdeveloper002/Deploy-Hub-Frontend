@@ -1,4 +1,5 @@
 import { CircleCheck, GitBranch, GitCommitHorizontal, Globe, Layers, Lock, Timer } from "lucide-react";
+import FrameworkIcon from "@/shared/components/FrameworkIcon";
 import GithubIcon from "@/shared/components/GithubIcon";
 import Badge from "@/shared/components/ui/badge";
 
@@ -16,9 +17,18 @@ const LOG = [
 ];
 
 const DETAILS = [
-  { icon: GitBranch, label: "Branch", value: "main" },
+  { icon: GitBranch, label: "Branch", value: <code>main</code> },
   { icon: GitCommitHorizontal, label: "Commit", value: "Update hero section copy" },
-  { icon: Layers, label: "Framework", value: "Vite" },
+  {
+    icon: Layers,
+    label: "Framework",
+    value: (
+      <span className="flex items-center gap-1.5">
+        <FrameworkIcon name="Vite" className="size-3.5" />
+        Vite
+      </span>
+    ),
+  },
   { icon: Timer, label: "Build time", value: "35s" },
 ];
 
@@ -49,7 +59,7 @@ export default function ProductPreview() {
                   P
                 </span>
                 <div>
-                  <p className="font-semibold text-foreground">my-portfolio</p>
+                  <p className="font-heading font-semibold text-foreground">my-portfolio</p>
                   <p className="flex items-center gap-1.5 text-xs text-fg-subtle">
                     <GithubIcon className="size-3" />
                     you/my-portfolio
@@ -102,7 +112,7 @@ export default function ProductPreview() {
                 Completed
               </span>
             </div>
-            <ol className="flex-1 space-y-2 overflow-hidden p-5 font-mono text-[12px] leading-relaxed">
+            <ol className="flex-1 space-y-1 overflow-hidden p-5 font-mono text-xs leading-6">
               {LOG.map((line, i) => (
                 <li
                   key={i}

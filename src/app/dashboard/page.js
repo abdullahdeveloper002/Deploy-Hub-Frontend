@@ -1,11 +1,11 @@
-import { Box, Plus, Rocket } from "lucide-react";
+import { Box, Plus } from "lucide-react";
 import { requireUser } from "@/modules/auth/lib/auth.server";
 import AttentionBanner from "@/modules/dashboard/components/AttentionBanner";
 import DeploymentHealth, { successRate } from "@/modules/dashboard/components/DeploymentHealth";
 import FirstDeploy from "@/modules/dashboard/components/FirstDeploy";
 import RecentActivity from "@/modules/dashboard/components/RecentActivity";
 import RepoStat from "@/modules/dashboard/components/RepoStat";
-import StatCard, { StatGrid } from "@/modules/dashboard/components/StatCard";
+import StatCard, { StatGrid, StatRing } from "@/modules/dashboard/components/StatCard";
 import { githubErrorMessage } from "@/modules/github/lib/github";
 import { getGithubStatus } from "@/modules/github/lib/github.server";
 import ProjectsBrowser from "@/modules/projects/components/ProjectsBrowser";
@@ -61,26 +61,35 @@ export default async function DashboardPage({ searchParams }) {
           <StatCard
             label="Projects"
             value={projects.length}
-            icon={<Box />}
+            ring={
+              <StatRing
+                icon={<Box />}
+                segments={[{ key: "live", value: live, className: "text-success" }]}
+                total={projects.length}
+                label={`${live} of ${projects.length} projects live`}
+              />
+            }
             hint={<ProjectBreakdown live={live} building={building} failing={failing} />}
           />
           <StatCard
             label="Deployments"
             // The backend returns at most 100.
             value={deployments.length >= 100 ? "100+" : deployments.length}
-            icon={<Rocket />}
+            ring={<DeploymentHealth deployments={deployments} />}
             href="/dashboard/deployments"
             hint={
-              deployments.length
-                ? [rate !== null && `${rate}% successful`, `latest ${timeAgo(deployments[0].createdAt)}`]
-                    .filter(Boolean)
-                    .join(" · ")
-                : "Nothing deployed yet"
+              deployments.length ? (
+                // Wraps between the two facts, never inside one.
+                <span className="flex flex-wrap gap-x-3 whitespace-nowrap">
+                  {rate !== null && <span>{rate}% successful</span>}
+                  <span>latest {timeAgo(deployments[0].createdAt)}</span>
+                </span>
+              ) : (
+                "Nothing deployed yet"
+              )
             }
-          >
-            {deployments.length > 0 && <DeploymentHealth deployments={deployments} />}
-          </StatCard>
-          <RepoStat github={github} />
+          />
+          <RepoStat github={github} projects={projects} />
         </StatGrid>
 
         {isNew ? (

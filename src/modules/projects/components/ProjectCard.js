@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExternalLink, GitBranch, GitCommitHorizontal } from "lucide-react";
 import { StatusBadge } from "@/modules/projects/components/DeploymentStatus";
 import ProjectAvatar from "@/modules/projects/components/ProjectAvatar";
+import FrameworkIcon from "@/shared/components/FrameworkIcon";
 import GithubIcon from "@/shared/components/GithubIcon";
 import Badge from "@/shared/components/ui/badge";
 import { displayUrl, timeAgo } from "@/shared/lib/format";
@@ -17,7 +18,7 @@ function RepoLabel({ project }) {
   return (
     <>
       {project.repoFullName}
-      {project.rootDirectory && <span className="font-mono">/{project.rootDirectory}</span>}
+      {project.rootDirectory && <code>/{project.rootDirectory}</code>}
     </>
   );
 }
@@ -68,7 +69,12 @@ export default function ProjectCard({ project }) {
       <div className="flex min-w-0 items-center gap-2 px-5 pb-4 text-sm text-foreground">
         <GitCommitHorizontal className="text-fg-subtle" />
         <span className="min-w-0 flex-1 truncate">{latestSummary(latest)}</span>
-        {latest?.framework && <Badge>{latest.framework}</Badge>}
+        {latest?.framework && (
+          <Badge>
+            <FrameworkIcon name={latest.framework} className="size-3" />
+            {latest.framework}
+          </Badge>
+        )}
       </div>
 
       <div className="mt-auto flex items-center gap-3 border-t border-border px-5 py-3 text-xs text-fg-subtle">
@@ -80,7 +86,7 @@ export default function ProjectCard({ project }) {
         </span>
         <span className="inline-flex shrink-0 items-center gap-1">
           <GitBranch className="size-3.5" />
-          {project.branch}
+          <code>{project.branch}</code>
         </span>
         {latest && (
           <span className="ml-auto shrink-0" suppressHydrationWarning>
@@ -116,7 +122,7 @@ export function ProjectRow({ project }) {
             <RepoLabel project={project} />
           </span>
           <GitBranch className="size-3 shrink-0" />
-          {project.branch}
+          <code>{project.branch}</code>
         </p>
       </div>
       {latest && <StatusBadge status={latest.status} />}

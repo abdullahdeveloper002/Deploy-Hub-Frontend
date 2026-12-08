@@ -3,9 +3,9 @@
 import { LayoutGrid, List, SearchX } from "lucide-react";
 import { useState } from "react";
 import ProjectCard, { ProjectRow } from "@/modules/projects/components/ProjectCard";
+import CommandSearch from "@/shared/components/CommandSearch";
 import Badge from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
-import { SearchInput } from "@/shared/components/ui/input";
 import { EmptyState } from "@/shared/components/ui/layout";
 import SegmentedControl from "@/shared/components/ui/segmented";
 
@@ -34,13 +34,14 @@ export default function ProjectsBrowser({ projects }) {
           </h2>
           <Badge>{projects.length}</Badge>
         </div>
-        <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
-          <SearchInput
+        {/* On phones the open search gets a row of its own, under the heading. */}
+        <div className="ml-auto flex items-center gap-2 has-[[data-open]]:w-full sm:has-[[data-open]]:w-auto">
+          <CommandSearch
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects…"
-            aria-label="Search projects"
-            className="flex-1 sm:w-64 sm:flex-none"
+            onChange={setQuery}
+            placeholder="Search projects and pages…"
+            label="Search projects, pages and actions"
+            openClassName="sm:w-80"
           />
           <SegmentedControl label="Layout" options={LAYOUTS} value={layout} onChange={setLayout} />
         </div>

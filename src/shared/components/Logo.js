@@ -6,7 +6,7 @@ export default function Logo({ href = "/", onClick, className = "" }) {
     <Link
       href={href}
       onClick={onClick}
-      className={`flex shrink-0 items-center whitespace-nowrap rounded-full font-display text-xl font-semibold tracking-tight text-foreground ${className}`}
+      className={`flex shrink-0 items-center whitespace-nowrap rounded-full font-heading text-xl font-semibold text-foreground ${className}`}
     >
       Deploy Hub
     </Link>
