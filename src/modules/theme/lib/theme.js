@@ -1,36 +1,29 @@
 import { useSyncExternalStore } from "react";
 import { THEME_KEY as KEY } from "@/modules/theme/lib/theme-script";
 
-// The user's theme choice: "system" (follow the computer), "light" or "dark".
-// Saved in localStorage; the script in app/layout.js applies it before the
-// page paints, so there's no flash of the wrong theme.
+// The theme is "light" or "dark". The choice is saved in localStorage, and the
+// script in app/layout.js puts the `dark` class on <html> before the page
+// paints (no flash of the wrong theme). That class is the single source of
+// truth for what is showing, so it is also what we read back.
 const listeners = new Set();
 
 function readTheme() {
-  try {
-    const saved = localStorage.getItem(KEY);
-    return saved === "light" || saved === "dark" ? saved : "system";
-  } catch {
-    return "system";
-  }
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function applyTheme(theme) {
-  const dark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-
   // Switch instantly instead of animating every color transition on the page.
   const pause = document.createElement("style");
   pause.textContent = "*,*::before,*::after{transition:none!important}";
   document.head.appendChild(pause);
-  document.documentElement.classList.toggle("dark", dark);
+  document.documentElement.classList.toggle("dark", theme === "dark");
   window.getComputedStyle(document.body).color; // apply the new colors now
   setTimeout(() => pause.remove(), 0);
 }
 
 export function setTheme(theme) {
   try {
-    if (theme === "system") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, theme);
+    localStorage.setItem(KEY, theme);
   } catch {
     // Storage can be blocked; the theme still changes for this visit.
   }
@@ -38,9 +31,15 @@ export function setTheme(theme) {
   listeners.forEach((listener) => listener());
 }
 
+// Light becomes dark, dark becomes light.
+export function toggleTheme() {
+  setTheme(readTheme() === "dark" ? "light" : "dark");
+}
+
 function subscribe(listener) {
   listeners.add(listener);
-  // Changing the theme in another tab updates this one too.
+  // Changing the theme in another tab updates this one too. The head script's
+  // own storage listener was added first, so it has already updated the class.
   const onStorage = (event) => event.key === KEY && listener();
   window.addEventListener("storage", onStorage);
   return () => {
@@ -50,5 +49,5 @@ function subscribe(listener) {
 }
 
 export function useTheme() {
-  return useSyncExternalStore(subscribe, readTheme, () => "system");
+  return useSyncExternalStore(subscribe, readTheme, () => "light");
 }

@@ -1,15 +1,17 @@
 "use client";
 
 import SettingsSection from "@/modules/account/components/SettingsSection";
-import { THEME_OPTIONS } from "@/modules/theme/components/ThemeToggle";
 import { setTheme, useTheme } from "@/modules/theme/lib/theme";
 import SegmentedControl from "@/shared/components/ui/segmented";
 
 // Words only: no icons or preview pictures.
-const OPTIONS = THEME_OPTIONS.map(({ value, label }) => ({ value, label }));
+const OPTIONS = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
 
-// Pick System / Light / Dark. Same setting as in the profile menu and the
-// search box; all stay in sync.
+// Pick Light or Dark. Same setting as the profile menu, the search box and the
+// switch on the home page; all stay in sync.
 export default function AppearanceCard() {
   const theme = useTheme();
 

@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, House, LogOut, Settings } from "lucide-react";
+import { ChevronDown, House, LogOut, Moon, Settings, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
-import { THEME_OPTIONS } from "@/modules/theme/components/ThemeToggle";
-import { setTheme, useTheme } from "@/modules/theme/lib/theme";
+import { toggleTheme, useTheme } from "@/modules/theme/lib/theme";
 import Avatar from "@/shared/components/ui/avatar";
 
 const ITEM =
@@ -14,11 +13,11 @@ const ITEM =
   "disabled:opacity-60 [&_svg]:text-fg-subtle";
 
 // Your profile picture at the top right of the header. Clicking it opens
-// a menu: who you're logged in as, settings, theme, and log out.
+// a menu: who you're logged in as, settings, light/dark, and log out.
 export default function UserMenu({ user }) {
   const [open, setOpen] = useState(false);
   const { logout, loggingOut } = useLogout();
-  const theme = useTheme();
+  const dark = useTheme() === "dark";
   const menuRef = useRef(null);
 
   // Close when clicking outside or pressing Escape.
@@ -84,28 +83,11 @@ export default function UserMenu({ user }) {
             Home page
           </Link>
 
-          {/* Theme: three small buttons in one row */}
-          <div className="flex items-center justify-between gap-2 px-3 py-1.5 text-sm text-fg-muted">
-            Theme
-            <div role="group" aria-label="Theme" className="flex items-center gap-0.5 rounded-full border border-border p-0.5">
-              {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={theme === value}
-                  aria-label={`${label} theme`}
-                  title={`${label} theme`}
-                  onClick={() => setTheme(value)}
-                  className={`flex size-7 items-center justify-center rounded-full transition-colors ${
-                    theme === value ? "bg-brand text-brand-contrast" : "text-fg-subtle hover:text-foreground"
-                  }`}
-                >
-                  <Icon className="size-3.5" />
-                </button>
-              ))}
-            </div>
-          </div>
+          {/* Light <-> dark. The menu stays open so you can see the change. */}
+          <button type="button" role="menuitem" onClick={toggleTheme} className={ITEM}>
+            {dark ? <Sun /> : <Moon />}
+            {dark ? "Switch to light theme" : "Switch to dark theme"}
+          </button>
 
           <div className="mx-1 my-1 border-t border-border" />
           <button type="button" role="menuitem" onClick={logout} disabled={loggingOut} className={ITEM}>

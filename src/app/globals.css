@@ -26,12 +26,12 @@
   inside a card use rounded-md, cards and menus rounded-lg, dialogs rounded-xl.
 
   Type: the same fonts everywhere.
-  Playfair Display (font-heading)  headings (h1-h3 get it by themselves) and
-                                   the "Deploy Hub" name
-  Poppins (font-sans)              all other text and numbers
-  JetBrains Mono (font-mono)       anything you could type or copy: commands,
-                                   logs, file and folder names, IDs, commit
-                                   hashes, branch and variable names
+  Outfit (font-heading)      headings (h1-h3 get it by themselves) and the
+                             "Deploy Hub" name
+  Poppins (font-sans)        all other text and numbers
+  JetBrains Mono (font-mono) anything you could type or copy: commands, logs,
+                             file and folder names, IDs, commit hashes,
+                             branch and variable names
   Write those as <code> (or <Code> from ui/code inside a sentence) and don't
   give them their own text size: they follow the text around them.
 */
@@ -101,7 +101,7 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-ring: var(--ring);
-  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-heading: var(--font-outfit), system-ui, sans-serif;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
@@ -152,13 +152,12 @@
     color: var(--foreground);
   }
 
-  /* Headings: Playfair, a little tighter, with numbers level with the capitals. */
+  /* Every heading uses the heading font. */
   h1,
   h2,
   h3 {
     @apply font-heading;
     letter-spacing: -0.01em;
-    font-variant-numeric: lining-nums;
   }
 
   /* Code looks the same everywhere: a touch smaller than the text around it,

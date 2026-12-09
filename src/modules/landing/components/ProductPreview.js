@@ -9,9 +9,9 @@ import Badge from "@/shared/components/ui/badge";
 const LOG = [
   { time: "12:04:01", text: "Cloning you/my-portfolio (main)…" },
   { time: "12:04:02", text: "Detected: Vite" },
-  { time: "12:04:02", text: "$ npm install", command: true },
+  { time: "12:04:02", text: "npm install", command: true },
   { time: "12:04:14", text: "added 214 packages in 12s" },
-  { time: "12:04:14", text: "$ npm run build", command: true },
+  { time: "12:04:14", text: "npm run build", command: true },
   { time: "12:04:35", text: "✓ built in 20.6s" },
   { time: "12:04:36", text: "Deployed → my-portfolio.deployhub.app", done: true },
 ];
@@ -59,7 +59,7 @@ export default function ProductPreview() {
                   P
                 </span>
                 <div>
-                  <p className="font-heading font-semibold text-foreground">my-portfolio</p>
+                  <p className="font-semibold text-foreground">my-portfolio</p>
                   <p className="flex items-center gap-1.5 text-xs text-fg-subtle">
                     <GithubIcon className="size-3" />
                     you/my-portfolio
@@ -72,16 +72,27 @@ export default function ProductPreview() {
               </Badge>
             </div>
 
-            {/* A tiny drawing of the deployed website */}
-            <div className="overflow-hidden rounded-lg border border-border bg-background">
-              <div className="h-20 bg-brand-soft" />
-              <div className="space-y-2 p-3">
-                <div className="h-2 w-2/3 rounded-full bg-accent" />
-                <div className="h-2 w-1/2 rounded-full bg-accent/70" />
-                <div className="flex gap-2 pt-1">
+            {/* A tiny drawing of the deployed website: nav, headline, buttons, cards */}
+            <div className="overflow-hidden rounded-lg border border-border bg-background shadow-sm">
+              <div className="flex items-center gap-2 border-b border-border px-3 py-2">
+                <span className="size-3.5 rounded-full bg-brand" />
+                <span className="ml-auto h-1.5 w-8 rounded-full bg-accent" />
+                <span className="h-1.5 w-8 rounded-full bg-accent" />
+                <span className="h-4 w-10 rounded-full bg-brand-soft" />
+              </div>
+              <div className="space-y-2 px-4 pb-4 pt-5">
+                <div className="h-2.5 w-3/5 rounded-full bg-foreground/80" />
+                <div className="h-2.5 w-2/5 rounded-full bg-foreground/80" />
+                <div className="h-1.5 w-4/5 rounded-full bg-accent" />
+                <div className="flex gap-2 pt-1.5">
                   <div className="h-5 w-16 rounded-full bg-brand" />
-                  <div className="h-5 w-16 rounded-full border border-border" />
+                  <div className="h-5 w-16 rounded-full border border-border-strong" />
                 </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2 border-t border-border bg-muted/50 p-3">
+                <div className="h-8 rounded-md bg-brand-soft" />
+                <div className="h-8 rounded-md bg-brand-soft" />
+                <div className="h-8 rounded-md bg-brand-soft" />
               </div>
             </div>
 
@@ -125,6 +136,11 @@ export default function ProductPreview() {
                       line.done ? "font-medium text-success" : line.command ? "text-foreground" : "text-fg-muted"
                     }`}
                   >
+                    {line.command && (
+                      <span aria-hidden="true" className="mr-2 text-fg-subtle">
+                        $
+                      </span>
+                    )}
                     {line.text}
                   </span>
                 </li>

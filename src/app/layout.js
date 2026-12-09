@@ -1,11 +1,11 @@
-import { JetBrains_Mono, Playfair_Display, Poppins } from "next/font/google";
+import { JetBrains_Mono, Outfit, Poppins } from "next/font/google";
 import { themeScript } from "@/modules/theme/lib/theme-script";
 import "./globals.css";
 
-// The app's fonts (see globals.css): Playfair Display for headings, Poppins for
+// The app's fonts (see globals.css): Outfit for headings, Poppins for
 // everything else, JetBrains Mono for code, commands and IDs.
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
 });
 
@@ -37,7 +37,7 @@ export default function RootLayout({ children }) {
       // Smooth scrolling (globals.css) is only for in-page links; page changes jump straight to the top.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${playfair.variable} ${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${outfit.variable} ${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

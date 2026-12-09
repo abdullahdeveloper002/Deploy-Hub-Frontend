@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogOut, Menu, Plus } from "lucide-react";
+import { LogOut, Menu, Moon, Plus, Sun } from "lucide-react";
 import { useState } from "react";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
 import Sidebar, { NAV } from "@/modules/dashboard/components/Sidebar";
 import UserMenu from "@/modules/dashboard/components/UserMenu";
 import { useLiveProjects } from "@/modules/dashboard/hooks/useLiveProjects";
 import { githubConnectHref } from "@/modules/github/lib/github";
-import { THEME_OPTIONS } from "@/modules/theme/components/ThemeToggle";
-import { setTheme } from "@/modules/theme/lib/theme";
+import { toggleTheme, useTheme } from "@/modules/theme/lib/theme";
 import { CommandsContext } from "@/shared/components/CommandSearch";
 import GithubIcon from "@/shared/components/GithubIcon";
 import Logo from "@/shared/components/Logo";
@@ -41,19 +40,20 @@ export default function DashboardShell({ user, github, projects: initialProjects
   const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
   const { logout } = useLogout();
+  const dark = useTheme() === "dark";
   // Kept fresh so the sidebar can show how many builds are running.
   const projects = useLiveProjects(initialProjects, pathname);
 
   const commands = [
     ...NAV.map((item) => ({ id: item.href, group: "Pages", label: item.label, icon: <item.icon />, href: item.href })),
     { id: "new", group: "Pages", label: "New project", icon: <Plus />, href: "/dashboard/new" },
-    ...THEME_OPTIONS.map((option) => ({
-      id: `theme-${option.value}`,
+    {
+      id: "theme",
       group: "Theme",
-      label: `${option.label} theme`,
-      icon: <option.icon />,
-      onSelect: () => setTheme(option.value),
-    })),
+      label: dark ? "Switch to light theme" : "Switch to dark theme",
+      icon: dark ? <Sun /> : <Moon />,
+      onSelect: toggleTheme,
+    },
     ...(github.configured && !github.connected
       ? [
           {

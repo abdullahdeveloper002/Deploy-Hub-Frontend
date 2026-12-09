@@ -34,7 +34,7 @@ export default function AuthShowcase() {
       {/* Decoration only, so screen readers skip it */}
       <div aria-hidden="true" className="relative flex min-h-0 flex-1 items-center justify-center px-8 pb-8">
         <div className="w-full max-w-md">
-          <p className="font-heading text-3xl font-semibold leading-tight xl:text-4xl">
+          <p className="font-heading text-3xl font-semibold leading-tight tracking-tight xl:text-4xl">
             Push your code.
             <br />
             <span className="text-fg-muted">Get a live URL.</span>

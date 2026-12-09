@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { getCurrentUser } from "@/modules/auth/lib/auth.server";
+import FrameworkLogos from "@/modules/landing/components/FrameworkLogos";
 import LandingHeader from "@/modules/landing/components/LandingHeader";
 import { FinalCta, Features, Frameworks, HowItWorks, LandingFooter } from "@/modules/landing/components/LandingSections";
 import ProductPreview from "@/modules/landing/components/ProductPreview";
@@ -19,9 +20,9 @@ export default async function Home() {
       <main className="flex-1">
         {/* Hero */}
         <section className="relative isolate overflow-hidden">
-          <RingBackdrop className="-z-10 top-24" />
+          <RingBackdrop glow className="-z-10 top-24" />
 
-          <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-20 pt-16 text-center sm:px-8 sm:pt-24">
+          <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-20 pt-14 text-center sm:px-8 sm:pt-20">
             <a
               href="#how-it-works"
               className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 py-1 pl-1.5 pr-3 text-xs font-medium text-fg-muted shadow-sm backdrop-blur transition-colors hover:border-border-strong hover:text-foreground motion-safe:animate-rise-in"
@@ -32,7 +33,7 @@ export default async function Home() {
             </a>
 
             <h1
-              className="mt-7 max-w-4xl text-[2.75rem] leading-none font-semibold text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
+              className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "60ms" }}
             >
               Push your code.
@@ -41,7 +42,7 @@ export default async function Home() {
             </h1>
 
             <p
-              className="mt-6 max-w-xl text-lg text-pretty text-fg-muted motion-safe:animate-rise-in"
+              className="mt-5 max-w-xl text-lg text-pretty text-fg-muted motion-safe:animate-rise-in"
               style={{ animationDelay: "120ms" }}
             >
               Connect a GitHub repository and Deploy Hub installs, builds and hosts your web app, with no servers to
@@ -49,7 +50,7 @@ export default async function Home() {
             </p>
 
             <div
-              className="mt-9 flex w-full flex-col justify-center gap-3 motion-safe:animate-rise-in sm:w-auto sm:flex-row"
+              className="mt-8 flex w-full flex-col justify-center gap-3 motion-safe:animate-rise-in sm:w-auto sm:flex-row"
               style={{ animationDelay: "180ms" }}
             >
               {signedIn ? (
@@ -72,11 +73,11 @@ export default async function Home() {
               )}
             </div>
 
-            <p className="mt-5 text-xs text-fg-subtle motion-safe:animate-rise-in" style={{ animationDelay: "240ms" }}>
-              Works with Vite, Next.js, Astro, plain HTML and more.
-            </p>
+            <div className="mt-7 motion-safe:animate-rise-in" style={{ animationDelay: "240ms" }}>
+              <FrameworkLogos />
+            </div>
 
-            <div className="mt-16 w-full motion-safe:animate-rise-in sm:mt-20" style={{ animationDelay: "300ms" }}>
+            <div className="mt-12 w-full motion-safe:animate-rise-in sm:mt-14" style={{ animationDelay: "300ms" }}>
               <ProductPreview />
             </div>
           </div>

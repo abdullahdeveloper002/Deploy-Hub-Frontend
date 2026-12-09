@@ -8,7 +8,7 @@ export default function ProfileCard({ user }) {
     <SettingsSection id="profile" title="Profile">
       <div className="flex items-center gap-4 px-6 py-5">
         <Avatar name={user.name} src={user.avatarUrl} size="size-14 text-base" />
-        <p className="min-w-0 truncate font-heading text-lg font-semibold text-foreground">{user.name}</p>
+        <p className="min-w-0 truncate text-lg font-semibold tracking-tight text-foreground">{user.name}</p>
       </div>
 
       <dl className="divide-y divide-border border-t border-border text-sm">
