@@ -10,7 +10,7 @@ export default function GithubErrorAlert({ message, returnTo, tone = "error" }) 
       {/reconnect/i.test(message) && (
         <>
           {" "}
-          <a href={githubConnectHref(returnTo)} className="font-medium underline underline-offset-4">
+          <a href={githubConnectHref(returnTo)} className="font-semibold transition-opacity hover:opacity-75">
             Reconnect GitHub
           </a>
         </>

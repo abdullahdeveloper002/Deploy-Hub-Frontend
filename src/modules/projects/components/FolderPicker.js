@@ -59,7 +59,7 @@ export default function FolderPicker({ repoName, apps, busy, onDeploy, onCancel 
               </span>
               <Link
                 href={`/dashboard/projects/${app.projectId}`}
-                className="inline-flex items-center gap-1 rounded-full text-xs font-medium text-foreground underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 rounded-full text-xs font-medium text-foreground transition-colors hover:text-brand-fg"
               >
                 Already deployed
                 <ArrowRight className="size-3.5" />

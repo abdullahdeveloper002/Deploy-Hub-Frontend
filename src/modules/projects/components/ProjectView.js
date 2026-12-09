@@ -218,7 +218,7 @@ export default function ProjectView({
                     promote(deployments.find((d) => d.id === notice.undoId) ?? { id: notice.undoId }, { undoable: false })
                   }
                   disabled={Boolean(promoting)}
-                  className="rounded-full font-medium text-foreground underline underline-offset-4 disabled:opacity-50"
+                  className="rounded-full font-semibold text-foreground transition-opacity hover:opacity-75 disabled:opacity-50"
                 >
                   Undo
                 </button>

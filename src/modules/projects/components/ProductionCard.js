@@ -36,7 +36,7 @@ export default function ProductionCard({ project, current, latest }) {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-w-0 items-center gap-1.5 rounded-full font-medium text-foreground underline-offset-4 hover:underline"
+                className="inline-flex min-w-0 items-center gap-1.5 rounded-full font-medium text-foreground transition-colors hover:text-brand-fg"
               >
                 <Globe className="text-fg-subtle" />
                 <span className="truncate">{displayUrl(project.url)}</span>

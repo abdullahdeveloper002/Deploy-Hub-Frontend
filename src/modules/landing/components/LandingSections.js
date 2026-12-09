@@ -83,7 +83,7 @@ export function HowItWorks() {
             key={step.title}
             className="relative flex flex-col rounded-3xl border border-border bg-surface p-6 shadow-xs transition-colors hover:border-border-strong sm:p-7"
           >
-            <span className="flex size-10 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-contrast">
+            <span className="flex size-10 items-center justify-center rounded-full bg-ink text-sm font-semibold text-ink-contrast">
               {i + 1}
             </span>
             {/* A short line to the next card (wide screens) */}

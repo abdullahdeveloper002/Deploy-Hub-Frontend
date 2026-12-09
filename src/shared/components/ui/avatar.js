@@ -15,7 +15,7 @@ export default function Avatar({ name, src, size = "size-8 text-xs" }) {
 
   return (
     <span
-      className={`flex shrink-0 items-center justify-center rounded-full bg-brand font-semibold text-brand-contrast ${size}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-accent font-semibold text-foreground ring-1 ring-inset ring-border-strong/60 ${size}`}
     >
       {initials(name)}
     </span>

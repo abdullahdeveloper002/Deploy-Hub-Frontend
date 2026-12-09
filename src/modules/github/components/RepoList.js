@@ -246,7 +246,7 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
         <CardFooter className="justify-end text-xs">
           <Link
             href="/dashboard/new"
-            className="inline-flex items-center gap-1 rounded-full font-medium text-brand-fg underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1 rounded-full font-medium text-brand-fg transition-opacity hover:opacity-75"
           >
             See all {repos.length} repositories
             <ArrowRight className="size-3.5" />

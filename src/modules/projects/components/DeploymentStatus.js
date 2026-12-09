@@ -1,18 +1,25 @@
 import { CircleCheck, CircleDashed, CircleX, LoaderCircle } from "lucide-react";
-import Badge from "@/shared/components/ui/badge";
 
 // How each deployment status looks, everywhere in the dashboard.
+// `text` colors the word only for states that need attention (building,
+// failed); "Ready" stays gray with a green dot so long lists stay calm.
 const STATUS = {
-  queued: { label: "Queued", tone: "neutral", dot: "bg-fg-subtle", icon: CircleDashed, iconClass: "text-fg-subtle" },
+  queued: {
+    label: "Queued",
+    text: "text-fg-muted",
+    dot: "bg-fg-subtle",
+    icon: CircleDashed,
+    iconClass: "text-fg-subtle",
+  },
   building: {
     label: "Building",
-    tone: "warning",
+    text: "text-warning",
     dot: "bg-warning animate-pulse",
     icon: LoaderCircle,
     iconClass: "text-warning motion-safe:animate-spin",
   },
-  ready: { label: "Ready", tone: "success", dot: "bg-success", icon: CircleCheck, iconClass: "text-success" },
-  error: { label: "Failed", tone: "danger", dot: "bg-danger", icon: CircleX, iconClass: "text-danger" },
+  ready: { label: "Ready", text: "text-fg-muted", dot: "bg-success", icon: CircleCheck, iconClass: "text-success" },
+  error: { label: "Failed", text: "text-danger", dot: "bg-danger", icon: CircleX, iconClass: "text-danger" },
 };
 
 // A status icon (check, cross, spinner), for activity feeds.
@@ -29,10 +36,10 @@ export function StatusIcon({ status, className = "" }) {
 export function StatusBadge({ status }) {
   const s = STATUS[status] ?? STATUS.queued;
   return (
-    <Badge tone={s.tone}>
-      <span aria-hidden="true" className={`size-1.5 rounded-full ${s.dot}`} />
+    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium ${s.text}`}>
+      <span aria-hidden="true" className={`size-2 rounded-full ${s.dot}`} />
       {s.label}
-    </Badge>
+    </span>
   );
 }
 

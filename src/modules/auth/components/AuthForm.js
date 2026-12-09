@@ -129,7 +129,7 @@ export default function AuthForm({ mode, redirectTo = "/dashboard", initialError
         {copy.switchText}{" "}
         <Link
           href={copy.switchHref}
-          className="rounded-full font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-foreground"
+          className="rounded-full font-semibold text-brand-fg transition-opacity hover:opacity-75"
         >
           {copy.switchLabel}
         </Link>

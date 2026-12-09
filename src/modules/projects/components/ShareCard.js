@@ -110,7 +110,7 @@ export default function ShareCard({ projectId, live, share: value, onShareChange
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-w-0 flex-1 truncate rounded-full text-sm text-foreground underline-offset-4 hover:underline"
+                className="min-w-0 flex-1 truncate rounded-full text-sm text-foreground transition-colors hover:text-brand-fg"
               >
                 {url}
               </a>

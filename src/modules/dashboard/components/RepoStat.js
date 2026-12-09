@@ -26,7 +26,7 @@ export default function RepoStat({ github, projects }) {
         hint={
           <a
             href={githubConnectHref("/dashboard")}
-            className="inline-flex items-center gap-1 rounded-full font-medium text-brand-fg underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1 rounded-full font-medium text-brand-fg transition-opacity hover:opacity-75"
           >
             Connect GitHub
             <ArrowRight className="size-3.5" />

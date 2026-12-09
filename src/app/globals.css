@@ -13,11 +13,24 @@
   border-border   lines         border-border-strong  hovered lines
   text-foreground main text     text-fg-muted  secondary   text-fg-subtle  hints
 
-  The brand color is black in light mode and white in dark mode
-  (logo, main buttons, "you are here"):
+  The brand color is a muted indigo. Use it sparingly: main buttons, links,
+  small tinted icon tiles, the focus ring. It marks the one thing to do, it
+  doesn't decorate.
   bg-brand        solid fill, with text-brand-contrast on it (hover:bg-brand-hover)
-  bg-brand-soft   gray tint, with text-brand-fg on it
-  text-brand-fg   brand-colored text and icons
+  bg-brand-soft   indigo tint, with text-brand-fg on it
+  text-brand-fg   brand-colored text and icons (lighter in dark mode so it
+                  stays readable)
+
+  Layers: the page (bg-background) is the lowest, cards (bg-surface) sit on
+  it, and a picked tab or segment is raised one more step (white with a hairline
+  in light mode, bg-accent in dark). Nothing is inverted to white-on-black.
+  Status (ready, failed, building) is a small colored dot, and only the
+  attention states get colored text, so a long list stays calm.
+
+  bg-ink is for the few solid marks (landing step numbers, picked framework
+  tile): near-black in light mode, off-white in dark, with text-ink-contrast
+  Every text/background pair above was checked for WCAG AA contrast (4.5:1)
+  in both themes. Re-check when changing a value.
 
   success / warning / danger   status colors only (text-success, bg-danger/10, ...)
 
@@ -36,48 +49,54 @@
   give them their own text size: they follow the text around them.
 */
 :root {
-  --background: #fafafa;
+  /* Calm, low-glare palette: neutral cool grays (no color cast), soft ink
+     instead of pure black, and one muted indigo accent. */
+  --background: #f4f5f8;
   --surface: #ffffff;
-  --muted: #f4f4f5;
-  --accent: #e4e4e7;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --foreground: #09090b;
-  --fg-muted: #52525b;
-  --fg-subtle: #71717a;
-  --fg-faint: #a1a1aa;
-  --brand: #09090b;
-  --brand-hover: #27272a;
-  --brand-soft: #ececee;
-  --brand-fg: #09090b;
-  --brand-contrast: #fafafa;
-  --success: #059669;
-  --warning: #b45309;
-  --danger: #dc2626;
-  --ring: #09090b;
+  --muted: #eceef2;
+  --accent: #e0e3e9;
+  --border: #e1e4ea;
+  --border-strong: #cbd0d9;
+  --foreground: #161a22;
+  --fg-muted: #4a515e;
+  --fg-subtle: #626b7a;
+  --fg-faint: #8a919f;
+  --brand: #5560cf;
+  --brand-hover: #4752bd;
+  --brand-soft: #eef0fb;
+  --brand-fg: #4450b8;
+  --brand-contrast: #ffffff;
+  --ink: #1d2128;
+  --ink-contrast: #ffffff;
+  --success: #047857;
+  --warning: #a14a07;
+  --danger: #c81e1e;
+  --ring: #5560cf;
   color-scheme: light;
 }
 
 .dark {
-  --background: #000000;
-  --surface: #09090b;
-  --muted: #18181b;
-  --accent: #27272a;
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --foreground: #fafafa;
-  --fg-muted: #a1a1aa;
-  --fg-subtle: #71717a;
-  --fg-faint: #52525b;
-  --brand: #fafafa;
-  --brand-hover: #d4d4d8;
-  --brand-soft: #1f1f23;
-  --brand-fg: #fafafa;
-  --brand-contrast: #000000;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --danger: #f87171;
-  --ring: #fafafa;
+  --background: #0d0f13;
+  --surface: #14171c;
+  --muted: #1a1e24;
+  --accent: #242932;
+  --border: #252a33;
+  --border-strong: #373e4a;
+  --foreground: #e7e9ee;
+  --fg-muted: #9ba2b0;
+  --fg-subtle: #8189a0;
+  --fg-faint: #5f6674;
+  --brand: #5e6ad2;
+  --brand-hover: #525dc4;
+  --brand-soft: #1e2238;
+  --brand-fg: #a0a9ee;
+  --brand-contrast: #ffffff;
+  --ink: #e7e9ee;
+  --ink-contrast: #0f1115;
+  --success: #4cc9a0;
+  --warning: #e5b04a;
+  --danger: #ef7f7f;
+  --ring: #a0a9ee;
   color-scheme: dark;
 }
 
@@ -97,6 +116,8 @@
   --color-brand-soft: var(--brand-soft);
   --color-brand-fg: var(--brand-fg);
   --color-brand-contrast: var(--brand-contrast);
+  --color-ink: var(--ink);
+  --color-ink-contrast: var(--ink-contrast);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { GitBranch, Rocket, SearchX } from "lucide-react";
+import { LayoutGrid, List, Rocket, SearchX } from "lucide-react";
 import { useState } from "react";
+import DeploymentCard, { commitSummary, SourceLine } from "@/modules/projects/components/DeploymentCard";
 import { StatusBadge } from "@/modules/projects/components/DeploymentStatus";
 import ProjectAvatar from "@/modules/projects/components/ProjectAvatar";
 import GithubIcon from "@/shared/components/GithubIcon";
@@ -22,6 +23,12 @@ const FILTERS = [
   { value: "active", label: "In progress", matches: (d) => d.isActive },
 ];
 
+// Boxes or one line each, the same switch as the project list on Overview.
+const LAYOUTS = [
+  { value: "grid", label: "Grid view", icon: <LayoutGrid />, iconOnly: true },
+  { value: "list", label: "List view", icon: <List />, iconOnly: true },
+];
+
 const COLUMNS = [
   { label: "Deployment" },
   { label: "Status" },
@@ -29,11 +36,12 @@ const COLUMNS = [
   { label: "Created", className: "hidden sm:table-cell text-right" },
 ];
 
-// Every deployment across the user's projects, with a status filter and a
-// search box. Each row opens its project.
+// Every deployment across the user's projects, with a status filter, a search
+// box and a grid/list switch. Each row or card opens its project.
 export default function DeploymentsTable({ deployments, initialStatus }) {
   const [status, setStatus] = useState(FILTERS.some((f) => f.value === initialStatus) ? initialStatus : "all");
   const [query, setQuery] = useState("");
+  const [layout, setLayout] = useState("list");
 
   if (deployments.length === 0) {
     return (
@@ -69,13 +77,16 @@ export default function DeploymentsTable({ deployments, initialStatus }) {
             onChange={setStatus}
           />
         </div>
-        <SearchInput
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search project or commit…"
-          aria-label="Search deployments"
-          className="sm:w-72"
-        />
+        <div className="flex items-center gap-2">
+          <SearchInput
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search project or commit…"
+            aria-label="Search deployments"
+            className="flex-1 sm:w-72 sm:flex-none"
+          />
+          <SegmentedControl label="Layout" options={LAYOUTS} value={layout} onChange={setLayout} />
+        </div>
       </div>
 
       {visible.length === 0 ? (
@@ -89,6 +100,13 @@ export default function DeploymentsTable({ deployments, initialStatus }) {
             Show all deployments
           </Button>
         </EmptyState>
+      ) : layout === "grid" ? (
+        // As many ~300px columns as fit, so cards fill the row at any screen width.
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4">
+          {visible.map((d) => (
+            <DeploymentCard key={d.id} deployment={d} />
+          ))}
+        </ul>
       ) : (
         <Card>
           <div className="overflow-x-auto">
@@ -132,19 +150,8 @@ export default function DeploymentsTable({ deployments, initialStatus }) {
                       )}
                     </td>
                     <td className="hidden max-w-xs px-5 py-3 md:table-cell">
-                      <div className="truncate text-foreground">
-                        {d.commitMessage ?? (d.isActive ? "Waiting to start…" : "No commit message")}
-                      </div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-xs text-fg-subtle">
-                        <GitBranch className="size-3.5" />
-                        <code>{d.branch}</code>
-                        {d.commitSha && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <code>{d.commitSha.slice(0, 7)}</code>
-                          </>
-                        )}
-                      </div>
+                      <div className="truncate text-foreground">{commitSummary(d)}</div>
+                      <SourceLine deployment={d} className="mt-0.5" />
                     </td>
                     <td className="hidden px-5 py-3 text-right text-fg-subtle sm:table-cell" suppressHydrationWarning>
                       {timeAgo(d.createdAt)}

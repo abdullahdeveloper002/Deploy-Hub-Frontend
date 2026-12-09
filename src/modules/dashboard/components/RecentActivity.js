@@ -45,7 +45,7 @@ export default function RecentActivity({ deployments, limit = 6 }) {
                 <p className="text-sm text-fg-muted">
                   <Link
                     href={`/dashboard/projects/${d.projectId}`}
-                    className="rounded-full font-medium text-foreground underline-offset-4 hover:underline"
+                    className="rounded-full font-medium text-foreground transition-colors hover:text-brand-fg"
                   >
                     {d.projectName}
                   </Link>{" "}

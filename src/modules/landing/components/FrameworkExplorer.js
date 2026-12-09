@@ -66,7 +66,7 @@ export default function FrameworkExplorer() {
           {FRAMEWORKS.map((framework) => (
             <label
               key={framework.name}
-              className="group relative flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-transparent px-0.5 py-3 text-center transition-colors hover:border-border hover:bg-muted has-checked:border-brand has-checked:bg-brand has-checked:text-brand-contrast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+              className="group relative flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-transparent px-0.5 py-3 text-center transition-colors hover:border-border hover:bg-muted has-checked:border-ink has-checked:bg-ink has-checked:text-ink-contrast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
             >
               <input
                 type="radio"
@@ -78,7 +78,7 @@ export default function FrameworkExplorer() {
               />
               <span
                 aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-fg group-has-checked:bg-brand-contrast group-has-checked:text-brand"
+                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-fg group-has-checked:bg-ink-contrast group-has-checked:text-ink"
               >
                 <FrameworkIcon name={framework.name} className="size-5" />
               </span>
