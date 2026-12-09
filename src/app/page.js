@@ -23,18 +23,8 @@ export default async function Home() {
           <RingBackdrop glow className="-z-10 top-24" />
 
           <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-20 pt-14 text-center sm:px-8 sm:pt-20">
-            <a
-              href="#how-it-works"
-              className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 py-1 pl-1.5 pr-3 text-xs font-medium text-fg-muted shadow-sm backdrop-blur transition-colors hover:border-border-strong hover:text-foreground motion-safe:animate-rise-in"
-            >
-              <span className="rounded-full bg-brand px-2 py-0.5 text-brand-contrast">New</span>
-              Monorepo support with Root Directory
-              <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-            </a>
-
             <h1
-              className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
-              style={{ animationDelay: "60ms" }}
+              className="max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
             >
               Push your code.
               <br />

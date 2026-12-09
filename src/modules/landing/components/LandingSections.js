@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Check,
   FolderTree,
   GitBranch,
   History,
@@ -42,6 +43,9 @@ const FEATURES = [
   { icon: Share2, title: "Public share link", text: "Open your local deployment to the internet with a temporary link you can send to anyone." },
 ];
 
+// Short reassurances under the final button. Each one is already true (see FEATURES).
+const CTA_POINTS = ["Private repositories", "Live build logs", "Monorepo ready"];
+
 function SectionIntro({ eyebrow, title, text }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
@@ -77,24 +81,25 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-20 mx-auto max-w-6xl px-5 py-24 sm:px-8">
       <SectionIntro eyebrow="How it works" title="From repository to live site in three steps" />
-      <ol className="mt-14 grid gap-4 md:grid-cols-3">
+      <ol className="relative mt-14 grid gap-6 md:grid-cols-3">
+        {/* One line through the center of every number circle (wide screens).
+            It runs from the middle of the first column to the middle of the
+            last; the circles sit on top of it. */}
+        <span
+          aria-hidden="true"
+          className="absolute left-[16.6%] right-[16.6%] top-6 hidden h-px bg-border-strong md:block"
+        />
         {STEPS.map((step, i) => (
-          <li
-            key={step.title}
-            className="relative flex flex-col rounded-3xl border border-border bg-surface p-6 shadow-xs transition-colors hover:border-border-strong sm:p-7"
-          >
-            <span className="flex size-10 items-center justify-center rounded-full bg-ink text-sm font-semibold text-ink-contrast">
+          <li key={step.title} className="relative flex flex-col items-center text-center">
+            <span className="flex size-12 items-center justify-center rounded-full bg-brand font-semibold text-brand-contrast ring-4 ring-brand-soft">
               {i + 1}
             </span>
-            {/* A short line to the next card (wide screens) */}
+            <h3 className="mt-5 font-semibold text-foreground">{step.title}</h3>
+            <p className="mt-2 max-w-xs text-sm text-pretty text-fg-muted">{step.text}</p>
+            {/* On phones the steps stack, so the connector is a short line down. */}
             {i < STEPS.length - 1 && (
-              <ArrowRight
-                aria-hidden="true"
-                className="absolute -right-[18px] top-1/2 z-10 hidden size-9 -translate-y-1/2 rounded-full border border-border bg-background p-2.5 text-fg-subtle md:block"
-              />
+              <span aria-hidden="true" className="mt-6 h-8 w-px bg-border-strong md:hidden" />
             )}
-            <h3 className="mt-6 text-lg font-semibold text-foreground">{step.title}</h3>
-            <p className="mt-2 text-sm text-pretty text-fg-muted">{step.text}</p>
           </li>
         ))}
       </ol>
@@ -131,16 +136,22 @@ export function FinalCta({ signedIn }) {
   return (
     <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
       {/* Always dark (like the sidebar and the framework console): a strong ending */}
-      <div className="dark relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-center sm:px-12 sm:py-20">
+      <div className="dark relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-center shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:px-12 sm:py-20">
         <RingBackdrop glow className="-z-10 top-1/2" />
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            Your next deploy is a few clicks away
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-fg-muted">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
+            Ready when you are
+          </p>
+          {/* Two lines, like the hero: the action first, the promise softer. */}
+          <h2 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance text-foreground sm:text-5xl">
+            Your next deploy{" "}
+            <span className="block text-fg-muted">is a few clicks away</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-pretty text-fg-muted">
+          <p className="mx-auto mt-5 max-w-lg text-pretty text-fg-muted">
             Connect a repository and watch it go live, with no servers or config files to set up.
           </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             {signedIn ? (
               <ButtonLink href="/dashboard" variant="primary" size="xl" className="group">
                 Go to dashboard
@@ -158,6 +169,14 @@ export function FinalCta({ signedIn }) {
               </>
             )}
           </div>
+          <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-fg-subtle">
+            {CTA_POINTS.map((point) => (
+              <li key={point} className="flex items-center gap-2">
+                <Check aria-hidden="true" className="text-brand-fg" />
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
