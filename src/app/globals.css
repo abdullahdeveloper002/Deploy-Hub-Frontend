@@ -13,19 +13,19 @@
   border-border   lines         border-border-strong  hovered lines
   text-foreground main text     text-fg-muted  secondary   text-fg-subtle  hints
 
-  The brand color is a muted indigo. Use it sparingly: main buttons, links,
-  small tinted icon tiles, the focus ring. It marks the one thing to do, it
-  doesn't decorate.
+  The brand color is teal green: main buttons, links, the picked tab, project
+  letters, small tinted icon tiles, the focus ring. Solid teal is for the main
+  action only; everything else uses the soft tint.
   bg-brand        solid fill, with text-brand-contrast on it (hover:bg-brand-hover)
-  bg-brand-soft   indigo tint, with text-brand-fg on it
+  bg-brand-soft   teal tint, with text-brand-fg on it
   text-brand-fg   brand-colored text and icons (lighter in dark mode so it
                   stays readable)
 
-  Layers: the page (bg-background) is the lowest, cards (bg-surface) sit on
-  it, and a picked tab or segment is raised one more step (white with a hairline
-  in light mode, bg-accent in dark). Nothing is inverted to white-on-black.
-  Status (ready, failed, building) is a small colored dot, and only the
-  attention states get colored text, so a long list stays calm.
+  Layers: the page (bg-background) is the lowest and cards (bg-surface) sit on
+  it. A picked tab or segment is the teal tint (bg-brand-soft text-brand-fg),
+  never inverted to white-on-black. Status (ready, failed, building) is a
+  tinted pill in its status color; green "ready" is a yellower green than the
+  teal accent so the two don't get mixed up.
 
   bg-ink is for the few solid marks (landing step numbers, picked framework
   tile): near-black in light mode, off-white in dark, with text-ink-contrast
@@ -49,54 +49,55 @@
   give them their own text size: they follow the text around them.
 */
 :root {
-  /* Calm, low-glare palette: neutral cool grays (no color cast), soft ink
-     instead of pure black, and one muted indigo accent. */
-  --background: #f4f5f8;
+  /* Fresh but calm: neutrals carry a slight teal tint (so they match the
+     accent instead of looking flat gray) and one teal-green accent. */
+  --background: #f3f7f6;
   --surface: #ffffff;
-  --muted: #eceef2;
-  --accent: #e0e3e9;
-  --border: #e1e4ea;
-  --border-strong: #cbd0d9;
-  --foreground: #161a22;
-  --fg-muted: #4a515e;
-  --fg-subtle: #626b7a;
-  --fg-faint: #8a919f;
-  --brand: #5560cf;
-  --brand-hover: #4752bd;
-  --brand-soft: #eef0fb;
-  --brand-fg: #4450b8;
+  --muted: #e9f0ee;
+  --accent: #dbe6e3;
+  --border: #dce5e3;
+  --border-strong: #c2cfcc;
+  --foreground: #111c1b;
+  --fg-muted: #44524f;
+  --fg-subtle: #5b6a67;
+  --fg-faint: #84928f;
+  --brand: #0f766e;
+  --brand-hover: #0c5f59;
+  --brand-soft: #dff3ef;
+  --brand-fg: #0b6b63;
   --brand-contrast: #ffffff;
-  --ink: #1d2128;
+  --ink: #14211f;
   --ink-contrast: #ffffff;
-  --success: #047857;
+  --success: #126f36;
   --warning: #a14a07;
   --danger: #c81e1e;
-  --ring: #5560cf;
+  --ring: #0f766e;
   color-scheme: light;
 }
 
 .dark {
-  --background: #0d0f13;
-  --surface: #14171c;
-  --muted: #1a1e24;
-  --accent: #242932;
-  --border: #252a33;
-  --border-strong: #373e4a;
-  --foreground: #e7e9ee;
-  --fg-muted: #9ba2b0;
-  --fg-subtle: #8189a0;
-  --fg-faint: #5f6674;
-  --brand: #5e6ad2;
-  --brand-hover: #525dc4;
-  --brand-soft: #1e2238;
-  --brand-fg: #a0a9ee;
-  --brand-contrast: #ffffff;
-  --ink: #e7e9ee;
-  --ink-contrast: #0f1115;
-  --success: #4cc9a0;
+  /* In dark mode the accent is a bright teal with dark text on it. */
+  --background: #0a100f;
+  --surface: #101817;
+  --muted: #17211f;
+  --accent: #1f2c2a;
+  --border: #22302d;
+  --border-strong: #33443f;
+  --foreground: #e6eeec;
+  --fg-muted: #9aaba7;
+  --fg-subtle: #7f918d;
+  --fg-faint: #5a6b67;
+  --brand: #2cc9b5;
+  --brand-hover: #4fd8c6;
+  --brand-soft: #10322e;
+  --brand-fg: #5fe0cf;
+  --brand-contrast: #04211e;
+  --ink: #e6eeec;
+  --ink-contrast: #0a100f;
+  --success: #4ade80;
   --warning: #e5b04a;
-  --danger: #ef7f7f;
-  --ring: #a0a9ee;
+  --danger: #f08a8a;
+  --ring: #5fe0cf;
   color-scheme: dark;
 }
 

@@ -9,7 +9,7 @@ export default function ProjectAvatar({ name, size = "md" }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full bg-muted font-semibold uppercase text-foreground ring-1 ring-inset ring-border ${SIZES[size]}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-brand-soft font-semibold uppercase text-brand-fg ring-1 ring-inset ring-brand/15 ${SIZES[size]}`}
     >
       {name[0]}
     </span>

@@ -44,7 +44,7 @@ export function Tabs({ id, label, tabs, value, onChange, className = "" }) {
             onClick={() => onChange(tab.value)}
             className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm transition-colors ${
               selected
-                ? "bg-surface font-medium text-foreground shadow-xs ring-1 ring-border-strong/60 dark:bg-accent dark:shadow-none"
+                ? "bg-brand-soft font-medium text-brand-fg ring-1 ring-inset ring-brand/20"
                 : "text-fg-muted hover:bg-muted hover:text-foreground"
             }`}
           >
@@ -53,7 +53,7 @@ export function Tabs({ id, label, tabs, value, onChange, className = "" }) {
             {tab.count !== undefined && (
               <span
                 className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs tabular-nums ${
-                  selected ? "bg-muted text-foreground dark:bg-background/60" : "bg-muted text-fg-muted"
+                  selected ? "bg-brand/15" : "bg-muted text-fg-muted"
                 }`}
               >
                 {tab.count}

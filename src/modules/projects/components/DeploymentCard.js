@@ -49,9 +49,7 @@ export default function DeploymentCard({ deployment: d }) {
             {d.isCurrent && <Badge tone="brand">Current</Badge>}
           </div>
         </div>
-        <span className="pt-0.5">
-          <StatusBadge status={d.status} />
-        </span>
+        <StatusBadge status={d.status} />
       </div>
 
       <div className="px-5 pb-4">

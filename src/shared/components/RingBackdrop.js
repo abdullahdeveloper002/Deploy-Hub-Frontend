@@ -3,7 +3,7 @@
 // center (e.g. "top-0"); the parent needs `relative overflow-hidden`.
 //
 // `glow` adds depth in the brand color: each circle is also filled with a
-// barely-there indigo tint, so the middle reads a little stronger than the
+// barely-there teal tint, so the middle reads a little stronger than the
 // edges, in solid steps. The outer rings fade out one by one.
 const SIZES = [360, 560, 760, 960, 1160];
 const RING_OPACITY = ["opacity-100", "opacity-100", "opacity-80", "opacity-60", "opacity-40"];
