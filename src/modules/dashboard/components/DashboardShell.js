@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { LogOut, Menu, Moon, Plus, Sun } from "lucide-react";
 import { useState } from "react";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
+import NotificationBell from "@/modules/dashboard/components/NotificationBell";
 import Sidebar, { NAV } from "@/modules/dashboard/components/Sidebar";
 import UserMenu from "@/modules/dashboard/components/UserMenu";
 import { useLiveProjects } from "@/modules/dashboard/hooks/useLiveProjects";
@@ -103,6 +104,9 @@ export default function DashboardShell({ user, github, projects: initialProjects
       >
         <Header
           user={user}
+          projects={projects}
+          github={github}
+          connectHref={githubConnectHref(pathname)}
           page={pageFor(pathname, projects)}
           navOpen={navOpen}
           onOpenNav={() => setNavOpen(true)}
@@ -119,8 +123,8 @@ export default function DashboardShell({ user, github, projects: initialProjects
   );
 }
 
-// The bar across the top: where you are, and your profile.
-function Header({ user, page, navOpen, onOpenNav }) {
+// The bar across the top: where you are, your alerts, and your profile.
+function Header({ user, projects, github, connectHref, page, navOpen, onOpenNav }) {
   const parent = page.parent && { href: page.parent, ...PAGES[page.parent] };
 
   return (
@@ -151,6 +155,7 @@ function Header({ user, page, navOpen, onOpenNav }) {
       </nav>
 
       {/* The theme switch lives in the profile menu (and in the Overview search). */}
+      <NotificationBell projects={projects} github={github} connectHref={connectHref} />
       <UserMenu user={user} />
     </header>
   );
