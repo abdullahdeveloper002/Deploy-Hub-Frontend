@@ -68,7 +68,7 @@ export default function ProductPreview() {
             <Lock className="size-3" />
             <span className="truncate">deployhub.app/dashboard/projects/my-portfolio</span>
           </div>
-          <span className="hidden w-[46px] sm:block" />
+          <span className="hidden w-[2.875rem] sm:block" />
         </div>
 
         <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">

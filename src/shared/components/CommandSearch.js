@@ -110,14 +110,17 @@ export default function CommandSearch({ value, onChange, placeholder, label, dis
         setExpanded(false);
         close();
       }}
-      // No width animation on phones, where the open box moves to its own row.
-      className={`relative h-10 sm:transition-[width] sm:duration-200 motion-reduce:transition-none ${
+      // The box grows out of the icon (it stays pinned to the right, so it
+      // opens toward the left). No animation on phones, where the open box
+      // moves to its own row. `@container`: the input sizes its padding from
+      // the box width (see below).
+      className={`@container relative h-10 sm:transition-[width] sm:duration-200 sm:ease-out motion-reduce:transition-none ${
         open ? `w-full min-w-0 ${openClassName}` : "w-10 shrink-0"
       }`}
     >
       {open ? (
         <>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle" />
           <input
             ref={inputRef}
             type="search"
@@ -140,7 +143,11 @@ export default function CommandSearch({ value, onChange, placeholder, label, dis
             aria-autocomplete="list"
             autoComplete="off"
             spellCheck={false}
-            className={inputStyles("pl-10 pr-10 [&::-webkit-search-cancel-button]:hidden")}
+            // The side padding shrinks with the box, so the input can be as narrow as
+            // the icon button it grows out of (no jump on the first frame).
+            className={inputStyles(
+              "pl-[min(2.5rem,calc(50cqw-1px))] pr-[min(2.5rem,calc(50cqw-1px))] [&::-webkit-search-cancel-button]:hidden",
+            )}
           />
           <button
             type="button"
@@ -150,7 +157,7 @@ export default function CommandSearch({ value, onChange, placeholder, label, dis
             onMouseDown={(e) => e.preventDefault()}
             // detail is 0 when pressed from the keyboard.
             onClick={(e) => collapse({ refocus: e.detail === 0 })}
-            className="absolute right-1 top-1 flex size-8 cursor-pointer items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-muted hover:text-foreground"
+            className="absolute right-1 top-1 flex size-8 cursor-pointer items-center justify-center rounded-full text-fg-subtle opacity-0 transition-colors hover:bg-muted hover:text-foreground @min-[10rem]:opacity-100"
           >
             <X />
           </button>

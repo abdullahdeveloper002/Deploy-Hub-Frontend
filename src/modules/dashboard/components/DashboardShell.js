@@ -8,6 +8,7 @@ import { useLogout } from "@/modules/auth/hooks/useLogout";
 import Sidebar, { NAV } from "@/modules/dashboard/components/Sidebar";
 import UserMenu from "@/modules/dashboard/components/UserMenu";
 import { useLiveProjects } from "@/modules/dashboard/hooks/useLiveProjects";
+import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
 import { githubConnectHref } from "@/modules/github/lib/github";
 import { toggleTheme, useTheme } from "@/modules/theme/lib/theme";
 import { CommandsContext } from "@/shared/components/CommandSearch";
@@ -36,9 +37,20 @@ function pageFor(pathname, projects) {
 // The frame around every dashboard page: sidebar on the left (a slide-out
 // menu on phones), and the header on top. It also lists the pages and actions
 // that the Overview search box can open.
-export default function DashboardShell({ user, github, projects: initialProjects, children }) {
+//
+// On wide screens the sidebar can be collapsed to a rail of icons. The choice
+// is remembered in a cookie, which the layout reads (`initialCollapsed`).
+export default function DashboardShell({ user, github, projects: initialProjects, initialCollapsed = false, children }) {
   const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(initialCollapsed);
+
+  function toggleCollapsed() {
+    const next = !collapsed;
+    setCollapsed(next);
+    saveSidebarCollapsed(next);
+  }
+
   const { logout } = useLogout();
   const dark = useTheme() === "dark";
   // Kept fresh so the sidebar can show how many builds are running.
@@ -73,12 +85,22 @@ export default function DashboardShell({ user, github, projects: initialProjects
 
   return (
     <div className="flex flex-1">
-      {/* Desktop sidebar. `dark` keeps it black in both themes. */}
-      <aside className="dark fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-surface text-foreground lg:block">
-        <Sidebar {...sidebarProps} />
+      {/* Desktop sidebar. `dark` keeps it dark in both themes. Its width and
+          the page's left padding slide together when it collapses. */}
+      <aside
+        id="dashboard-sidebar"
+        className={`dark fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-surface text-foreground motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out lg:block ${
+          collapsed ? "w-[4.75rem]" : "w-64"
+        }`}
+      >
+        <Sidebar {...sidebarProps} collapsed={collapsed} onToggleCollapse={toggleCollapsed} />
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
+      <div
+        className={`flex min-w-0 flex-1 flex-col motion-safe:transition-[padding] motion-safe:duration-200 motion-safe:ease-out ${
+          collapsed ? "lg:pl-[4.75rem]" : "lg:pl-64"
+        }`}
+      >
         <Header
           user={user}
           page={pageFor(pathname, projects)}

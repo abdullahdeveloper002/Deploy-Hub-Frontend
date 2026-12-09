@@ -12,7 +12,7 @@ export default function SettingsSection({ id, title, children }) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="grid scroll-mt-16 grid-cols-1 gap-4 py-8 last:pb-0 xl:grid-cols-[260px_minmax(0,1fr)] xl:gap-10 2xl:grid-cols-[340px_minmax(0,1fr)]"
+      className="grid scroll-mt-16 grid-cols-1 gap-4 py-8 last:pb-0 xl:grid-cols-[16.25rem_minmax(0,1fr)] xl:gap-10 2xl:grid-cols-[21.25rem_minmax(0,1fr)]"
     >
       <h2 id={`${id}-title`} className="min-w-0 text-base font-semibold text-foreground">
         {title}
@@ -38,7 +38,7 @@ export function SettingRow({ icon, title, badge, description, children }) {
         </div>
       </div>
       {/* pl-[54px]: lines the buttons up with the text on phones (icon + gap) */}
-      {children && <div className="flex flex-wrap items-center gap-2 pl-[54px] sm:shrink-0 sm:pl-0">{children}</div>}
+      {children && <div className="flex flex-wrap items-center gap-2 pl-[3.375rem] sm:shrink-0 sm:pl-0">{children}</div>}
     </div>
   );
 }

@@ -22,7 +22,7 @@ export default function ProfileCard({ user }) {
 // Label, value, copy button. On phones the label sits above the value.
 function DetailRow({ label, value, copyLabel, mono = false }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-6 py-3 sm:grid-cols-[140px_minmax(0,1fr)_auto]">
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-6 py-3 sm:grid-cols-[8.75rem_minmax(0,1fr)_auto]">
       <dt className="col-span-2 text-fg-muted sm:col-span-1">{label}</dt>
       <dd className="truncate text-foreground">{mono ? <code>{value}</code> : value}</dd>
       <dd>

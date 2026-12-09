@@ -60,7 +60,7 @@ export default function ProjectCard({ project }) {
               {project.name}
             </Link>
           </h3>
-          <SiteAddress project={project} className="mt-0.5 text-[13px]" />
+          <SiteAddress project={project} className="mt-0.5 text-[0.8125rem]" />
         </div>
         {latest && <StatusBadge status={latest.status} />}
       </div>

@@ -35,7 +35,7 @@ export default async function NewProjectPage({ searchParams }) {
         {!github.connected ? (
           <ConnectGithubCard configured={github.configured} connectHref={connectHref} />
         ) : (
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18.75rem]">
             <RepoList repos={repos} projects={projects} error={reposError} />
 
             <GithubAccountCard title="Git account" github={github}>

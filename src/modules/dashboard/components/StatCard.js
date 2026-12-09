@@ -69,7 +69,7 @@ export function StatCardSkeleton({ label }) {
       <dt className={LABEL}>{label}</dt>
       <dd className={VALUE}>
         <span className="sr-only">Loading…</span>
-        <Skeleton className="h-[30px] w-12" />
+        <Skeleton className="h-[1.875rem] w-12" />
       </dd>
       <dd className={HINT}>
         <Skeleton className="h-5 w-28 max-w-full" />

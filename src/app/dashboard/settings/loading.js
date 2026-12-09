@@ -10,8 +10,8 @@ export default function SettingsLoading() {
       </Container>
       <Container className="py-6">
         <div className="divide-y divide-border border-t border-border">
-          {["h-[240px]", "h-[148px]", "h-[82px]"].map((height) => (
-            <div key={height} className="grid grid-cols-1 gap-4 py-8 xl:grid-cols-[260px_minmax(0,1fr)] xl:gap-10 2xl:grid-cols-[340px_minmax(0,1fr)]">
+          {["h-[15rem]", "h-[9.25rem]", "h-[5.125rem]"].map((height) => (
+            <div key={height} className="grid grid-cols-1 gap-4 py-8 xl:grid-cols-[16.25rem_minmax(0,1fr)] xl:gap-10 2xl:grid-cols-[21.25rem_minmax(0,1fr)]">
               <Skeleton className="h-4 w-28" />
               <Skeleton className={`rounded-lg ${height}`} />
             </div>

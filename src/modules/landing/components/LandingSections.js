@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import {
   ArrowRight,
-  Check,
   FolderTree,
   GitBranch,
   History,
@@ -9,12 +9,11 @@ import {
   Share2,
   SquareTerminal,
 } from "lucide-react";
-import FrameworkExplorer from "@/modules/landing/components/FrameworkExplorer";
+import FrameworkRow from "@/modules/landing/components/FrameworkRow";
 import { SECTIONS } from "@/modules/landing/components/LandingHeader";
 import Logo from "@/shared/components/Logo";
 import RingBackdrop from "@/shared/components/RingBackdrop";
 import { ButtonLink } from "@/shared/components/ui/button";
-import Code from "@/shared/components/ui/code";
 
 // The parts of the home page below the hero. Everything listed here is
 // something the app really does today.
@@ -43,12 +42,9 @@ const FEATURES = [
   { icon: Share2, title: "Public share link", text: "Open your local deployment to the internet with a temporary link you can send to anyone." },
 ];
 
-// Short reassurances under the final button. Each one is already true (see FEATURES).
-const CTA_POINTS = ["Private repositories", "Live build logs", "Monorepo ready"];
-
 function SectionIntro({ eyebrow, title, text }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className="reveal mx-auto max-w-2xl text-center">
       <p className="inline-flex rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-fg-muted shadow-xs">
         {eyebrow}
       </p>
@@ -61,17 +57,18 @@ function SectionIntro({ eyebrow, title, text }) {
 export function Frameworks() {
   return (
     <section id="frameworks" className="scroll-mt-20 border-y border-border bg-surface/60">
-      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
+      <div className="mx-auto max-w-5xl px-5 pt-14 sm:px-8">
         <SectionIntro
           eyebrow="Frameworks"
           title="Your framework, detected automatically"
-          text="Pick one to see how it gets built and published."
+          text="Deploy Hub reads your project and picks the right build for it."
         />
-        <FrameworkExplorer />
-        <p className="mt-4 text-center text-sm text-pretty text-fg-subtle">
-          Not listed? Any <Code>npm run build</Code> that writes to <Code>dist</Code>, <Code>build</Code>,{" "}
-          <Code>out</Code>, <Code>public</Code> or <Code>_site</Code> deploys too.
-        </p>
+      </div>
+      {/* Same width as the header bar (its outer padding and max-w-6xl), so the strip runs edge to edge of it. */}
+      <div className="px-3 pb-14 sm:px-5">
+        <div className="reveal mx-auto max-w-6xl">
+          <FrameworkRow />
+        </div>
       </div>
     </section>
   );
@@ -87,10 +84,14 @@ export function HowItWorks() {
             last; the circles sit on top of it. */}
         <span
           aria-hidden="true"
-          className="absolute left-[16.6%] right-[16.6%] top-6 hidden h-px bg-border-strong md:block"
+          className="reveal-line absolute left-[16.6%] right-[16.6%] top-6 hidden h-px bg-border-strong md:block"
         />
         {STEPS.map((step, i) => (
-          <li key={step.title} className="relative flex flex-col items-center text-center">
+          <li
+            key={step.title}
+            className="reveal relative flex flex-col items-center text-center"
+            style={{ "--reveal-i": i }}
+          >
             <span className="flex size-12 items-center justify-center rounded-full bg-brand font-semibold text-brand-contrast ring-4 ring-brand-soft">
               {i + 1}
             </span>
@@ -117,13 +118,16 @@ export function Features() {
           text="The parts of deploying that usually take an afternoon, handled for you."
         />
         <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(({ icon: Icon, title, text }) => (
+          {FEATURES.map(({ icon: Icon, title, text }, i) => (
             <li key={title} className="group bg-surface p-6 transition-colors hover:bg-muted/50 sm:p-7">
-              <span className="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand-fg transition-transform group-hover:-translate-y-0.5 [&_svg]:size-[18px]">
-                <Icon />
-              </span>
-              <h3 className="mt-5 font-semibold text-foreground">{title}</h3>
-              <p className="mt-2 text-sm text-pretty text-fg-muted">{text}</p>
+              {/* The card itself stays put; what is inside it eases in, one card after another along a row. */}
+              <div className="reveal" style={{ "--reveal-i": i % 3 }}>
+                <span className="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand-fg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 [&_svg]:size-[1.125rem]">
+                  <Icon />
+                </span>
+                <h3 className="mt-5 font-semibold text-foreground">{title}</h3>
+                <p className="mt-2 text-sm text-pretty text-fg-muted">{text}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -136,7 +140,7 @@ export function FinalCta({ signedIn }) {
   return (
     <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
       {/* Always dark (like the sidebar and the framework console): a strong ending */}
-      <div className="dark relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-center shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:px-12 sm:py-20">
+      <div className="dark reveal relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-center shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:px-12 sm:py-20">
         <RingBackdrop glow className="-z-10 top-1/2" />
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-fg-muted">
@@ -169,19 +173,16 @@ export function FinalCta({ signedIn }) {
               </>
             )}
           </div>
-          <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-fg-subtle">
-            {CTA_POINTS.map((point) => (
-              <li key={point} className="flex items-center gap-2">
-                <Check aria-hidden="true" className="text-brand-fg" />
-                {point}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
   );
 }
+
+const FOOTER_LINKS = [
+  ...SECTIONS.map((section) => ({ href: `#${section.id}`, label: section.label })),
+  { href: "/login", label: "Log in" },
+];
 
 export function LandingFooter() {
   return (
@@ -189,18 +190,25 @@ export function LandingFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-fg-subtle sm:flex-row sm:px-8">
         <div className="flex items-center gap-3">
           <Logo />
-          <span className="hidden sm:inline">·</span>
+          <span aria-hidden="true" className="hidden sm:inline">
+            ·
+          </span>
           <span>© {new Date().getFullYear()} Deploy Hub</span>
         </div>
-        <nav aria-label="Footer" className="flex gap-5">
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="rounded-full transition-colors hover:text-foreground">
-              {s.label}
-            </a>
+        {/* A dot between neighbours; the links stay a plain row. */}
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-3">
+          {FOOTER_LINKS.map((link, i) => (
+            <Fragment key={link.href}>
+              {i > 0 && (
+                <span aria-hidden="true" className="select-none max-[379px]:hidden">
+                  ·
+                </span>
+              )}
+              <Link href={link.href} className="rounded-full transition-colors hover:text-foreground">
+                {link.label}
+              </Link>
+            </Fragment>
           ))}
-          <Link href="/login" className="rounded-full transition-colors hover:text-foreground">
-            Log in
-          </Link>
         </nav>
       </div>
     </footer>

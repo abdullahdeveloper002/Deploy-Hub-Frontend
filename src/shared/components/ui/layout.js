@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react";
 // too long on very wide monitors. The header uses the same side padding,
 // so its right edge lines up with the cards below.
 export function Container({ className = "", children }) {
-  return <div className={`w-full max-w-[1760px] px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
+  return <div className={`w-full max-w-[110rem] px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
 
 // The title at the top of each dashboard page. With `tabs` (a <Tabs />),
@@ -49,7 +49,7 @@ export function Skeleton({ className = "" }) {
 // settings rows, "lg" for empty states.
 const TILE_SIZES = {
   sm: "size-9",
-  md: "size-10 [&_svg]:size-[18px]",
+  md: "size-10 [&_svg]:size-[1.125rem]",
   lg: "size-14 [&_svg]:size-6",
 };
 const TILE_TONES = {

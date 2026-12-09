@@ -12,7 +12,7 @@ export default function FrameworkLogos() {
       <ul className="flex items-center gap-4 text-fg-muted">
         {SHOWN.map(({ name }) => (
           <li key={name} title={name} className="transition-colors hover:text-foreground">
-            <FrameworkIcon name={name} className="size-[18px]" />
+            <FrameworkIcon name={name} className="size-[1.125rem]" />
             <span className="sr-only">{name}</span>
           </li>
         ))}

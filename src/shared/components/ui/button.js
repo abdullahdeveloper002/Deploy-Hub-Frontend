@@ -1,7 +1,9 @@
 import Link from "next/link";
 
 const BASE =
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-colors " +
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium " +
+  // A small press: the button sinks a touch while it is clicked.
+  "transition-[color,background-color,border-color,box-shadow,transform] duration-150 motion-safe:active:scale-[0.97] " +
   "disabled:pointer-events-none disabled:opacity-50";
 
 const VARIANTS = {

@@ -49,7 +49,7 @@ export default function ProjectsBrowser({ projects }) {
 
       {visible.length === 0 ? (
         <EmptyState
-          className="min-h-[280px]"
+          className="min-h-[17.5rem]"
           icon={<SearchX />}
           title={`No projects match “${query.trim()}”`}
         >
@@ -57,7 +57,7 @@ export default function ProjectsBrowser({ projects }) {
         </EmptyState>
       ) : layout === "grid" ? (
         // As many ~300px columns as fit, so cards fill the row at any screen width.
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18.75rem),1fr))] gap-4">
           {visible.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

@@ -97,7 +97,7 @@ export default async function DashboardPage({ searchParams }) {
         ) : (
           <div
             className={`grid items-start gap-6 ${
-              hasRail ? "xl:grid-cols-[minmax(0,1fr)_340px] 2xl:grid-cols-[minmax(0,1fr)_380px]" : ""
+              hasRail ? "xl:grid-cols-[minmax(0,1fr)_21.25rem] 2xl:grid-cols-[minmax(0,1fr)_23.75rem]" : ""
             }`}
           >
             <ProjectsBrowser projects={projects} />

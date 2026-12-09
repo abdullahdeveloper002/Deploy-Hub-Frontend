@@ -139,11 +139,25 @@
   --animate-dialog-in: dialog-in 140ms ease-out;
   --animate-drawer-in: drawer-in 220ms cubic-bezier(0.32, 0.72, 0, 1);
   --animate-rise-in: rise-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marquee: marquee 120s linear infinite;
+  --animate-bar-grow: bar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes rise-in {
     from {
       opacity: 0;
       transform: translateY(8px);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
     }
   }
 
@@ -167,6 +181,15 @@
     html {
       scroll-behavior: smooth;
     }
+  }
+
+  /* Very wide windows (big monitors, or a zoomed-out browser): past 1920px
+     wide the whole interface grows with the window instead of staying small in
+     the middle. Sizes are in rem, so everything scales together. It stops at
+     1.5x, and it never grows faster than the window's height allows (1.9vh),
+     so a wide but short window doesn't end up with content cut off. */
+  html {
+    font-size: clamp(100%, min(0.8333vw, 1.9vh), 150%);
   }
 
   body {
@@ -207,6 +230,47 @@
     width: 1rem;
     height: 1rem;
     flex-shrink: 0;
+  }
+}
+
+/* Home page: blocks ease in (a short fade and rise) as they scroll into view.
+   Pure CSS, driven by the scroll position, so there is no script to wait for
+   and nothing is hidden before the page loads. Browsers that can't do it (and
+   people who ask for less motion) simply see everything at once.
+
+   .reveal       a block that eases in. Set style={{ "--reveal-i": n }} on
+                 neighbours to make them follow one after the other.
+   .reveal-line  a line that draws itself from left to right.
+
+   Only the "before" state is held (fill-mode: backwards), so once a block has
+   arrived it is a normal element again and hover effects work on it. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes reveal-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-i, 0) * 8%) entry calc(50% + var(--reveal-i, 0) * 8%);
+    }
+
+    .reveal-line {
+      transform-origin: left;
+      animation: reveal-line linear backwards;
+      animation-timeline: view();
+      animation-range: entry 30% entry 100%;
+    }
   }
 }
 

@@ -171,7 +171,7 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
                           <span className="text-fg-faint @max-md:hidden">/</span>
                         </>
                       )}
-                      <span className={`truncate font-medium text-foreground ${detailed ? "text-[15px]" : ""}`}>
+                      <span className={`truncate font-medium text-foreground ${detailed ? "text-[0.9375rem]" : ""}`}>
                         {repo.name}
                       </span>
                       {repo.private && <PrivateIcon className="text-fg-muted" />}

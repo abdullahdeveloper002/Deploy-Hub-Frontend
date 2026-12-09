@@ -17,7 +17,8 @@ export default function RingBackdrop({ className = "top-1/2", glow = false }) {
           className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border ${
             glow ? `border-border bg-brand/[0.02] ${RING_OPACITY[i]}` : "border-border"
           }`}
-          style={{ width: size, height: size }}
+          // rem, so the rings grow with the rest of the page on very wide screens
+          style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}
         />
       ))}
     </div>
