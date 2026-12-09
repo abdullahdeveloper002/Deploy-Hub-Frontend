@@ -12,9 +12,6 @@ export default async function LoginPage({ searchParams }) {
   if (await getCurrentUser()) redirect(redirectTo);
 
   return (
-    <>
-      <h1 className="mb-6 text-center text-3xl font-semibold tracking-tight [@media(max-height:640px)]:mb-3">Welcome back</h1>
-      <AuthForm mode="login" redirectTo={redirectTo} initialError={githubErrorMessage(githubError) ?? ""} />
-    </>
+    <AuthForm mode="login" redirectTo={redirectTo} initialError={githubErrorMessage(githubError) ?? ""} />
   );
 }

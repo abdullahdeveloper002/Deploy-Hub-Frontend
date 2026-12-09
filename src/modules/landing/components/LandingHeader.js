@@ -8,14 +8,14 @@ export const SECTIONS = [
   { id: "frameworks", label: "Frameworks" },
 ];
 
-// The bar across the top of the home page: one rounded pill that floats a
+// The bar across the top of the home page: one rounded bar that floats a
 // little below the top edge and stays put while you scroll. Name on the left,
 // section links in the middle (the two outer groups share the space equally,
 // so the links are truly centered), actions on the right.
 export default function LandingHeader({ signedIn }) {
   return (
     <header className="sticky top-3 z-30 mt-3 px-3 sm:px-5">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 rounded-full border border-border bg-surface/90 pl-6 pr-3 shadow-xs backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 rounded-xl border border-border bg-surface/90 pl-5 pr-2.5 backdrop-blur-md">
         <div className="flex flex-1 items-center">
           <Logo />
         </div>
@@ -25,7 +25,7 @@ export default function LandingHeader({ signedIn }) {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="rounded-full px-4 py-1.5 text-sm text-fg-muted transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-md px-3 py-1.5 text-sm text-fg-muted transition-colors hover:bg-muted hover:text-foreground"
             >
               {s.label}
             </a>

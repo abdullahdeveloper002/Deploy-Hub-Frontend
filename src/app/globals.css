@@ -34,16 +34,13 @@
 
   success / warning / danger   status colors only (text-success, bg-danger/10, ...)
 
-  Shape has TWO styles, switched by one class:
-  - Public pages (home, log in, sign up): friendly and round. Controls are
-    pills; the radius tokens below are the large defaults.
-  - Dashboard (the `dash` class on the dashboard shell): a tighter, product
-    style. Controls (buttons, inputs, badges, segments) are 8px, cards and
-    menus 12px, dialogs 16px, and controls are a little shorter (36px).
-  Controls take their corners from `rounded-(--radius-control)` and their
-  height from `h-(--h-md)` / `h-(--h-sm)`, so a component never needs to know
-  which style it is in. Only things that are truly round stay `rounded-full`:
-  avatars, status dots, and icon circles.
+  Shape (one style everywhere, home page to dashboard): controls (buttons,
+  inputs, badges, segments) have 8px corners, cards and menus 12px, dialogs
+  16px, hairline borders, no shadows on cards. Controls take their corners from
+  `rounded-(--radius-control)` and their height from `h-(--h-md)` /
+  `h-(--h-sm)` / `h-(--h-lg)`. The dashboard (`dash` class on its shell) is a
+  little denser: its controls are 4px shorter. Only things that are truly
+  round stay `rounded-full`: avatars, status dots, step markers and bars.
 
   Type: the same fonts everywhere.
   Outfit (font-heading)      headings (h1-h3 get it by themselves) and the
@@ -79,21 +76,18 @@
   --warning: #a14a07;
   --danger: #c81e1e;
   --ring: #0f766e;
-  /* Control corners and heights. Public pages: pills. `.dash` overrides below. */
-  --radius-control: 9999px;
+  /* Control corners and heights. `.dash` makes the heights denser below. */
+  --radius-control: 0.5rem;
   --h-sm: 2rem;
   --h-md: 2.5rem;
   --h-lg: 2.75rem;
   color-scheme: light;
 }
 
-/* The dashboard's tighter shape (see the note at the top). Set on the shell,
-   so everything inside, including menus and dialogs, picks it up. */
+/* The dashboard is a little denser than the public pages (see the note at the
+   top). Set on the shell, so everything inside, including menus and dialogs,
+   picks it up. */
 .dash {
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-control: 0.5rem;
   --h-sm: 1.75rem;
   --h-md: 2.25rem;
   --h-lg: 2.5rem;
@@ -154,12 +148,11 @@
 
 /* Entrance animations for menus, the search dialog, and the mobile navigation drawer. */
 @theme {
-  /* Corners on public pages: boxes inside cards 12px (rounded-md), cards and
-     menus 16px (rounded-lg), dialogs 20px (rounded-xl). The dashboard makes
-     these smaller (.dash above). */
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
+  /* Corners: boxes inside cards 8px (rounded-md), cards and menus 12px
+     (rounded-lg), dialogs and big panels 16px (rounded-xl). */
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 
   --animate-dialog-in: dialog-in 140ms ease-out;
   --animate-drawer-in: drawer-in 220ms cubic-bezier(0.32, 0.72, 0, 1);

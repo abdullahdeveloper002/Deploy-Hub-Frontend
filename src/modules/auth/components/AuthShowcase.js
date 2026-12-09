@@ -50,7 +50,7 @@ export default function AuthShowcase() {
       {/* Decoration only, so screen readers skip it */}
       <div aria-hidden="true" className={`relative flex min-h-0 flex-1 items-center ${GUTTER}`}>
         <div className="w-full max-w-xl">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-fg-muted [@media(max-height:680px)]:hidden">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-medium text-fg-muted [@media(max-height:680px)]:hidden">
             <span className="size-1.5 rounded-full bg-brand" />
             From repository to live site
           </p>
@@ -79,7 +79,7 @@ export default function AuthShowcase() {
         {FEATURES.map(({ icon: Icon, label, hint }) => (
           <li key={label} className="flex min-w-0 items-center gap-3">
             {/* Hidden on a narrow panel (small laptops), where the words need the room. */}
-            <span className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15 min-[1180px]:flex">
+            <span className="hidden size-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15 min-[1180px]:flex">
               <Icon className="size-4" />
             </span>
             <span className="min-w-0 leading-tight">
@@ -106,12 +106,12 @@ function DeploymentPreview() {
 
       <div className="overflow-hidden rounded-xl border border-border-strong/70 bg-background shadow-2xl shadow-black/40">
         <div className="flex items-center gap-3.5 px-5 py-4">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-lg font-semibold text-brand-fg ring-1 ring-inset ring-brand/15">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-lg font-semibold text-brand-fg ring-1 ring-inset ring-brand/15">
             P
           </span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate text-base font-semibold text-foreground">my-portfolio</p>
-            <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] text-fg-muted">
+            <p className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[0.6875rem] text-fg-muted">
               <GitBranch className="size-3" />
               <code>main</code>
             </p>
@@ -171,13 +171,13 @@ function DeploymentPreview() {
 
         {/* The result: the live address, the thing the whole card is about. */}
         <div className="flex items-center gap-3 border-t border-border bg-muted/60 px-5 py-3.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15">
             <Globe className="size-4" />
           </span>
           <span className="flex-1 truncate text-[0.9375rem] font-semibold text-foreground">
             my-portfolio.deployhub.app
           </span>
-          <span className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15">
+          <span className="flex size-8 items-center justify-center rounded-md bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15">
             <ArrowUpRight className="size-4" />
           </span>
         </div>

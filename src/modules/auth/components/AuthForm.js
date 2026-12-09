@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, CircleAlert, Eye, EyeOff, LoaderCircle, LockKeyhole, Mail, UserRound } from "lucide-react";
+import { Check, CircleAlert, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import GithubButton from "@/modules/auth/components/GithubButton";
 import { githubLoginHref } from "@/modules/github/lib/github";
@@ -16,6 +16,8 @@ const MIN_PASSWORD = 8;
 const MODES = {
   login: {
     endpoint: "/api/auth/login",
+    title: "Welcome back",
+    subtitle: "Log in to manage your projects and deployments.",
     submitLabel: "Log in",
     pendingLabel: "Logging in…",
     switchText: "Don't have an account?",
@@ -24,6 +26,8 @@ const MODES = {
   },
   signup: {
     endpoint: "/api/auth/signup",
+    title: "Create your account",
+    subtitle: "Import a repository and get a live URL in minutes.",
     submitLabel: "Create account",
     pendingLabel: "Creating account…",
     switchText: "Already have an account?",
@@ -66,70 +70,71 @@ export default function AuthForm({ mode, redirectTo = "/dashboard", initialError
   }
 
   return (
-    <div className="flex flex-col gap-4 [@media(max-height:640px)]:gap-3">
-      {message && <Alert>{message}</Alert>}
+    <div className="flex flex-col">
+      <h1 className="text-2xl font-semibold tracking-tight">{copy.title}</h1>
+      <p className="mt-1.5 text-sm text-fg-muted [@media(max-height:680px)]:hidden">{copy.subtitle}</p>
 
-      <GithubButton href={githubLoginHref(redirectTo)} />
+      {/* The card is the SaaS look; on short windows it drops its frame so the form still fits. */}
+      <div className="mt-6 flex flex-col gap-4 rounded-xl border border-border bg-surface p-6 shadow-sm [@media(max-height:680px)]:mt-3 [@media(max-height:680px)]:gap-3 [@media(max-height:680px)]:border-0 [@media(max-height:680px)]:bg-transparent [@media(max-height:680px)]:p-0 [@media(max-height:680px)]:shadow-none">
+        {message && <Alert>{message}</Alert>}
 
-      <div className="flex items-center gap-3 text-xs text-fg-subtle">
-        <span className="h-px flex-1 bg-border" />
-        or
-        <span className="h-px flex-1 bg-border" />
+        <GithubButton href={githubLoginHref(redirectTo)} />
+
+        <div className="flex items-center gap-3 text-xs text-fg-subtle">
+          <span className="h-px flex-1 bg-border" />
+          or continue with email
+          <span className="h-px flex-1 bg-border" />
+        </div>
+
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
+          {isSignup && (
+            <Field
+              label="Name"
+              name="name"
+              autoComplete="name"
+              placeholder="Ada Lovelace"
+              errors={fieldErrors.name}
+              onEdit={() => clearError("name")}
+            />
+          )}
+          <Field
+            label="Email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            errors={fieldErrors.email}
+            onEdit={() => clearError("email")}
+          />
+          <PasswordField
+            autoComplete={isSignup ? "new-password" : "current-password"}
+            value={password}
+            onChange={(value) => {
+              setPassword(value);
+              clearError("password");
+            }}
+            errors={fieldErrors.password}
+            showRule={isSignup}
+          />
+
+          <Button type="submit" variant="primary" size="lg" disabled={pending} className="mt-1.5 w-full">
+            {pending ? (
+              <>
+                <LoaderCircle className="animate-spin" />
+                {copy.pendingLabel}
+              </>
+            ) : (
+              copy.submitLabel
+            )}
+          </Button>
+        </form>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
-        {isSignup && (
-          <Field
-            label="Name"
-            name="name"
-            icon={<UserRound />}
-            autoComplete="name"
-            placeholder="Ada Lovelace"
-            errors={fieldErrors.name}
-            onEdit={() => clearError("name")}
-          />
-        )}
-        <Field
-          label="Email"
-          name="email"
-          type="email"
-          icon={<Mail />}
-          autoComplete="email"
-          placeholder="you@example.com"
-          errors={fieldErrors.email}
-          onEdit={() => clearError("email")}
-        />
-        <PasswordField
-          autoComplete={isSignup ? "new-password" : "current-password"}
-          value={password}
-          onChange={(value) => {
-            setPassword(value);
-            clearError("password");
-          }}
-          errors={fieldErrors.password}
-          showRule={isSignup}
-        />
-
-        <Button type="submit" variant="primary" size="lg" disabled={pending} className="group mt-1.5 w-full">
-          {pending ? (
-            <>
-              <LoaderCircle className="animate-spin" />
-              {copy.pendingLabel}
-            </>
-          ) : (
-            <>
-              {copy.submitLabel}
-              <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
-            </>
-          )}
-        </Button>
-      </form>
-
-      <p className="text-center text-sm text-fg-muted">
+      <p className="mt-5 text-center text-sm text-fg-muted [@media(max-height:680px)]:mt-3">
         {copy.switchText}{" "}
         <Link
           href={copy.switchHref}
-          className="rounded-full font-semibold text-brand-fg transition-opacity hover:opacity-75"
+          className="rounded-sm font-semibold text-brand-fg transition-opacity hover:opacity-75"
         >
           {copy.switchLabel}
         </Link>
@@ -138,8 +143,8 @@ export default function AuthForm({ mode, redirectTo = "/dashboard", initialError
   );
 }
 
-// A labelled input with an icon on the left and its error (or hint) below.
-function Field({ label, name, type = "text", icon, autoComplete, placeholder, errors, onEdit }) {
+// A labelled input with its error (or hint) below.
+function Field({ label, name, type = "text", autoComplete, placeholder, errors, onEdit }) {
   const errorId = `${name}-error`;
   const hasError = errors?.length > 0;
 
@@ -149,7 +154,6 @@ function Field({ label, name, type = "text", icon, autoComplete, placeholder, er
         {label}
       </label>
       <div className="relative">
-        <span className="pointer-events-none absolute left-3.5 top-1/2 flex -translate-y-1/2 text-fg-subtle">{icon}</span>
         <input
           id={name}
           name={name}
@@ -160,7 +164,7 @@ function Field({ label, name, type = "text", icon, autoComplete, placeholder, er
           aria-invalid={hasError}
           aria-describedby={hasError ? errorId : undefined}
           // Same height as the buttons.
-          className={inputStyles("h-11! pl-10")}
+          className={inputStyles("h-(--h-lg)! [@media(max-height:680px)]:h-(--h-md)!")}
         />
       </div>
       {hasError && <FieldError id={errorId}>{errors[0]}</FieldError>}
@@ -181,7 +185,6 @@ function PasswordField({ autoComplete, value, onChange, errors, showRule }) {
         Password
       </label>
       <div className="relative">
-        <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
         <input
           id="password"
           name="password"
@@ -192,14 +195,14 @@ function PasswordField({ autoComplete, value, onChange, errors, showRule }) {
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={hasError}
           aria-describedby={hasError ? "password-error" : showRule ? "password-rule" : undefined}
-          className={inputStyles("h-11! px-10")}
+          className={inputStyles("h-(--h-lg)! pr-10 [@media(max-height:680px)]:h-(--h-md)!")}
         />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
-          className="absolute right-1.5 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-muted hover:text-foreground"
+          className="absolute right-1.5 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-foreground"
         >
           {visible ? <EyeOff /> : <Eye />}
         </button>

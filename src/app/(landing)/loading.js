@@ -7,7 +7,7 @@ export default function HomeLoading() {
   return (
     <div aria-busy="true" aria-label="Loading" className="flex flex-1 flex-col">
       <div className="mt-3 px-3 sm:px-5">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border border-border bg-surface/90 pl-6 pr-3 shadow-xs">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-xl border border-border bg-surface/90 pl-5 pr-2.5">
           <Skeleton className="h-5 w-28" />
           <div className="flex items-center gap-2">
             <Skeleton className="size-10" />

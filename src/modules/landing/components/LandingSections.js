@@ -45,7 +45,7 @@ const FEATURES = [
 function SectionIntro({ eyebrow, title, text }) {
   return (
     <div className="reveal mx-auto max-w-2xl text-center">
-      <p className="inline-flex rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-fg-muted shadow-xs">
+      <p className="inline-flex rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-fg-muted">
         {eyebrow}
       </p>
       <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">{title}</h2>
@@ -117,15 +117,15 @@ export function Features() {
           title="Everything you need to ship a website"
           text="The parts of deploying that usually take an afternoon, handled for you."
         />
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }, i) => (
             <li key={title} className="group bg-surface p-6 transition-colors hover:bg-muted/50 sm:p-7">
               {/* The card itself stays put; what is inside it eases in, one card after another along a row. */}
               <div className="reveal" style={{ "--reveal-i": i % 3 }}>
-                <span className="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand-fg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 [&_svg]:size-[1.125rem]">
+                <span className="flex size-10 items-center justify-center rounded-lg bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15 [&_svg]:size-[1.125rem]">
                   <Icon />
                 </span>
-                <h3 className="mt-5 font-semibold text-foreground">{title}</h3>
+                <h3 className="mt-4 font-semibold text-foreground">{title}</h3>
                 <p className="mt-2 text-sm text-pretty text-fg-muted">{text}</p>
               </div>
             </li>
@@ -140,10 +140,10 @@ export function FinalCta({ signedIn }) {
   return (
     <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
       {/* Always dark (like the sidebar and the framework console): a strong ending */}
-      <div className="dark reveal relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-center shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:px-12 sm:py-20">
+      <div className="dark reveal relative isolate overflow-hidden rounded-xl border border-border bg-surface px-6 py-16 text-center shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:px-12 sm:py-20">
         <RingBackdrop glow className="-z-10 top-1/2" />
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-fg-muted">
+          <p className="inline-flex items-center gap-2 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-medium text-fg-muted">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
             Ready when you are
           </p>
@@ -204,7 +204,7 @@ export function LandingFooter() {
                   ·
                 </span>
               )}
-              <Link href={link.href} className="rounded-full transition-colors hover:text-foreground">
+              <Link href={link.href} className="rounded-sm transition-colors hover:text-foreground">
                 {link.label}
               </Link>
             </Fragment>

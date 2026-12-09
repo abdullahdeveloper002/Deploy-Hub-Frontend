@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ExternalLink, FolderPlus, GitBranch, Rocket } from "lucide-react";
+import { ArrowRight, ExternalLink, FolderPlus, GitBranch } from "lucide-react";
 import { useState } from "react";
 import GithubErrorAlert from "@/modules/github/components/GithubErrorAlert";
 import PrivateIcon from "@/modules/github/components/PrivateIcon";
@@ -221,7 +221,6 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
                       disabled={busy}
                       aria-label={`Deploy ${repo.fullName}`}
                     >
-                      <Rocket />
                       {importing === repo.fullName ? "Deploying…" : checking === repo.id ? "Checking…" : "Deploy"}
                     </Button>
                   )}
