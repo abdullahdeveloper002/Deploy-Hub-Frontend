@@ -27,9 +27,9 @@ export default function ProjectsBrowser({ projects }) {
 
   return (
     <section aria-labelledby="projects-heading" className="min-w-0">
-      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="flex items-center gap-2">
-          <h2 id="projects-heading" className="text-base font-semibold text-foreground">
+          <h2 id="projects-heading" className="text-[0.9375rem] font-semibold text-foreground">
             Projects
           </h2>
           <Badge>{projects.length}</Badge>
@@ -57,14 +57,14 @@ export default function ProjectsBrowser({ projects }) {
         </EmptyState>
       ) : layout === "grid" ? (
         // As many ~300px columns as fit, so cards fill the row at any screen width.
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18.75rem),1fr))] gap-4">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18.75rem),1fr))] gap-3">
           {visible.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </ul>
       ) : (
         // @container: the rows adapt to the list's own width, not the window's.
-        <ul className="@container divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface shadow-xs">
+        <ul className="@container divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
           {visible.map((project) => (
             <ProjectRow key={project.id} project={project} />
           ))}

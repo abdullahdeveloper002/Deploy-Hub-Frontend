@@ -101,7 +101,7 @@ export default function ShareCard({ projectId, live, share: value, onShareChange
         {showsLink ? (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div
-              className={`flex min-w-0 flex-1 items-center gap-2 rounded-full border border-border bg-background py-1 pl-4 pr-1.5 ${
+              className={`flex min-w-0 flex-1 items-center gap-2 rounded-md border border-border bg-background py-1 pl-3.5 pr-1.5 ${
                 state === "reconnecting" ? "opacity-60" : ""
               }`}
             >
@@ -110,7 +110,7 @@ export default function ShareCard({ projectId, live, share: value, onShareChange
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-w-0 flex-1 truncate rounded-full text-sm text-foreground transition-colors hover:text-brand-fg"
+                className="min-w-0 flex-1 truncate rounded-sm text-sm text-foreground transition-colors hover:text-brand-fg"
               >
                 {url}
               </a>

@@ -1,63 +1,73 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/layout";
-import ProgressRing from "@/shared/components/ui/progress-ring";
 
-// The numbers at the top of the Overview page, one card each. Put <StatCard>s
-// inside so screen readers pair each label with its value.
+// The numbers at the top of the Overview page: ONE bordered strip, split into
+// cells by hairlines (side by side on wide screens, stacked on phones). Put
+// <StatCard>s inside so screen readers pair each label with its value.
 export function StatGrid({ children }) {
-  return <dl className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">{children}</dl>;
-}
-
-// Ring on the left, label and big number beside it. The hint sits under the
-// number, or runs the full width in a narrow card. Everything starts at the
-// top, so the cards line up even when one hint takes two lines.
-const CARD =
-  "@container group relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)] content-start items-center gap-x-3 " +
-  "rounded-lg border border-border bg-surface p-4 shadow-xs xl:gap-x-5 xl:p-5";
-const RING_CELL = "col-start-1 row-span-2 row-start-1 @[14rem]:row-span-3 @[14rem]:mt-2 @[14rem]:self-start";
-const RING_SIZE = "size-12 @[14rem]:size-16";
-const LABEL = "col-start-2 row-start-1 min-w-0 whitespace-nowrap text-sm font-medium text-fg-muted";
-const VALUE =
-  "col-start-2 row-start-2 mt-1.5 text-3xl font-semibold leading-none tracking-tight text-foreground tabular-nums";
-const HINT =
-  "col-span-2 col-start-1 row-start-3 mt-3 min-w-0 text-sm text-fg-subtle @[14rem]:col-span-1 @[14rem]:col-start-2 @[14rem]:mt-1.5";
-
-// A card's icon inside a ring that fills up as there is something to count.
-export function StatRing({ icon, segments = [], total = 0, label }) {
   return (
-    <ProgressRing segments={segments} total={total} label={label} size={RING_SIZE}>
-      <span className="[&_svg]:size-5">{icon}</span>
-    </ProgressRing>
+    <dl className="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface md:grid-cols-3 md:divide-x md:divide-y-0">
+      {children}
+    </dl>
   );
 }
 
-// One card. `ring` is a <StatRing />. `href` makes the whole card clickable.
-export default function StatCard({ label, value, ring, hint, href }) {
+// A cell, top to bottom: label, big number, a thin bar showing the split,
+// then a hint. Cells in a row stretch to the same height, so the bars line up.
+const CELL = "relative flex min-w-0 flex-col gap-3 p-5";
+const LABEL = "flex min-w-0 items-center justify-between gap-2 text-sm font-medium text-fg-muted";
+const VALUE = "text-3xl font-semibold leading-none tracking-tight text-foreground tabular-nums";
+const HINT = "min-w-0 text-xs text-fg-subtle";
+
+// A thin bar split by result. `segments`: [{ key, value, className }], where
+// className sets the color through `text-*` (e.g. "text-success"). What isn't
+// counted stays as the empty track.
+export function StatBar({ segments = [], total = 0, label }) {
   return (
-    <div className={`${CARD} ${href ? "transition-colors hover:border-border-strong hover:bg-muted/40" : ""}`}>
+    <div
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
+      className="flex h-1.5 w-full gap-px overflow-hidden rounded-full bg-muted"
+    >
+      {total > 0 &&
+        segments
+          .filter((part) => part.value > 0)
+          .map((part) => (
+            <span
+              key={part.key}
+              className={`h-full bg-current ${part.className}`}
+              style={{ width: `${(part.value / total) * 100}%` }}
+            />
+          ))}
+    </div>
+  );
+}
+
+// One cell. `bar` is a <StatBar />. `href` makes the whole cell clickable.
+export default function StatCard({ label, value, bar, hint, href }) {
+  return (
+    <div className={`${CELL} ${href ? "group transition-colors hover:bg-muted/50" : ""}`}>
       <dt className={LABEL}>
         {href ? (
           <>
-            {/* The link stretches over the whole card. */}
-            <Link href={href} className="rounded-full after:absolute after:inset-0 after:rounded-lg">
+            {/* The link stretches over the whole cell. */}
+            <Link href={href} className="after:absolute after:inset-0">
               {label}
             </Link>
-            <span
+            <ArrowUpRight
               aria-hidden="true"
-              className="pointer-events-none absolute right-3 top-3 flex size-7 items-center justify-center rounded-full text-fg-faint transition-colors group-hover:bg-brand group-hover:text-brand-contrast"
-            >
-              <ArrowUpRight />
-            </span>
+              className="pointer-events-none text-fg-faint transition-colors group-hover:text-brand-fg"
+            />
           </>
         ) : (
           label
         )}
       </dt>
       <dd className={VALUE}>{value}</dd>
+      <dd>{bar ?? <StatBar label="" />}</dd>
       {hint && <dd className={HINT}>{hint}</dd>}
-      {/* Lets clicks on the ring reach the card's link. */}
-      <dd className={`${RING_CELL} ${href ? "pointer-events-none" : ""}`}>{ring}</dd>
     </div>
   );
 }
@@ -65,17 +75,17 @@ export default function StatCard({ label, value, ring, hint, href }) {
 // Same size as a StatCard, shown while its number loads.
 export function StatCardSkeleton({ label }) {
   return (
-    <div className={CARD}>
+    <div className={CELL}>
       <dt className={LABEL}>{label}</dt>
       <dd className={VALUE}>
         <span className="sr-only">Loading…</span>
         <Skeleton className="h-[1.875rem] w-12" />
       </dd>
-      <dd className={HINT}>
-        <Skeleton className="h-5 w-28 max-w-full" />
+      <dd>
+        <StatBar label="" />
       </dd>
-      <dd className={RING_CELL}>
-        <Skeleton className={RING_SIZE} />
+      <dd className={HINT}>
+        <Skeleton className="h-4 w-28 max-w-full" />
       </dd>
     </div>
   );

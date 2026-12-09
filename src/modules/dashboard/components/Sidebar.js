@@ -26,27 +26,20 @@ function isActive(item, pathname) {
   return item.matches ? item.matches(pathname) : pathname.startsWith(item.href);
 }
 
-// Same look for every row in the sidebar: a pill with its icon in a circle.
-// The pill clips its own text, so labels don't spill out while the sidebar
-// is sliding open.
+// Every row in the sidebar has the same shape: a 36px row, plain icon, label.
+// The row clips its own text, so labels don't spill out while the sidebar is
+// sliding open.
 const ROW =
-  "group flex h-11 w-full items-center gap-3 overflow-hidden whitespace-nowrap rounded-full pl-1.5 pr-3 text-left text-sm transition-colors";
+  "group flex h-9 w-full items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-md px-2.5 text-left text-sm transition-colors";
 
-// The same row when the sidebar is collapsed: just the icon circle.
-const RAIL_ROW = "group relative flex size-11 items-center justify-center rounded-full transition-colors";
+// The same row when the sidebar is collapsed: just the icon in a square.
+const RAIL_ROW = "group relative flex size-9 items-center justify-center rounded-md transition-colors";
 
-// The circle holding a row's icon. Solid on the page you're on.
-function RowIcon({ active = false, children }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-colors ${
-        active ? "bg-brand text-brand-contrast" : "bg-muted text-fg-muted group-hover:bg-accent group-hover:text-foreground"
-      }`}
-    >
-      {children}
-    </span>
-  );
+// The page you're on is the teal tint; the others are quiet until hovered.
+function toneFor(active) {
+  return active
+    ? "bg-brand-soft font-medium text-brand-fg"
+    : "text-fg-muted hover:bg-muted hover:text-foreground [&_svg]:text-fg-subtle hover:[&_svg]:text-foreground";
 }
 
 // The name that pops out beside an icon when the sidebar is collapsed (on
@@ -55,7 +48,7 @@ function RailTip({ children }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute left-full top-1/2 z-10 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full border border-border-strong bg-accent px-3 py-1.5 text-xs font-medium text-foreground opacity-0 shadow-lg shadow-black/30 transition-opacity delay-100 group-hover:opacity-100 group-focus-visible:opacity-100"
+      className="pointer-events-none absolute left-full top-1/2 z-10 ml-2.5 -translate-y-1/2 whitespace-nowrap rounded-md border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground opacity-0 shadow-lg shadow-black/10 transition-opacity delay-100 group-hover:opacity-100 group-focus-visible:opacity-100 dark:shadow-black/40"
     >
       {children}
     </span>
@@ -63,9 +56,8 @@ function RailTip({ children }) {
 }
 
 // The sidebar: brand, "New project", the pages grouped by section, and Log out
-// at the bottom. (Your profile is at the top right of the header.) It is always
-// dark: the shell gives it the `dark` class, so the usual color classes here
-// resolve to their dark values.
+// at the bottom. (Your profile is at the top right of the header.) It follows
+// the theme, like the rest of the page, and is separated from it by one line.
 //
 // On wide screens it can be collapsed to a narrow rail of icons
 // (`collapsed` + `onToggleCollapse`); each icon then shows its name on hover.
@@ -80,8 +72,8 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
     <div className="flex h-full flex-col">
       {/* Same height as the header, so the two line up */}
       <div
-        className={`flex h-16 shrink-0 items-center gap-2 overflow-hidden border-b border-border ${
-          collapsed ? "justify-center" : onToggleCollapse ? "justify-between pl-6 pr-3" : "justify-between px-6"
+        className={`flex h-14 shrink-0 items-center gap-2 overflow-hidden border-b border-border ${
+          collapsed ? "justify-center" : "justify-between pl-5 pr-3"
         }`}
       >
         {!collapsed && <Logo href="/dashboard" onClick={onNavigate} />}
@@ -91,13 +83,13 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
             aria-expanded={!collapsed}
             aria-controls="dashboard-sidebar"
             onClick={onToggleCollapse}
-            className="border border-border hover:border-border-strong"
+            className="size-8"
           >
-            {collapsed ? <ChevronsRight className="size-[1.125rem]" /> : <ChevronsLeft className="size-[1.125rem]" />}
+            {collapsed ? <ChevronsRight className="size-4" /> : <ChevronsLeft className="size-4" />}
           </IconButton>
         )}
         {onClose && (
-          <IconButton label="Close navigation" onClick={onClose} className="-mr-2">
+          <IconButton label="Close navigation" onClick={onClose} className="size-8">
             <X />
           </IconButton>
         )}
@@ -106,8 +98,8 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
       {/* Collapsed: nothing to scroll, and the hover names must be free to
           stick out past the rail, so the box doesn't clip. */}
       <div
-        className={`flex flex-1 flex-col py-5 ${
-          collapsed ? "items-center gap-5 overflow-visible" : "gap-7 overflow-y-auto overflow-x-hidden px-4"
+        className={`flex flex-1 flex-col py-4 ${
+          collapsed ? "items-center gap-4 overflow-visible" : "gap-6 overflow-y-auto overflow-x-hidden px-3"
         }`}
       >
         {/* The one main action, in the same place on every page */}
@@ -126,31 +118,28 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
             href="/dashboard/new"
             onClick={onNavigate}
             aria-current={pathname === "/dashboard/new" ? "page" : undefined}
-            className={buttonStyles({ variant: "primary", size: "lg", className: "w-full overflow-hidden" })}
+            className={buttonStyles({ variant: "primary", size: "md", className: "w-full overflow-hidden" })}
           >
             <Plus />
             New project
           </Link>
         )}
 
-        <nav aria-label="Dashboard" className={`flex flex-col ${collapsed ? "items-center gap-3" : "gap-6"}`}>
+        <nav aria-label="Dashboard" className={`flex flex-col ${collapsed ? "items-center gap-3" : "gap-5"}`}>
           {SECTIONS.map((section, index) => (
             <div key={section} className={collapsed ? "flex flex-col items-center gap-3" : undefined}>
               {/* Collapsed: a short line stands in for the section name. */}
               {collapsed ? (
-                index > 0 && <span aria-hidden="true" className="h-px w-6 bg-border-strong" />
+                index > 0 && <span aria-hidden="true" className="h-px w-5 bg-border-strong" />
               ) : (
-                <p className="truncate px-3 pb-2 text-[0.6875rem] font-semibold uppercase tracking-wider text-fg-subtle">
+                <p className="truncate px-2.5 pb-1.5 text-[0.6875rem] font-medium uppercase tracking-wider text-fg-subtle">
                   {section}
                 </p>
               )}
-              <ul className={`flex flex-col gap-1 ${collapsed ? "items-center" : ""}`}>
+              <ul className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
                 {NAV.filter((item) => item.section === section).map((item) => {
                   const active = isActive(item, pathname);
                   const building = item.href === "/dashboard/deployments" && buildingCount > 0;
-                  const tone = active
-                    ? "bg-accent font-medium text-foreground"
-                    : "text-fg-muted hover:bg-muted hover:text-foreground";
 
                   return (
                     <li key={item.href}>
@@ -159,15 +148,13 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
                           href={item.href}
                           aria-label={building ? `${item.label}, ${buildingCount} building` : item.label}
                           aria-current={active ? "page" : undefined}
-                          className={`${RAIL_ROW} ${tone}`}
+                          className={`${RAIL_ROW} ${toneFor(active)}`}
                         >
-                          <RowIcon active={active}>
-                            <item.icon />
-                          </RowIcon>
+                          <item.icon className="size-[1.0625rem]" />
                           {building && (
                             <span
                               aria-hidden="true"
-                              className="absolute right-1 top-1 size-2.5 rounded-full bg-warning ring-2 ring-surface motion-safe:animate-pulse"
+                              className="absolute right-1 top-1 size-2 rounded-full bg-warning ring-2 ring-surface motion-safe:animate-pulse"
                             />
                           )}
                           <RailTip>
@@ -180,16 +167,14 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
                           href={item.href}
                           onClick={onNavigate}
                           aria-current={active ? "page" : undefined}
-                          className={`${ROW} ${tone}`}
+                          className={`${ROW} ${toneFor(active)}`}
                         >
-                          <RowIcon active={active}>
-                            <item.icon />
-                          </RowIcon>
+                          <item.icon className="size-[1.0625rem]" />
                           {item.label}
                           {building && (
                             <span
                               title={`${buildingCount} building`}
-                              className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-warning/15 px-2 py-0.5 text-xs font-medium tabular-nums text-warning"
+                              className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-warning/15 px-1.5 py-0.5 text-xs font-medium tabular-nums text-warning"
                             >
                               <span aria-hidden="true" className="size-1.5 rounded-full bg-warning motion-safe:animate-pulse" />
                               {buildingCount}
@@ -207,18 +192,16 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
         </nav>
       </div>
 
-      <div className={`border-t border-border py-3 ${collapsed ? "flex justify-center" : "px-4"}`}>
+      <div className={`border-t border-border py-3 ${collapsed ? "flex justify-center" : "px-3"}`}>
         {collapsed ? (
           <button
             type="button"
             onClick={logout}
             disabled={loggingOut}
             aria-label={logoutLabel}
-            className={`${RAIL_ROW} text-fg-muted hover:bg-muted hover:text-danger disabled:opacity-60`}
+            className={`${RAIL_ROW} text-fg-muted hover:bg-muted hover:text-danger disabled:opacity-60 [&_svg]:text-fg-subtle hover:[&_svg]:text-danger`}
           >
-            <RowIcon>
-              <LogOut />
-            </RowIcon>
+            <LogOut className="size-[1.0625rem]" />
             <RailTip>{logoutLabel}</RailTip>
           </button>
         ) : (
@@ -226,11 +209,9 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
             type="button"
             onClick={logout}
             disabled={loggingOut}
-            className={`${ROW} text-fg-muted hover:bg-muted hover:text-danger disabled:opacity-60`}
+            className={`${ROW} text-fg-muted hover:bg-muted hover:text-danger disabled:opacity-60 [&_svg]:text-fg-subtle hover:[&_svg]:text-danger`}
           >
-            <RowIcon>
-              <LogOut />
-            </RowIcon>
+            <LogOut className="size-[1.0625rem]" />
             {logoutLabel}
           </button>
         )}

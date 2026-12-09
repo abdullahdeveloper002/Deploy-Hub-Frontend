@@ -57,7 +57,7 @@ export default function ConfirmDialog({
         }}
       >
         <div className="flex items-start gap-4 px-6 pt-6">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-danger/10 text-danger">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-danger/10 text-danger">
             <TriangleAlert className="size-5" />
           </span>
           <div className="min-w-0 flex-1 pt-0.5">

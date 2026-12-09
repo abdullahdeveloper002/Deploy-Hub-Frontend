@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, House, LogOut, Moon, Settings, Sun } from "lucide-react";
+import { House, LogOut, Moon, Settings, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
 import { toggleTheme, useTheme } from "@/modules/theme/lib/theme";
 import Avatar from "@/shared/components/ui/avatar";
 
 const ITEM =
-  "flex w-full items-center gap-2.5 rounded-full px-3 py-2 text-left text-sm text-fg-muted transition-colors " +
+  "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-fg-muted transition-colors " +
   "hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-none " +
   "disabled:opacity-60 [&_svg]:text-fg-subtle";
 
@@ -46,23 +46,19 @@ export default function UserMenu({ user }) {
         aria-expanded={open}
         aria-label="Account menu"
         title={user.name}
-        className={`flex h-10 items-center gap-2 rounded-full border bg-surface p-1 transition-colors hover:border-border-strong sm:pr-3 ${
+        // Just your picture: the name is in the menu. A ring marks it as pressable.
+        className={`flex size-(--h-md) items-center justify-center rounded-full border bg-surface transition-colors hover:border-border-strong ${
           open ? "border-border-strong" : "border-border"
         }`}
       >
-        <Avatar name={user.name} src={user.avatarUrl} size="size-8 text-xs" />
-        <span className="hidden max-w-32 truncate text-sm font-medium text-foreground sm:block">{user.name}</span>
-        <ChevronDown
-          aria-hidden="true"
-          className={`hidden size-3.5 text-fg-subtle transition-transform sm:block ${open ? "rotate-180" : ""}`}
-        />
+        <Avatar name={user.name} src={user.avatarUrl} size="size-7 text-[0.6875rem]" />
       </button>
 
       {open && (
         <div
           role="menu"
           aria-label="Account"
-          className="absolute right-0 top-full z-30 mt-2 w-72 overflow-hidden rounded-lg border border-border bg-surface p-2 shadow-xl shadow-black/10 motion-safe:animate-dialog-in dark:shadow-black/60"
+          className="absolute right-0 top-full z-30 mt-2 w-64 overflow-hidden rounded-lg border border-border bg-surface p-1.5 shadow-lg shadow-black/10 motion-safe:animate-dialog-in dark:shadow-black/50"
         >
           {/* Who's logged in */}
           <div className="flex items-center gap-3 px-2.5 pb-2.5 pt-2">

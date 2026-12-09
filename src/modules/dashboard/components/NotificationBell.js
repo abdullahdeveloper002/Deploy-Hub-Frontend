@@ -57,7 +57,7 @@ export default function NotificationBell({ projects, github, connectHref }) {
         aria-expanded={open}
         aria-label={label}
         title="Notifications"
-        className={`relative flex size-10 items-center justify-center rounded-full border bg-surface text-fg-muted transition-colors hover:border-border-strong hover:text-foreground ${
+        className={`relative flex size-(--h-md) items-center justify-center rounded-(--radius-control) border bg-surface text-fg-muted transition-colors hover:border-border-strong hover:text-foreground ${
           open ? "border-border-strong text-foreground" : "border-border"
         }`}
       >
@@ -87,13 +87,13 @@ export default function NotificationBell({ projects, github, connectHref }) {
         <div
           role="dialog"
           aria-label="Notifications"
-          className="fixed inset-x-3 top-[4.25rem] z-30 overflow-hidden rounded-lg border border-border bg-surface shadow-xl shadow-black/10 motion-safe:animate-dialog-in sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[24rem] dark:shadow-black/60"
+          className="fixed inset-x-3 top-[3.75rem] z-30 overflow-hidden rounded-lg border border-border bg-surface shadow-lg shadow-black/10 motion-safe:animate-dialog-in sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[24rem] dark:shadow-black/50"
         >
           <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
             <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
               Notifications
               {unread.length > 0 && (
-                <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-fg-muted">
+                <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium tabular-nums text-fg-muted">
                   {unread.length} new
                 </span>
               )}
@@ -102,7 +102,7 @@ export default function NotificationBell({ projects, github, connectHref }) {
               type="button"
               onClick={() => markRead(items.map((item) => item.id))}
               disabled={unread.length === 0}
-              className="rounded-full px-2.5 py-1 text-xs font-medium text-fg-muted transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+              className="rounded-md px-2 py-1 text-xs font-medium text-fg-muted transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
             >
               Mark all as read
             </button>
@@ -110,7 +110,7 @@ export default function NotificationBell({ projects, github, connectHref }) {
 
           {items.length === 0 ? (
             <div className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-              <span className="flex size-10 items-center justify-center rounded-full bg-success/10 text-success">
+              <span className="flex size-10 items-center justify-center rounded-md bg-success/10 text-success">
                 <CircleCheck className="size-5" />
               </span>
               <p className="text-sm font-medium text-foreground">You&apos;re all caught up</p>
@@ -154,7 +154,7 @@ function Notification({ item, unread, onOpen }) {
 
   const content = (
     <>
-      <span className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full ${tint}`}>
+      <span className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md ${tint}`}>
         <Icon className={spin ? "motion-safe:animate-spin" : undefined} />
       </span>
       <span className="min-w-0 flex-1">

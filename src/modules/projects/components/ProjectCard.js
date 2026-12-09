@@ -34,7 +34,7 @@ function SiteAddress({ project, className = "" }) {
         target="_blank"
         rel="noopener noreferrer"
         title={`Visit ${project.name}`}
-        className="relative z-10 inline-flex min-w-0 items-center gap-1 rounded-full text-fg-muted transition-colors hover:text-brand-fg"
+        className="relative z-10 inline-flex min-w-0 items-center gap-1 rounded-sm text-fg-muted transition-colors hover:text-brand-fg"
       >
         <span className="truncate">{displayUrl(project.url)}</span>
         <ExternalLink className="size-3" />
@@ -48,14 +48,14 @@ export default function ProjectCard({ project }) {
   const latest = project.latestDeployment;
 
   return (
-    <li className="relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-xs transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/40">
-      <div className="flex items-start gap-3 p-5 pb-3">
+    <li className="relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-border-strong">
+      <div className="flex items-start gap-3 p-4 pb-3">
         <ProjectAvatar name={project.name} />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-base font-semibold text-foreground">
+          <h3 className="truncate text-sm font-semibold text-foreground">
             <Link
               href={`/dashboard/projects/${project.id}`}
-              className="rounded-full after:absolute after:inset-0 after:rounded-lg"
+              className="rounded-sm after:absolute after:inset-0 after:rounded-lg"
             >
               {project.name}
             </Link>
@@ -66,7 +66,7 @@ export default function ProjectCard({ project }) {
       </div>
 
       {/* The latest change: what most people look for first */}
-      <div className="flex min-w-0 items-center gap-2 px-5 pb-4 text-sm text-foreground">
+      <div className="flex min-w-0 items-center gap-2 px-4 pb-3.5 text-sm text-foreground">
         <GitCommitHorizontal className="text-fg-subtle" />
         <span className="min-w-0 flex-1 truncate">{latestSummary(latest)}</span>
         {latest?.framework && (
@@ -77,7 +77,7 @@ export default function ProjectCard({ project }) {
         )}
       </div>
 
-      <div className="mt-auto flex items-center gap-3 border-t border-border px-5 py-3 text-xs text-fg-subtle">
+      <div className="mt-auto flex items-center gap-3 border-t border-border px-4 py-2.5 text-xs text-fg-subtle">
         <span className="inline-flex min-w-0 items-center gap-1.5">
           <GithubIcon className="size-3.5" />
           <span className="truncate">
@@ -103,12 +103,12 @@ export function ProjectRow({ project }) {
   const latest = project.latestDeployment;
 
   return (
-    <li className="relative flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50 sm:gap-4">
+    <li className="relative flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/50 sm:gap-4">
       <ProjectAvatar name={project.name} size="sm" />
       <div className="min-w-0 flex-1 @2xl:w-60 @2xl:flex-none">
         <Link
           href={`/dashboard/projects/${project.id}`}
-          className="block truncate rounded-full text-sm font-medium text-foreground after:absolute after:inset-0"
+          className="block truncate rounded-sm text-sm font-medium text-foreground after:absolute after:inset-0"
         >
           {project.name}
         </Link>

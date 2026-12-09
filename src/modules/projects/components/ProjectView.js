@@ -169,7 +169,7 @@ export default function ProjectView({
             href={`https://github.com/${project.repoFullName}${project.rootDirectory ? `/tree/${project.branch}/${project.rootDirectory}` : ""}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-foreground"
           >
             <GithubIcon className="size-3.5" />
             {project.repoFullName}
@@ -218,7 +218,7 @@ export default function ProjectView({
                     promote(deployments.find((d) => d.id === notice.undoId) ?? { id: notice.undoId }, { undoable: false })
                   }
                   disabled={Boolean(promoting)}
-                  className="rounded-full font-semibold text-foreground transition-opacity hover:opacity-75 disabled:opacity-50"
+                  className="rounded-sm font-semibold text-foreground transition-opacity hover:opacity-75 disabled:opacity-50"
                 >
                   Undo
                 </button>

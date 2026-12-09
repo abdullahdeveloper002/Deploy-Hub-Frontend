@@ -49,7 +49,7 @@ export default function FolderPicker({ repoName, apps, busy, onDeploy, onCancel 
           app.projectId ? (
             <div
               key={app.path}
-              className="flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2.5 text-sm"
+              className="flex items-center gap-3 rounded-md border border-border bg-surface px-3.5 py-2.5 text-sm"
             >
               <Folder className="text-fg-subtle" />
               <code className="min-w-0 flex-1 truncate text-foreground">{folderLabel(app.path)}</code>
@@ -59,7 +59,7 @@ export default function FolderPicker({ repoName, apps, busy, onDeploy, onCancel 
               </span>
               <Link
                 href={`/dashboard/projects/${app.projectId}`}
-                className="inline-flex items-center gap-1 rounded-full text-xs font-medium text-foreground transition-colors hover:text-brand-fg"
+                className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-foreground transition-colors hover:text-brand-fg"
               >
                 Already deployed
                 <ArrowRight className="size-3.5" />
@@ -123,7 +123,7 @@ function Option({ name, value, choice, onChange, children }) {
   const checked = choice === value;
   return (
     <label
-      className={`flex cursor-pointer items-center gap-3 rounded-full border px-4 py-2.5 text-sm transition-colors ${
+      className={`flex cursor-pointer items-center gap-3 rounded-md border px-3.5 py-2.5 text-sm transition-colors ${
         checked ? "border-brand bg-surface" : "border-border bg-surface/60 hover:border-border-strong"
       }`}
     >

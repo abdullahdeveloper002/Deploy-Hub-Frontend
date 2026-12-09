@@ -25,7 +25,7 @@ export default function SegmentedControl({ label, options, value, onChange, clas
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={`inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full border border-border bg-surface p-[3px] ${className}`}
+      className={`inline-flex h-(--h-md) shrink-0 items-center gap-0.5 rounded-(--radius-control) border border-border bg-surface p-0.5 ${className}`}
     >
       {options.map((option) => {
         const checked = option.value === value;
@@ -39,8 +39,8 @@ export default function SegmentedControl({ label, options, value, onChange, clas
             title={option.iconOnly ? option.label : undefined}
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(option.value)}
-            className={`inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-sm transition-colors ${
-              option.iconOnly ? "w-8" : "px-3.5"
+            className={`inline-flex h-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius-control)-0.125rem)] text-sm transition-colors ${
+              option.iconOnly ? "aspect-square" : "px-3"
             } ${
               checked
                 ? "bg-brand-soft font-medium text-brand-fg ring-1 ring-inset ring-brand/20"

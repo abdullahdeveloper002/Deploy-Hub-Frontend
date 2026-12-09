@@ -173,7 +173,7 @@ export default function EnvVarsCard({
             <ul className="flex flex-wrap gap-1.5 text-sm">
               {pasted.map((v) => (
                 <li key={v.key}>
-                  <code className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-foreground">
+                  <code className="rounded-md border border-border bg-surface px-2 py-0.5 text-foreground">
                     {v.key}
                   </code>
                 </li>
@@ -253,7 +253,7 @@ export default function EnvVarsCard({
               type="button"
               onClick={onRedeploy}
               disabled={redeployDisabled}
-              className="rounded-full font-semibold text-foreground transition-opacity hover:opacity-75 disabled:opacity-50"
+              className="rounded-sm font-semibold text-foreground transition-opacity hover:opacity-75 disabled:opacity-50"
             >
               Redeploy now
             </button>

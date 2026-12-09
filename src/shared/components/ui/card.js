@@ -1,6 +1,8 @@
 export function Card({ className = "", children, ...props }) {
   return (
-    <section className={`overflow-hidden rounded-lg border border-border bg-surface shadow-xs ${className}`} {...props}>
+    // Flat: a hairline border and no shadow, so cards sit on the page like
+    // panels instead of floating above it.
+    <section className={`overflow-hidden rounded-lg border border-border bg-surface ${className}`} {...props}>
       {children}
     </section>
   );
@@ -22,9 +24,9 @@ export function CardHeader({ title, description, action, className = "" }) {
 // feed (the dashboard panels). `id` lets a section point to its title.
 export function PanelHeader({ id, title, description, action }) {
   return (
-    <div className="flex min-h-[4.5rem] items-center justify-between gap-3 border-b border-border px-6 py-4">
+    <div className="flex min-h-[3.5rem] items-center justify-between gap-3 border-b border-border px-6 py-3">
       <div className="min-w-0">
-        <h2 id={id} className="text-base font-semibold text-foreground">
+        <h2 id={id} className="text-[0.9375rem] font-semibold text-foreground">
           {title}
         </h2>
         {description && <p className="mt-0.5 text-sm text-fg-subtle">{description}</p>}

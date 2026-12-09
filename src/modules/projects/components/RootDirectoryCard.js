@@ -76,7 +76,7 @@ export default function RootDirectoryCard({ project, onSaved, onRedeploy, redepl
                 type="button"
                 onClick={onRedeploy}
                 disabled={redeployDisabled}
-                className="rounded-full font-semibold text-foreground transition-opacity hover:opacity-75 disabled:opacity-50"
+                className="rounded-sm font-semibold text-foreground transition-opacity hover:opacity-75 disabled:opacity-50"
               >
                 Redeploy now
               </button>

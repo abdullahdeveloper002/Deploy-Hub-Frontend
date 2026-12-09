@@ -2,7 +2,9 @@
 
 import { useRef } from "react";
 
-// Pill-shaped tabs that switch the content below them (no page load).
+// Underlined tabs that switch the content below them (no page load): the
+// picked one has a teal line under it. Put them at the bottom of a
+// <PageHeader tabs={...}> so that line sits on the header's own bottom border.
 // Pair with <TabPanel>, using the same `id`.
 //
 // tabs: [{ value, label, icon?, count? }]
@@ -28,7 +30,7 @@ export function Tabs({ id, label, tabs, value, onChange, className = "" }) {
       aria-label={label}
       onKeyDown={onKeyDown}
       // Scrolls sideways on narrow phones instead of wrapping.
-      className={`flex gap-1 overflow-x-auto py-3 [scrollbar-width:none] ${className}`}
+      className={`flex gap-5 overflow-x-auto [scrollbar-width:none] ${className}`}
     >
       {tabs.map((tab) => {
         const selected = tab.value === value;
@@ -42,18 +44,18 @@ export function Tabs({ id, label, tabs, value, onChange, className = "" }) {
             aria-controls={`${id}-panel-${tab.value}`}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(tab.value)}
-            className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm transition-colors ${
+            className={`flex h-11 shrink-0 items-center gap-2 border-b-2 text-sm transition-colors ${
               selected
-                ? "bg-brand-soft font-medium text-brand-fg ring-1 ring-inset ring-brand/20"
-                : "text-fg-muted hover:bg-muted hover:text-foreground"
+                ? "border-brand font-medium text-foreground [&_svg]:text-brand-fg"
+                : "border-transparent text-fg-muted hover:border-border-strong hover:text-foreground"
             }`}
           >
             {tab.icon}
             {tab.label}
             {tab.count !== undefined && (
               <span
-                className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs tabular-nums ${
-                  selected ? "bg-brand/15" : "bg-muted text-fg-muted"
+                className={`flex h-5 min-w-5 items-center justify-center rounded-md px-1.5 text-xs tabular-nums ${
+                  selected ? "bg-brand-soft text-brand-fg" : "bg-muted text-fg-muted"
                 }`}
               >
                 {tab.count}

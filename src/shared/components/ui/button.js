@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const BASE =
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium " +
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-(--radius-control) font-medium " +
   // A small press: the button sinks a touch while it is clicked.
   "transition-[color,background-color,border-color,box-shadow,transform] duration-150 motion-safe:active:scale-[0.97] " +
   "disabled:pointer-events-none disabled:opacity-50";
@@ -18,12 +18,13 @@ const VARIANTS = {
   destructive: "border border-transparent bg-danger text-white hover:bg-danger/90 dark:text-black",
 };
 
+// Heights come from --h-sm / --h-md / --h-lg (taller on public pages, shorter in the dashboard).
 const SIZES = {
-  sm: "h-8 px-3.5 text-sm",
-  md: "h-10 px-5 text-sm",
-  lg: "h-11 px-6 text-sm",
+  sm: "h-(--h-sm) px-3 text-sm",
+  md: "h-(--h-md) px-4 text-sm",
+  lg: "h-(--h-lg) px-5 text-sm",
   xl: "h-12 px-7 text-base",
-  icon: "size-10", // a circle, for icon-only buttons (always give them a label)
+  icon: "size-(--h-md)", // for icon-only buttons (always give them a label)
 };
 
 export function buttonStyles({ variant = "secondary", size = "md", className = "" } = {}) {

@@ -1,11 +1,10 @@
-import { Box, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { requireUser } from "@/modules/auth/lib/auth.server";
-import AttentionBanner from "@/modules/dashboard/components/AttentionBanner";
 import DeploymentHealth, { successRate } from "@/modules/dashboard/components/DeploymentHealth";
 import FirstDeploy from "@/modules/dashboard/components/FirstDeploy";
 import RecentActivity from "@/modules/dashboard/components/RecentActivity";
 import RepoStat from "@/modules/dashboard/components/RepoStat";
-import StatCard, { StatGrid, StatRing } from "@/modules/dashboard/components/StatCard";
+import StatCard, { StatBar, StatGrid } from "@/modules/dashboard/components/StatCard";
 import { githubErrorMessage } from "@/modules/github/lib/github";
 import { getGithubStatus } from "@/modules/github/lib/github.server";
 import ProjectsBrowser from "@/modules/projects/components/ProjectsBrowser";
@@ -55,16 +54,17 @@ export default async function DashboardPage({ searchParams }) {
       <Container className="flex flex-col gap-6 py-6">
         {githubError && <Alert>{githubErrorMessage(githubError)}</Alert>}
 
-        <AttentionBanner projects={projects} />
-
         <StatGrid>
           <StatCard
             label="Projects"
             value={projects.length}
-            ring={
-              <StatRing
-                icon={<Box />}
-                segments={[{ key: "live", value: live, className: "text-success" }]}
+            bar={
+              <StatBar
+                segments={[
+                  { key: "live", value: live, className: "text-success" },
+                  { key: "building", value: building, className: "text-warning" },
+                  { key: "failing", value: failing, className: "text-danger" },
+                ]}
                 total={projects.length}
                 label={`${live} of ${projects.length} projects live`}
               />
@@ -75,7 +75,7 @@ export default async function DashboardPage({ searchParams }) {
             label="Deployments"
             // The backend returns at most 100.
             value={deployments.length >= 100 ? "100+" : deployments.length}
-            ring={<DeploymentHealth deployments={deployments} />}
+            bar={<DeploymentHealth deployments={deployments} />}
             href="/dashboard/deployments"
             hint={
               deployments.length ? (

@@ -102,7 +102,7 @@ export default function DeploymentsTable({ deployments, initialStatus }) {
         </EmptyState>
       ) : layout === "grid" ? (
         // As many ~300px columns as fit, so cards fill the row at any screen width.
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18.75rem),1fr))] gap-4">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18.75rem),1fr))] gap-3">
           {visible.map((d) => (
             <DeploymentCard key={d.id} deployment={d} />
           ))}

@@ -1,7 +1,6 @@
-import { Rocket } from "lucide-react";
-import { StatRing } from "@/modules/dashboard/components/StatCard";
+import { StatBar } from "@/modules/dashboard/components/StatCard";
 
-// The Deployments card's ring, split by result: green = ready, red = failed,
+// The Deployments cell's bar, split by result: green = ready, red = failed,
 // amber = still queued or building.
 export default function DeploymentHealth({ deployments }) {
   const counts = { ready: 0, error: 0, active: 0 };
@@ -21,9 +20,7 @@ export default function DeploymentHealth({ deployments }) {
     .map((part) => `${part.value} ${part.label}`)
     .join(", ");
 
-  return (
-    <StatRing icon={<Rocket />} segments={segments} total={deployments.length} label={summary || "No deployments yet"} />
-  );
+  return <StatBar segments={segments} total={deployments.length} label={summary || "No deployments yet"} />;
 }
 
 // "75% successful": ready out of finished builds. null when none finished yet.

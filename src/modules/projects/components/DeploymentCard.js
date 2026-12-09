@@ -32,14 +32,14 @@ export default function DeploymentCard({ deployment: d }) {
   const took = duration(d.startedAt, d.finishedAt);
 
   return (
-    <li className="relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-xs transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/40">
-      <div className="flex items-start gap-3 p-5 pb-4">
+    <li className="relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-border-strong">
+      <div className="flex items-start gap-3 p-4 pb-3">
         <ProjectAvatar name={d.projectName} size="sm" />
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-semibold text-foreground">
             <Link
               href={`/dashboard/projects/${d.projectId}`}
-              className="rounded-full after:absolute after:inset-0 after:rounded-lg"
+              className="rounded-sm after:absolute after:inset-0 after:rounded-lg"
             >
               {d.projectName}
             </Link>
@@ -52,12 +52,12 @@ export default function DeploymentCard({ deployment: d }) {
         <StatusBadge status={d.status} />
       </div>
 
-      <div className="px-5 pb-4">
+      <div className="px-4 pb-3.5">
         <p className="truncate text-sm text-foreground">{commitSummary(d)}</p>
         <SourceLine deployment={d} className="mt-1.5" />
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-border px-5 py-3 text-xs text-fg-subtle">
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-xs text-fg-subtle">
         <span className="inline-flex items-center gap-1.5">
           <Timer className="size-3.5" />
           {took || "—"}

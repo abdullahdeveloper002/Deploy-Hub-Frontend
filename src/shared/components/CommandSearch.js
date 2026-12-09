@@ -114,8 +114,8 @@ export default function CommandSearch({ value, onChange, placeholder, label, dis
       // opens toward the left). No animation on phones, where the open box
       // moves to its own row. `@container`: the input sizes its padding from
       // the box width (see below).
-      className={`@container relative h-10 sm:transition-[width] sm:duration-200 sm:ease-out motion-reduce:transition-none ${
-        open ? `w-full min-w-0 ${openClassName}` : "w-10 shrink-0"
+      className={`@container relative h-(--h-md) sm:transition-[width] sm:duration-200 sm:ease-out motion-reduce:transition-none ${
+        open ? `w-full min-w-0 ${openClassName}` : "w-(--h-md) shrink-0"
       }`}
     >
       {open ? (
@@ -157,7 +157,7 @@ export default function CommandSearch({ value, onChange, placeholder, label, dis
             onMouseDown={(e) => e.preventDefault()}
             // detail is 0 when pressed from the keyboard.
             onClick={(e) => collapse({ refocus: e.detail === 0 })}
-            className="absolute right-1 top-1 flex size-8 cursor-pointer items-center justify-center rounded-full text-fg-subtle opacity-0 transition-colors hover:bg-muted hover:text-foreground @min-[10rem]:opacity-100"
+            className="absolute right-1 top-1 flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-subtle opacity-0 transition-colors hover:bg-muted hover:text-foreground @min-[10rem]:opacity-100"
           >
             <X />
           </button>
@@ -194,7 +194,7 @@ export default function CommandSearch({ value, onChange, placeholder, label, dis
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => run(item)}
                   onMouseMove={() => !isActive && setActive(i)}
-                  className={`flex cursor-pointer items-center gap-2.5 rounded-full px-3 py-2 text-sm [&_svg]:size-4 ${
+                  className={`flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm [&_svg]:size-4 ${
                     isActive ? "bg-accent text-foreground" : "text-fg-muted"
                   }`}
                 >

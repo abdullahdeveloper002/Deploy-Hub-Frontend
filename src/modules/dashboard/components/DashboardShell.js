@@ -85,13 +85,14 @@ export default function DashboardShell({ user, github, projects: initialProjects
   const sidebarProps = { projects, pathname };
 
   return (
-    <div className="flex flex-1">
-      {/* Desktop sidebar. `dark` keeps it dark in both themes. Its width and
-          the page's left padding slide together when it collapses. */}
+    // `dash` gives everything inside the dashboard's tighter shape (see globals.css).
+    <div className="dash flex flex-1">
+      {/* Desktop sidebar. Its width and the page's left padding slide together
+          when it collapses. */}
       <aside
         id="dashboard-sidebar"
-        className={`dark fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-surface text-foreground motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out lg:block ${
-          collapsed ? "w-[4.75rem]" : "w-64"
+        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-surface text-foreground motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out lg:block ${
+          collapsed ? "w-14" : "w-60"
         }`}
       >
         <Sidebar {...sidebarProps} collapsed={collapsed} onToggleCollapse={toggleCollapsed} />
@@ -99,7 +100,7 @@ export default function DashboardShell({ user, github, projects: initialProjects
 
       <div
         className={`flex min-w-0 flex-1 flex-col motion-safe:transition-[padding] motion-safe:duration-200 motion-safe:ease-out ${
-          collapsed ? "lg:pl-[4.75rem]" : "lg:pl-64"
+          collapsed ? "lg:pl-14" : "lg:pl-60"
         }`}
       >
         <Header
@@ -129,11 +130,11 @@ function Header({ user, projects, github, connectHref, page, navOpen, onOpenNav 
 
   return (
     // Same side padding as the page content (Container), so the edges line up.
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
       {/* Phones and tablets: menu button and app name (the sidebar is hidden).
           The name is dropped on the narrowest phones to leave room for the page title. */}
-      <IconButton label="Open navigation" onClick={onOpenNav} aria-expanded={navOpen} className="-ml-1 lg:hidden">
-        <Menu className="size-5" />
+      <IconButton label="Open navigation" onClick={onOpenNav} aria-expanded={navOpen} className="-ml-1.5 lg:hidden">
+        <Menu className="size-[1.125rem]" />
       </IconButton>
       <Logo href="/dashboard" className="max-[359px]:hidden lg:hidden" />
       <Separator className="max-[359px]:hidden lg:hidden" />
@@ -142,13 +143,13 @@ function Header({ user, projects, github, connectHref, page, navOpen, onOpenNav 
         <ol className="flex min-w-0 items-center gap-2 text-sm">
           {parent && (
             <li className="hidden items-center gap-2 sm:flex">
-              <Link href={parent.href} className="rounded-full text-fg-muted transition-colors hover:text-foreground">
+              <Link href={parent.href} className="rounded-sm text-fg-muted transition-colors hover:text-foreground">
                 {parent.title}
               </Link>
               <Separator />
             </li>
           )}
-          <li aria-current="page" className="truncate text-base font-semibold text-foreground">
+          <li aria-current="page" className="truncate text-sm font-semibold text-foreground">
             {page.title}
           </li>
         </ol>
@@ -179,7 +180,7 @@ function MobileNav({ open, onClose, children }) {
       aria-label="Navigation"
       onClose={onClose}
       onClick={(event) => event.target === dialogRef.current && onClose()}
-      className="dark m-0 h-dvh max-h-none w-72 max-w-[85vw] border-r border-border bg-surface p-0 text-foreground backdrop:bg-black/40 motion-safe:animate-drawer-in dark:backdrop:bg-black/70"
+      className="dash m-0 h-dvh max-h-none w-72 max-w-[85vw] border-r border-border bg-surface p-0 text-foreground backdrop:bg-black/40 motion-safe:animate-drawer-in dark:backdrop:bg-black/70"
     >
       {children}
     </dialog>

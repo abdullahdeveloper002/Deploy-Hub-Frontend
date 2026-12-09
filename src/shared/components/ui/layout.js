@@ -15,12 +15,12 @@ export function Container({ className = "", children }) {
 export function PageHeader({ title, description, actions, back, tabs }) {
   return (
     <div className={tabs ? "border-b border-border" : ""}>
-      <Container className={tabs ? "pb-5 pt-6" : "pt-6 sm:pt-8"}>
+      <Container className={tabs ? "pb-3 pt-6" : "pt-6"}>
         {/* Phones only: wider screens have the breadcrumb in the header. */}
         {back && (
           <Link
             href={back.href}
-            className="mb-3 inline-flex items-center gap-1.5 rounded-full text-sm text-fg-muted transition-colors hover:text-foreground sm:hidden"
+            className="mb-3 inline-flex items-center gap-1.5 rounded-sm text-sm text-fg-muted transition-colors hover:text-foreground sm:hidden"
           >
             <ArrowLeft />
             {back.label}
@@ -28,7 +28,7 @@ export function PageHeader({ title, description, actions, back, tabs }) {
         )}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h1 className="text-[1.75rem] font-semibold leading-tight tracking-tight text-foreground">{title}</h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight text-foreground">{title}</h1>
             {description && <p className="mt-1 max-w-2xl text-sm text-fg-muted">{description}</p>}
           </div>
           {actions && <div className="flex shrink-0 gap-2">{actions}</div>}
@@ -39,14 +39,15 @@ export function PageHeader({ title, description, actions, back, tabs }) {
   );
 }
 
-// A pill unless the caller asks for other corners (e.g. a card-shaped block).
+// Control-shaped unless the caller asks for other corners (e.g. a card-shaped block).
 export function Skeleton({ className = "" }) {
-  const radius = className.includes("rounded-") ? "" : "rounded-full";
+  const radius = className.includes("rounded-") ? "" : "rounded-(--radius-control)";
   return <div aria-hidden="true" className={`animate-pulse bg-accent/70 ${radius} ${className}`} />;
 }
 
-// A circle holding one icon. "sm" for lists and stat cards, "md" for
-// settings rows, "lg" for empty states.
+// A tile holding one icon (round on public pages, a rounded square in the
+// dashboard). "sm" for lists and stat cards, "md" for settings rows, "lg" for
+// empty states.
 const TILE_SIZES = {
   sm: "size-9",
   md: "size-10 [&_svg]:size-[1.125rem]",
@@ -61,7 +62,7 @@ export function IconTile({ size = "sm", tone = "neutral", className = "", childr
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full border ${TILE_TONES[tone]} ${TILE_SIZES[size]} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-(--radius-control) border ${TILE_TONES[tone]} ${TILE_SIZES[size]} ${className}`}
     >
       {children}
     </span>

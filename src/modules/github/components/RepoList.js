@@ -94,12 +94,12 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
       }
     >
       <div
-        className={`flex min-h-[4.5rem] gap-3 border-b border-border px-6 py-4 ${
+        className={`flex min-h-[3.5rem] gap-3 border-b border-border px-6 py-3 ${
           detailed ? "flex-wrap items-center justify-between" : "flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
         }`}
       >
         <div className="flex min-w-0 items-center gap-2">
-          <h2 className="min-w-0 text-base font-semibold text-foreground">Import a repository</h2>
+          <h2 className="min-w-0 text-[0.9375rem] font-semibold text-foreground">Import a repository</h2>
           {detailed && repos && <Badge>{repos.length}</Badge>}
         </div>
         {detailed ? (
@@ -158,7 +158,7 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
               <li key={repo.id}>
                 <div className="flex items-center gap-4 px-6 py-4 transition-colors hover:bg-muted/50">
                   {detailed ? (
-                    // The same letter circle the repo gets once it is a project.
+                    // The same letter tile the repo gets once it is a project.
                     <ProjectAvatar name={repo.name} />
                   ) : (
                     <Avatar name={repo.owner.login} src={repo.owner.avatarUrl} size="size-10 text-sm" />
@@ -180,7 +180,7 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Open on GitHub"
-                        className="shrink-0 rounded-full p-1 text-fg-subtle transition-colors hover:text-foreground"
+                        className="shrink-0 rounded-sm p-1 text-fg-subtle transition-colors hover:text-foreground"
                       >
                         <ExternalLink className="size-3.5" />
                         <span className="sr-only">Open {repo.fullName} on GitHub</span>
@@ -246,7 +246,7 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
         <CardFooter className="justify-end text-xs">
           <Link
             href="/dashboard/new"
-            className="inline-flex items-center gap-1 rounded-full font-medium text-brand-fg transition-opacity hover:opacity-75"
+            className="inline-flex items-center gap-1 rounded-sm font-medium text-brand-fg transition-opacity hover:opacity-75"
           >
             See all {repos.length} repositories
             <ArrowRight className="size-3.5" />

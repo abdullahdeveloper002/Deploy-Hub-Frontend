@@ -20,8 +20,8 @@ export default function RecentActivity({ deployments, limit = 6 }) {
   return (
     <section aria-labelledby="activity-heading" className="min-w-0">
       {/* Same height as the Projects toolbar, so both columns line up */}
-      <div className="mb-4 flex h-10 items-center justify-between gap-3">
-        <h2 id="activity-heading" className="text-base font-semibold text-foreground">
+      <div className="mb-3 flex h-(--h-md) items-center justify-between gap-3">
+        <h2 id="activity-heading" className="text-[0.9375rem] font-semibold text-foreground">
           Recent activity
         </h2>
         <ButtonLink variant="ghost" size="sm" href="/dashboard/deployments">
@@ -30,22 +30,22 @@ export default function RecentActivity({ deployments, limit = 6 }) {
         </ButtonLink>
       </div>
       <Card>
-        <ol className="p-5">
+        <ol className="p-4">
           {items.map((d, i) => (
-            <li key={d.id} className="relative flex gap-3 pb-5 last:pb-0">
+            <li key={d.id} className="relative flex gap-3 pb-4 last:pb-0">
               {/* The line joining this event to the next one */}
               {i < items.length - 1 && (
-                <span aria-hidden="true" className="absolute bottom-1 left-4 top-9 w-px -translate-x-1/2 bg-border" />
+                <span aria-hidden="true" className="absolute bottom-1 left-3.5 top-8 w-px -translate-x-1/2 bg-border" />
               )}
               <StatusIcon
                 status={d.status}
-                className="size-8 items-center justify-center rounded-full border border-border bg-surface"
+                className="size-7 items-center justify-center rounded-full border border-border bg-surface"
               />
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-fg-muted">
                   <Link
                     href={`/dashboard/projects/${d.projectId}`}
-                    className="rounded-full font-medium text-foreground transition-colors hover:text-brand-fg"
+                    className="rounded-sm font-medium text-foreground transition-colors hover:text-brand-fg"
                   >
                     {d.projectName}
                   </Link>{" "}
