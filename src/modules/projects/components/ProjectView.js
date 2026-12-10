@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ExternalLink, LayoutDashboard, Rocket, RotateCw, Settings, Trash2 } from "lucide-react";
+import { ExternalLink, KeyRound, LayoutDashboard, Rocket, RotateCw, Settings, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
 import BuildLogs from "@/modules/projects/components/BuildLogs";
 import DeploymentList from "@/modules/projects/components/DeploymentList";
@@ -13,21 +13,28 @@ import ShareCard from "@/modules/projects/components/ShareCard";
 import GithubIcon from "@/shared/components/GithubIcon";
 import Alert from "@/shared/components/ui/alert";
 import { Button, ButtonAnchor } from "@/shared/components/ui/button";
-import { Card, CardFooter, CardHeader } from "@/shared/components/ui/card";
+import DangerCard from "@/shared/components/ui/danger-card";
 import ConfirmDialog from "@/shared/components/ui/dialog";
 import { Container, PageHeader } from "@/shared/components/ui/layout";
+import SettingsLayout from "@/shared/components/ui/settings-layout";
 import { TabPanel, Tabs } from "@/shared/components/ui/tabs";
 import { apiRequest } from "@/shared/lib/api-client";
 
 const TABS_ID = "project";
+const SECTIONS_ID = "project-settings";
+const SECTIONS = [
+  { value: "general", label: "General", icon: <SlidersHorizontal /> },
+  { value: "variables", label: "Environment variables", icon: <KeyRound /> },
+];
 
 // One project, in three tabs:
 //   Overview     the live site, its public link and the newest build's log
 //   Deployments  every build, with "Make live" to switch back to an older one
-//   Settings     Root Directory, environment variables, delete
+//   Settings     General (Root Directory, delete) and environment variables
 // While a build waits or runs, the page checks for progress every 1.5 seconds.
 export default function ProjectView({
   initialTab,
+  initialSection,
   initialProject,
   initialDeployments,
   initialShare,
@@ -36,6 +43,7 @@ export default function ProjectView({
 }) {
   const router = useRouter();
   const [tab, setTab] = useState(initialTab);
+  const [section, setSection] = useState(initialSection);
   const [project, setProject] = useState(initialProject);
   // Kept here, not inside their cards: switching tabs rebuilds a card, which
   // would otherwise show what the page loaded with, not what changed since.
@@ -57,11 +65,24 @@ export default function ProjectView({
   const shownBuild = latest && build?.id === latest.id ? { ...latest, log: build.log, queue: build.queue } : latest;
   const redeployDisabled = busy !== null || Boolean(latest?.isActive);
 
+  // Keep the tab (and the settings section) in the address, so a refresh or a
+  // shared link opens it.
+  function showInAddress(nextTab, nextSection) {
+    const params = new URLSearchParams();
+    if (nextTab !== "overview") params.set("tab", nextTab);
+    if (nextTab === "settings" && nextSection !== "general") params.set("section", nextSection);
+    const query = params.size ? `?${params}` : "";
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${query}`);
+  }
+
   function changeTab(next) {
     setTab(next);
-    // Keep the tab in the address, so a refresh or a shared link opens it.
-    const query = next === "overview" ? "" : `?tab=${next}`;
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${query}`);
+    showInAddress(next, section);
+  }
+
+  function changeSection(next) {
+    setSection(next);
+    showInAddress("settings", next);
   }
 
   function showProject(data) {
@@ -228,33 +249,42 @@ export default function ProjectView({
           <DeploymentList deployments={deployments} promoting={promoting} onPromote={(d) => promote(d)} />
         </TabPanel>
 
-        <TabPanel id={TABS_ID} value="settings" current={tab} className="flex flex-col gap-6">
-          <RootDirectoryCard
-            project={project}
-            onSaved={setProject}
-            onRedeploy={redeploy}
-            redeployDisabled={redeployDisabled}
-          />
-          <EnvVarsCard
-            projectId={project.id}
-            variables={envVars}
-            onChange={setEnvVars}
-            framework={(current ?? latest)?.framework}
-            onRedeploy={redeploy}
-            redeployDisabled={redeployDisabled}
-          />
-          <Card className="border-danger/30">
-            <CardHeader
-              title="Delete project"
-              description="This can't be undone."
-            />
-            <CardFooter className="mt-5 justify-end">
-              <Button variant="danger" size="sm" onClick={() => setConfirmDelete(true)} disabled={busy !== null}>
-                <Trash2 />
-                Delete project
-              </Button>
-            </CardFooter>
-          </Card>
+        <TabPanel id={TABS_ID} value="settings" current={tab}>
+          <SettingsLayout
+            id={SECTIONS_ID}
+            label="Project settings"
+            items={SECTIONS}
+            value={section}
+            onChange={changeSection}
+          >
+            <TabPanel id={SECTIONS_ID} value="general" current={section} className="flex flex-col gap-6">
+              <RootDirectoryCard
+                project={project}
+                onSaved={setProject}
+                onRedeploy={redeploy}
+                redeployDisabled={redeployDisabled}
+              />
+              <DangerCard
+                id="delete-project"
+                title="Delete project"
+                description="Removes the project, every deployment and its public link, and takes the site offline."
+                buttonLabel="Delete project"
+                onClick={() => setConfirmDelete(true)}
+                disabled={busy !== null}
+              />
+            </TabPanel>
+
+            <TabPanel id={SECTIONS_ID} value="variables" current={section} className="flex flex-col gap-6">
+              <EnvVarsCard
+                projectId={project.id}
+                variables={envVars}
+                onChange={setEnvVars}
+                framework={(current ?? latest)?.framework}
+                onRedeploy={redeploy}
+                redeployDisabled={redeployDisabled}
+              />
+            </TabPanel>
+          </SettingsLayout>
         </TabPanel>
       </Container>
 

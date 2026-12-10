@@ -163,7 +163,7 @@ export default function EnvVarsCard({
   return (
     <Card>
       <CardHeader title="Environment variables" />
-      <CardBody className="flex flex-col gap-5">
+      <CardBody className="@container flex flex-col gap-5">
         {pasted ? (
           <div className="flex flex-col gap-3 rounded-md border border-border bg-muted/40 p-4">
             <p className="flex items-center gap-2 text-sm font-medium text-foreground">
@@ -198,9 +198,9 @@ export default function EnvVarsCard({
             </div>
           </div>
         ) : (
-          <form onSubmit={add} className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] sm:items-end">
+          <form onSubmit={add} className="grid gap-3 @xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] @xl:items-end">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={keyId} className="text-xs font-medium text-fg-muted">
+              <label htmlFor={keyId} className="text-sm font-medium text-foreground">
                 Name
               </label>
               <input
@@ -220,7 +220,7 @@ export default function EnvVarsCard({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={valueId} className="text-xs font-medium text-fg-muted">
+              <label htmlFor={valueId} className="text-sm font-medium text-foreground">
                 Value
               </label>
               <input
@@ -238,7 +238,7 @@ export default function EnvVarsCard({
               {replacing ? "Update" : "Add"}
             </Button>
             {(keyProblem || replacing) && (
-              <p id={errorId} className={`text-xs sm:col-span-3 ${keyProblem ? "text-danger" : "text-fg-muted"}`}>
+              <p id={errorId} className={`text-xs @xl:col-span-3 ${keyProblem ? "text-danger" : "text-fg-muted"}`}>
                 {keyProblem || `${trimmedKey} already exists. Saving replaces its value.`}
               </p>
             )}
@@ -300,7 +300,7 @@ export default function EnvVarsCard({
           </div>
         )}
       </CardBody>
-      <CardFooter className="text-xs leading-relaxed">
+      <CardFooter>
         {/* One <p>: the footer is a flex row, which would pull the sentence apart around <Code>. */}
         <p>
           Anything your site&apos;s code reads
@@ -330,8 +330,8 @@ function VariableRow({ variable, isPublic, busy, onSave, onDelete }) {
   }
 
   return (
-    <li className="flex flex-col gap-2 px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-4">
-      <div className="flex min-w-0 items-center gap-2 sm:w-64 sm:shrink-0">
+    <li className="flex flex-wrap items-center gap-x-1 gap-y-2 px-4 py-3 text-sm @xl:flex-nowrap @xl:gap-x-4">
+      <div className="flex w-full min-w-0 items-center gap-2 @xl:w-72 @xl:shrink-0">
         <code className="truncate font-medium text-foreground">{variable.key}</code>
         {isPublic && (
           <span title="Your site's code can read this one, so it ends up in files anyone can download.">
@@ -390,7 +390,7 @@ function VariableRow({ variable, isPublic, busy, onSave, onDelete }) {
             </IconButton>
             <CopyButton value={variable.value} label={`Copy ${variable.key}`} />
           </div>
-          <div className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
+          <div className="flex shrink-0 items-center gap-1">
             {confirmDelete ? (
               <>
                 <Button size="sm" variant="danger" onClick={onDelete} disabled={busy} autoFocus>

@@ -1,14 +1,16 @@
 import Link from "next/link";
+import Wordmark from "@/shared/components/Wordmark";
 
-// The Deploy Hub name, for headers and footers. Text only: no picture logo.
+// The Deploy Hub logo as a link, for headers and footers.
 export default function Logo({ href = "/", onClick, className = "" }) {
   return (
     <Link
       href={href}
       onClick={onClick}
-      className={`flex shrink-0 items-center whitespace-nowrap rounded-sm font-heading text-xl font-semibold tracking-tight text-foreground ${className}`}
+      aria-label="Deploy Hub"
+      className={`flex shrink-0 items-center rounded-sm ${className}`}
     >
-      Deploy Hub
+      <Wordmark className="text-[1.375rem] leading-none" />
     </Link>
   );
 }

@@ -46,9 +46,9 @@ export default function LoginMethods({ user, github, connectHref }) {
   }
 
   return (
-    <SettingsSection id="login-methods" title="Login methods">
+    <SettingsSection id="login-methods" title="Login methods" description="How you can sign in.">
       <div className="divide-y divide-border">
-        {/* Only when it exists: there's no way to add a password here. */}
+        {/* A password is added on the Security tab. */}
         {user.hasPassword && (
           <SettingRow icon={<Mail />} title="Email and password" badge={<Badge tone="success">On</Badge>} />
         )}

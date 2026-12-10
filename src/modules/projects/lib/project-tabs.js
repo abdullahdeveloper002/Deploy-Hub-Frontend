@@ -5,3 +5,10 @@ export const PROJECT_TABS = ["overview", "deployments", "settings"];
 export function projectTab(value) {
   return PROJECT_TABS.includes(value) ? value : "overview";
 }
+
+// The sections inside the Settings tab (?tab=settings&section=variables).
+export const SETTINGS_SECTIONS = ["general", "variables"];
+
+export function settingsSection(value) {
+  return SETTINGS_SECTIONS.includes(value) ? value : "general";
+}

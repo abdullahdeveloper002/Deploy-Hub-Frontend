@@ -16,10 +16,11 @@ export default function AppearanceCard() {
   const theme = useTheme();
 
   return (
-    <SettingsSection id="appearance" title="Appearance">
-      <div className="px-6 py-5">
-        <SegmentedControl label="Theme" options={OPTIONS} value={theme} onChange={setTheme} />
-      </div>
-    </SettingsSection>
+    <SettingsSection
+      id="appearance"
+      title="Appearance"
+      description="Light or dark, on this browser."
+      action={<SegmentedControl label="Theme" options={OPTIONS} value={theme} onChange={setTheme} />}
+    />
   );
 }

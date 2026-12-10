@@ -1,6 +1,7 @@
 import { Bell, ChevronRight, CircleCheck, ExternalLink, LayoutGrid, Lock, Plus, RotateCw, Rocket, Settings } from "lucide-react";
 import FrameworkIcon from "@/shared/components/FrameworkIcon";
 import GithubIcon from "@/shared/components/GithubIcon";
+import Wordmark from "@/shared/components/Wordmark";
 import Badge from "@/shared/components/ui/badge";
 import { buttonStyles } from "@/shared/components/ui/button";
 
@@ -63,7 +64,9 @@ export default function ProductPreview() {
         <div className="grid lg:grid-cols-[13rem_minmax(0,1fr)]">
           {/* Sidebar: same groups and active style as the real one */}
           <aside className="hidden flex-col gap-6 border-r border-border bg-surface px-3 py-4 lg:flex">
-            <p className="px-2 font-heading text-lg font-semibold leading-none text-foreground">Deploy Hub</p>
+            <p className="px-2 leading-none">
+              <Wordmark className="text-lg" />
+            </p>
             <span className={buttonStyles({ variant: "primary", size: "md", className: "w-full" })}>
               <Plus className="size-4" />
               New project

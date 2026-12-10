@@ -158,7 +158,7 @@ export default function ShareCard({ projectId, live, share: value, onShareChange
           </p>
         )}
       </CardBody>
-      <CardFooter className="block text-xs leading-relaxed">
+      <CardFooter className="block">
         Anyone with the link can see the site. It works only while this computer and the backend are running.
       </CardFooter>
     </Card>

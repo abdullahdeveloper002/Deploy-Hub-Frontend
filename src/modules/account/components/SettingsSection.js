@@ -1,24 +1,13 @@
-import { Card } from "@/shared/components/ui/card";
+import { Card, CardHeader } from "@/shared/components/ui/card";
 import { IconTile } from "@/shared/components/ui/layout";
 
-// One block of the Settings page: its title on the left (above it on
-// smaller screens), its card on the right. Every section uses this, so titles
-// and cards line up all the way down the page.
-//
-// `id` is a link target (e.g. /dashboard/settings#login-methods); scroll-mt
-// keeps the title clear of the sticky header.
-export default function SettingsSection({ id, title, children }) {
+// One card of the Settings page.
+export default function SettingsSection({ id, title, description, action, children }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="grid scroll-mt-16 grid-cols-1 gap-4 py-8 last:pb-0 xl:grid-cols-[16.25rem_minmax(0,1fr)] xl:gap-10 2xl:grid-cols-[21.25rem_minmax(0,1fr)]"
-    >
-      <h2 id={`${id}-title`} className="min-w-0 text-base font-semibold text-foreground">
-        {title}
-      </h2>
-      <Card className="min-w-0 self-start">{children}</Card>
-    </section>
+    <Card aria-labelledby={`${id}-title`}>
+      <CardHeader id={`${id}-title`} title={title} description={description} action={action} />
+      {children}
+    </Card>
   );
 }
 
@@ -34,10 +23,10 @@ export function SettingRow({ icon, title, badge, description, children }) {
             {title}
             {badge}
           </p>
-          {description && <p className="mt-0.5 break-words text-sm text-fg-muted">{description}</p>}
+          {description && <div className="mt-0.5 break-words text-sm text-fg-muted">{description}</div>}
         </div>
       </div>
-      {/* pl-[54px]: lines the buttons up with the text on phones (icon + gap) */}
+      {/* pl-[3.375rem]: lines the buttons up with the text on phones (icon + gap) */}
       {children && <div className="flex flex-wrap items-center gap-2 pl-[3.375rem] sm:shrink-0 sm:pl-0">{children}</div>}
     </div>
   );

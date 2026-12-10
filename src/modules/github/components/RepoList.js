@@ -242,7 +242,7 @@ export default function RepoList({ repos, projects, error, limit, returnTo = "/d
 
       {/* Only when there are more than the few shown here */}
       {hidden > 0 && (
-        <CardFooter className="justify-end text-xs">
+        <CardFooter className="justify-end">
           <Link
             href="/dashboard/new"
             className="inline-flex items-center gap-1 rounded-sm font-medium text-brand-fg transition-opacity hover:opacity-75"

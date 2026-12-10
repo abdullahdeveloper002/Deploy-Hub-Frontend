@@ -85,7 +85,7 @@ export default function RootDirectoryCard({ project, onSaved, onRedeploy, redepl
         </CardBody>
         <CardFooter className="justify-end">
           <Button type="submit" size="sm" variant="primary" disabled={saving || !changed}>
-            {saving ? "Saving…" : "Save"}
+            {saving ? "Saving…" : "Save changes"}
           </Button>
         </CardFooter>
       </form>

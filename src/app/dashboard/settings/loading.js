@@ -5,17 +5,17 @@ import { Container, Skeleton } from "@/shared/components/ui/layout";
 export default function SettingsLoading() {
   return (
     <div aria-busy="true" aria-label="Loading">
-      <Container className="pt-6 sm:pt-8">
+      <Container className="pt-6">
         <Skeleton className="h-8 w-32" />
       </Container>
       <Container className="py-6">
-        <div className="divide-y divide-border border-t border-border">
-          {["h-[15rem]", "h-[9.25rem]", "h-[5.125rem]"].map((height) => (
-            <div key={height} className="grid grid-cols-1 gap-4 py-8 xl:grid-cols-[16.25rem_minmax(0,1fr)] xl:gap-10 2xl:grid-cols-[21.25rem_minmax(0,1fr)]">
-              <Skeleton className="h-4 w-28" />
-              <Skeleton className={`rounded-lg ${height}`} />
-            </div>
-          ))}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+          <Skeleton className="h-9 w-full lg:h-29 lg:w-52 lg:shrink-0" />
+          <div className="flex min-w-0 flex-1 flex-col gap-6">
+            <Skeleton className="h-96 rounded-lg" />
+            <Skeleton className="h-18 rounded-lg" />
+            <Skeleton className="h-32 rounded-lg" />
+          </div>
         </div>
       </Container>
     </div>
