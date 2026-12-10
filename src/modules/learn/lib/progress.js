@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useSyncExternalStore } from "react";
-import { COURSES, lessonKey } from "@/modules/learn/data/courses";
+import { COURSES, lessonHref, lessonKey } from "@/modules/learn/data/courses";
 
 // What a learner has done. It is kept in this browser (localStorage), one
 // record per account: { done: { "html/lists": "2026-12-10" }, days: [...], last }.
@@ -109,6 +109,11 @@ export function streak(days) {
     offset -= 1;
   }
   return count;
+}
+
+// Where a course opens: the topic to carry on with, or its first one.
+export function resumeHref(course, progress) {
+  return lessonHref(course.id, (nextLesson(progress, course)?.lesson ?? course.lessons[0]).id);
 }
 
 // Where "Continue" should go: the lesson you were on if it isn't finished,

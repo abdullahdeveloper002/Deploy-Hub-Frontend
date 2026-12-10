@@ -1,7 +1,8 @@
+import { StatCardSkeleton, StatGrid } from "@/modules/dashboard/components/StatCard";
 import { Container, Skeleton } from "@/shared/components/ui/layout";
 
-// Shown while a dashboard page loads. The sidebar stays visible (it's in the
-// layout), so this only fills the page area.
+// Shown while the dashboard loads, in the same shape: title, the three
+// numbers and the course cards.
 export default function DashboardLoading() {
   return (
     <div aria-busy="true" aria-label="Loading">
@@ -9,11 +10,31 @@ export default function DashboardLoading() {
         <Skeleton className="h-8 w-48" />
       </Container>
       <Container className="flex flex-col gap-6 py-6">
-        <Skeleton className="h-[8.25rem] rounded-lg" />
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
-          {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-40 rounded-lg" />
-          ))}
+        <StatGrid>
+          <StatCardSkeleton label="Lessons completed" />
+          <StatCardSkeleton label="Courses started" />
+          <StatCardSkeleton label="Day streak" />
+        </StatGrid>
+        <div>
+          <div className="mb-3 flex items-center justify-between">
+            <Skeleton className="h-5 w-20" />
+            <Skeleton className="h-9 w-20" />
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-5">
+                <div className="flex items-center gap-3">
+                  <Skeleton className="size-10" />
+                  <div className="flex flex-1 flex-col gap-2">
+                    <Skeleton className="h-4 w-24" />
+                    <Skeleton className="h-3.5 w-40 max-w-full" />
+                  </div>
+                </div>
+                <Skeleton className="h-1.5 w-full" />
+                <Skeleton className="h-3.5 w-24" />
+              </div>
+            ))}
+          </div>
         </div>
       </Container>
     </div>

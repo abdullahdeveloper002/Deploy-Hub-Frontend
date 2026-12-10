@@ -3,7 +3,7 @@
 // `wrap`: for values that can be long, like a folder path or a project name.
 export default function Code({ wrap = false, children }) {
   return (
-    <code className={`rounded-md bg-muted px-1.5 py-0.5 text-foreground ${wrap ? "break-all" : "whitespace-nowrap"}`}>
+    <code className={`rounded-md bg-muted px-1.5 py-0.5 text-foreground ${wrap ? "break-words" : "whitespace-nowrap"}`}>
       {children}
     </code>
   );

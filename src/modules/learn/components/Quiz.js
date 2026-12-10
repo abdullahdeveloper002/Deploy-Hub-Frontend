@@ -41,7 +41,7 @@ export default function Quiz({ questions }) {
               <p id={`question-${i}`} className="text-sm font-medium text-foreground">
                 {i + 1}. <Rich text={q.question} />
               </p>
-              <div role="group" aria-labelledby={`question-${i}`} className="mt-3 flex flex-wrap gap-2">
+              <div role="group" aria-labelledby={`question-${i}`} className="mt-3 flex flex-col gap-2">
                 {q.options.map((option, n) => {
                   const correct = done && n === q.answer;
                   const wrong = done && n === choice && n !== q.answer;
@@ -51,7 +51,7 @@ export default function Quiz({ questions }) {
                       type="button"
                       disabled={done}
                       onClick={() => setPicked((all) => ({ ...all, [i]: n }))}
-                      className={`inline-flex min-h-(--h-md) items-center gap-2 rounded-(--radius-control) border px-3.5 py-1.5 text-left text-sm transition-colors ${
+                      className={`group flex min-h-(--h-lg) w-full items-center gap-3 rounded-(--radius-control) border px-3 py-1.5 text-left text-sm transition-colors ${
                         correct
                           ? "border-success/40 bg-success/10 font-medium text-success"
                           : wrong
@@ -61,9 +61,17 @@ export default function Quiz({ questions }) {
                               : "border-border text-foreground hover:border-brand hover:bg-brand-soft"
                       }`}
                     >
-                      {correct && <Check />}
-                      {wrong && <X />}
-                      {option}
+                      <span
+                        aria-hidden="true"
+                        className={`flex size-6 shrink-0 items-center justify-center rounded-md border text-xs font-medium ${
+                          correct || wrong ? "border-current" : "border-border-strong text-fg-subtle"
+                        }`}
+                      >
+                        {correct ? <Check className="size-3.5" /> : wrong ? <X className="size-3.5" /> : String.fromCharCode(65 + n)}
+                      </span>
+                      <span className="min-w-0">{option}</span>
+                      {correct && <span className="sr-only">, correct answer</span>}
+                      {wrong && <span className="sr-only">, wrong answer</span>}
                     </button>
                   );
                 })}

@@ -290,6 +290,68 @@
   }
 }
 
+/* The opening screen (shared/components/Splash.js): the name with a loading
+   line sliding under it. The 8s animation only hides it if scripts never run. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: var(--background);
+  transition: opacity 300ms ease-out;
+  animation: splash-gone 0s linear 8s forwards;
+}
+
+.splash-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-line {
+  width: 11rem;
+  height: 0.1875rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.splash-line::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+  animation: splash-slide 1.1s ease-in-out infinite;
+}
+
+@keyframes splash-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes splash-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Less motion asked for: a still, full line. */
+@media (prefers-reduced-motion: reduce) {
+  .splash-line::after {
+    width: 100%;
+    animation: none;
+  }
+}
+
 /* Browsers paint autofilled inputs blue-gray; keep our own colors. The big
    inner shadow is the only way to cover that fill. */
 input:-webkit-autofill,

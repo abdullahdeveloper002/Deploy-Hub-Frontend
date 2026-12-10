@@ -5,7 +5,7 @@ import { ChevronsLeft, ChevronsRight, LayoutGrid, LogOut, Play, Settings, Square
 import { useLogout } from "@/modules/auth/hooks/useLogout";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { COURSES, courseHref, lessonHref } from "@/modules/learn/data/courses";
-import { courseStats, nextLesson, useProgress } from "@/modules/learn/lib/progress";
+import { courseStats, nextLesson, resumeHref, useProgress } from "@/modules/learn/lib/progress";
 import Logo from "@/shared/components/Logo";
 import { IconButton, buttonStyles } from "@/shared/components/ui/button";
 
@@ -144,6 +144,8 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
               <ul className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
                 {NAV.filter((item) => item.section === section).map((item) => {
                   const active = isActive(item, pathname);
+                  // A course opens straight at your topic, with its list beside it.
+                  const target = item.course ? resumeHref(item.course, progress) : item.href;
                   // How far through a course you are, once you've started it.
                   const percent = item.course && progress.ready ? courseStats(item.course, progress.done).percent : 0;
 
@@ -151,7 +153,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
                     <li key={item.href}>
                       {collapsed ? (
                         <Link
-                          href={item.href}
+                          href={target}
                           aria-label={percent ? `${item.label}, ${percent}% complete` : item.label}
                           aria-current={active ? "page" : undefined}
                           className={`${RAIL_ROW} ${toneFor(active)}`}
@@ -164,7 +166,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
                         </Link>
                       ) : (
                         <Link
-                          href={item.href}
+                          href={target}
                           onClick={onNavigate}
                           aria-current={active ? "page" : undefined}
                           className={`${ROW} ${toneFor(active)}`}

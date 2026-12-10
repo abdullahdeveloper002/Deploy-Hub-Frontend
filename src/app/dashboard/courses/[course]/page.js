@@ -1,17 +1,13 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/modules/auth/lib/auth.server";
-import CourseView from "@/modules/learn/components/CourseView";
-import { findCourse } from "@/modules/learn/data/courses";
+import { findCourse, lessonHref } from "@/modules/learn/data/courses";
 
-export async function generateMetadata({ params }) {
-  const { course } = await params;
-  return { title: findCourse(course)?.name ?? "Course" };
-}
-
+// A course has no page of its own: it opens at its first topic.
 export default async function CoursePage({ params }) {
   await requireUser();
   const { course } = await params;
-  if (!findCourse(course)) notFound();
+  const found = findCourse(course);
+  if (!found) notFound();
 
-  return <CourseView courseId={course} />;
+  redirect(lessonHref(found.id, found.lessons[0].id));
 }

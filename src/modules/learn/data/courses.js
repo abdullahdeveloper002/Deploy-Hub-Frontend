@@ -1,11 +1,12 @@
-// Every course, in the order they are offered. To add one: write a file like
-// the others and put it in COURSES (and give it an icon in CourseIcon.js).
-import css from "@/modules/learn/data/css";
-import dsa from "@/modules/learn/data/dsa";
-import html from "@/modules/learn/data/html";
-import javascript from "@/modules/learn/data/javascript";
+// The courses and the helpers around them. The lessons themselves are written
+// in src/content/, one folder per course and one file per topic.
+import content from "@/content";
 
-export const COURSES = [html, css, javascript, dsa];
+// `sections` keeps the topic headings; `lessons` is the same topics in one list.
+export const COURSES = content.map((course) => ({
+  ...course,
+  lessons: course.sections.flatMap((section) => section.lessons),
+}));
 
 export const LESSON_COUNT = COURSES.reduce((total, course) => total + course.lessons.length, 0);
 
@@ -14,6 +15,7 @@ export const lessonKey = (courseId, lessonId) => `${courseId}/${lessonId}`;
 
 export const lessonHref = (courseId, lessonId) => `/dashboard/courses/${courseId}/${lessonId}`;
 
+// Opens the course's first topic.
 export const courseHref = (courseId) => `/dashboard/courses/${courseId}`;
 
 export function findCourse(courseId) {
@@ -25,12 +27,14 @@ export function runKind(course, lesson) {
   return lesson.kind ?? (course.id === "javascript" || course.id === "dsa" ? "js" : "web");
 }
 
-// The lessons before and after this one in its course.
+// The lessons before and after this one in its course, and the heading it is under.
 export function neighbours(course, lessonId) {
   const index = course.lessons.findIndex((lesson) => lesson.id === lessonId);
+  const lesson = course.lessons[index];
   return {
     index,
-    lesson: course.lessons[index],
+    lesson,
+    section: course.sections.find((section) => section.lessons.includes(lesson))?.title,
     previous: course.lessons[index - 1],
     next: course.lessons[index + 1],
   };

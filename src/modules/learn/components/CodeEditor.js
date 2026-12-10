@@ -4,7 +4,7 @@ import { Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { JS_RUNNER_DOC, WEB_SANDBOX, webDocument } from "@/modules/learn/lib/runner";
 import { Button } from "@/shared/components/ui/button";
-import { Card, CardHeader } from "@/shared/components/ui/card";
+import { Card } from "@/shared/components/ui/card";
 import CopyButton from "@/shared/components/ui/copy-button";
 
 const LINE_REM = 1.5;
@@ -36,7 +36,8 @@ export default function CodeEditor({ initialCode, startCode = initialCode, kind,
   const runId = useRef(0);
 
   const lineCount = code.split("\n").length;
-  const height = `${Math.min(Math.max(lineCount, MIN_LINES), MAX_LINES) * LINE_REM + 1.5}rem`;
+  // A page that shows the editor beside other things can cap it with --code-max.
+  const height = `min(${Math.min(Math.max(lineCount, MIN_LINES), MAX_LINES) * LINE_REM + 1.5}rem, var(--code-max, 100rem))`;
 
   // What a JavaScript run prints.
   useEffect(() => {
@@ -87,55 +88,56 @@ export default function CodeEditor({ initialCode, startCode = initialCode, kind,
 
   return (
     <Card className="@container" aria-label={title}>
-      <CardHeader
-        title={title}
-        description="Change the code, then press Run (Ctrl + Enter)."
-        action={
-          <div className="flex items-center gap-2">
-            <CopyButton value={code} label="Copy code" />
-            <Button size="sm" onClick={reset} disabled={code === initialCode}>
-              <RotateCcw />
-              Reset
-            </Button>
-            <Button size="sm" variant="primary" onClick={() => start(code)}>
-              <Play />
-              Run
-            </Button>
-          </div>
-        }
-      />
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+        <div className="min-w-0">
+          <h2 className="truncate text-[0.9375rem] font-semibold text-foreground">{title}</h2>
+          <p className="hidden truncate text-xs text-fg-subtle @md:block">Ctrl + Enter runs your code</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <CopyButton value={code} label="Copy code" />
+          <Button size="sm" onClick={reset} disabled={code === initialCode} aria-label="Reset" title="Reset">
+            <RotateCcw />
+            <span className="hidden @md:inline">Reset</span>
+          </Button>
+          <Button size="sm" variant="primary" onClick={() => start(code)}>
+            <Play />
+            Run
+          </Button>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 @3xl:grid-cols-2">
-        <div className="flex min-w-0 font-mono text-[0.8125rem] leading-6" style={{ height }}>
-          <pre
-            ref={gutterRef}
-            aria-hidden="true"
-            className="w-11 shrink-0 select-none overflow-hidden border-r border-border bg-muted/50 py-3 pr-2.5 text-right text-fg-faint"
-          >
-            {Array.from({ length: lineCount }, (_, i) => i + 1).join("\n")}
-            {"\n\n"}
-          </pre>
-          <textarea
-            aria-label="Code"
-            value={code}
-            onChange={(e) => edit(e.target.value)}
-            onKeyDown={onKeyDown}
-            onScroll={(e) => {
-              gutterRef.current.scrollTop = e.currentTarget.scrollTop;
-            }}
-            wrap="off"
-            spellCheck={false}
-            autoCapitalize="off"
-            autoComplete="off"
-            autoCorrect="off"
-            className="min-w-0 flex-1 resize-none whitespace-pre bg-surface px-3 py-3 text-foreground outline-none focus:bg-background"
-          />
+        <div className="flex min-w-0 flex-col">
+          <PaneTitle>{kind === "js" ? "script.js" : "index.html"}</PaneTitle>
+          <div className="flex min-w-0 font-mono text-[0.8125rem] leading-6" style={{ height }}>
+            <pre
+              ref={gutterRef}
+              aria-hidden="true"
+              className="w-11 shrink-0 select-none overflow-hidden border-r border-border bg-muted/50 py-3 pr-2.5 text-right text-fg-faint"
+            >
+              {Array.from({ length: lineCount }, (_, i) => i + 1).join("\n")}
+              {"\n\n"}
+            </pre>
+            <textarea
+              aria-label="Code"
+              value={code}
+              onChange={(e) => edit(e.target.value)}
+              onKeyDown={onKeyDown}
+              onScroll={(e) => {
+                gutterRef.current.scrollTop = e.currentTarget.scrollTop;
+              }}
+              wrap="off"
+              spellCheck={false}
+              autoCapitalize="off"
+              autoComplete="off"
+              autoCorrect="off"
+              className="min-w-0 flex-1 resize-none whitespace-pre bg-surface px-3 py-3 text-foreground outline-none focus:bg-background"
+            />
+          </div>
         </div>
 
-        <div className="flex min-h-64 min-w-0 flex-col border-t border-border @3xl:border-l @3xl:border-t-0">
-          <p className="border-b border-border bg-muted/50 px-4 py-1.5 text-xs font-medium text-fg-muted">
-            {kind === "js" ? "Console" : "Result"}
-          </p>
+        <div className="flex min-h-56 min-w-0 flex-col border-t border-border @3xl:border-l @3xl:border-t-0">
+          <PaneTitle>{kind === "js" ? "Console" : "Result"}</PaneTitle>
 
           {kind === "js" ? (
             <div
@@ -179,4 +181,9 @@ export default function CodeEditor({ initialCode, startCode = initialCode, kind,
       </div>
     </Card>
   );
+}
+
+// The small bar naming each half of the editor.
+function PaneTitle({ children }) {
+  return <p className="border-b border-border bg-muted/50 px-4 py-1.5 text-xs font-medium text-fg-muted">{children}</p>;
 }

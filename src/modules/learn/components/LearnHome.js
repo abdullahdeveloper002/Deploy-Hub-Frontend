@@ -7,8 +7,8 @@ import { saveLayout } from "@/modules/dashboard/lib/layout";
 import StatCard, { StatBar, StatGrid } from "@/modules/dashboard/components/StatCard";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import ProgressBar from "@/modules/learn/components/ProgressBar";
-import { COURSES, LESSON_COUNT, courseHref } from "@/modules/learn/data/courses";
-import { courseStats, streak, useProgress } from "@/modules/learn/lib/progress";
+import { COURSES, LESSON_COUNT } from "@/modules/learn/data/courses";
+import { courseStats, resumeHref, streak, useProgress } from "@/modules/learn/lib/progress";
 import { Container, IconTile, PageHeader } from "@/shared/components/ui/layout";
 import SegmentedControl from "@/shared/components/ui/segmented";
 
@@ -23,7 +23,11 @@ export default function LearnHome({ name, initialLayout = "cards" }) {
   const progress = useProgress();
   const [layout, setLayout] = useState(initialLayout);
 
-  const stats = COURSES.map((course) => ({ course, ...courseStats(course, progress.done) }));
+  const stats = COURSES.map((course) => ({
+    course,
+    href: resumeHref(course, progress),
+    ...courseStats(course, progress.done),
+  }));
   const finished = stats.reduce((total, item) => total + item.finished, 0);
   const started = stats.filter((item) => item.finished > 0).length;
   const days = streak(progress.days);
@@ -106,10 +110,10 @@ function CourseAction({ done, total }) {
 function CourseCards({ items }) {
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
-      {items.map(({ course, finished, total, percent }) => (
+      {items.map(({ course, href, finished, total, percent }) => (
         <li key={course.id}>
           <Link
-            href={courseHref(course.id)}
+            href={href}
             className="group flex h-full flex-col gap-4 rounded-lg border border-border bg-surface p-5 transition-colors hover:border-brand"
           >
             <span className="flex items-center gap-3">
@@ -139,10 +143,10 @@ function CourseCards({ items }) {
 function CourseList({ items }) {
   return (
     <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
-      {items.map(({ course, finished, total, percent }) => (
+      {items.map(({ course, href, finished, total, percent }) => (
         <li key={course.id}>
           <Link
-            href={courseHref(course.id)}
+            href={href}
             className="group flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted focus-visible:-outline-offset-2"
           >
             <IconTile size="md" tone="brand">

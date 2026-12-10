@@ -92,7 +92,7 @@ export default function ProductPreview() {
               <ChevronRight className="hidden size-3.5 text-fg-faint sm:inline" />
               <span className="font-semibold text-foreground">Functions</span>
               <Badge tone="brand" className="ml-auto">
-                Lesson 6 of 10
+                Lesson 7 of 27
               </Badge>
             </div>
 

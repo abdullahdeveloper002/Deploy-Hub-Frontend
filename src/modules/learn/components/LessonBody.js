@@ -1,25 +1,24 @@
 import { Lightbulb } from "lucide-react";
 import Rich from "@/modules/learn/components/Rich";
-import { Card } from "@/shared/components/ui/card";
 
 // The text of a lesson (the block kinds are described in data/html.js).
 export default function LessonBody({ blocks }) {
   return (
-    <Card>
-      <div className="flex flex-col gap-4 px-6 py-5 text-[0.9375rem] leading-7 text-fg-muted">
+    // No card: the text reads straight on the page; boxes are for things you use.
+    <div className="flex max-w-3xl flex-col gap-4 text-[0.9375rem] leading-7 text-fg-muted">
         {blocks.map((block, i) => {
           if (typeof block === "string") {
             return (
-              <p key={i} className="max-w-3xl text-pretty">
+              <p key={i} className="text-pretty">
                 <Rich text={block} />
               </p>
             );
           }
           if (block.list) {
             return (
-              <ul key={i} className="flex max-w-3xl list-disc flex-col gap-1.5 pl-5 marker:text-brand">
-                {block.list.map((item) => (
-                  <li key={item}>
+              <ul key={i} className="flex list-disc flex-col gap-2 pl-5 marker:text-brand">
+                {block.list.map((item, n) => (
+                  <li key={n}>
                     <Rich text={item} />
                   </li>
                 ))}
@@ -28,32 +27,33 @@ export default function LessonBody({ blocks }) {
           }
           if (block.note) {
             return (
-              <p key={i} className="flex gap-3 rounded-lg bg-brand-soft px-4 py-3 text-sm leading-6 text-brand-fg">
-                <Lightbulb className="mt-1 shrink-0" />
-                <span>
+              <div key={i} className="flex gap-3 rounded-lg border border-brand/20 bg-brand-soft px-4 py-3 text-sm leading-6">
+                <Lightbulb className="mt-1 shrink-0 text-brand-fg" />
+                <p className="min-w-0 text-foreground">
+                  <span className="block font-semibold text-brand-fg">Tip</span>
                   <Rich text={block.note} />
-                </span>
-              </p>
+                </p>
+              </div>
             );
           }
           const [head, ...rows] = block.table;
           return (
-            <div key={i} className="overflow-x-auto rounded-lg border border-border">
+            <div key={i} className="overflow-x-auto rounded-lg border border-border bg-surface">
               <table className="w-full text-left text-sm leading-6">
                 <thead className="bg-muted/60 text-foreground">
                   <tr>
-                    {head.map((cell) => (
-                      <th key={cell} scope="col" className="px-4 py-2 font-medium">
+                    {head.map((cell, n) => (
+                      <th key={n} scope="col" className="px-4 py-2 font-medium">
                         {cell}
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {rows.map((row) => (
-                    <tr key={row[0]}>
-                      {row.map((cell) => (
-                        <td key={cell} className="px-4 py-2">
+                  {rows.map((row, r) => (
+                    <tr key={r}>
+                      {row.map((cell, n) => (
+                        <td key={n} className="px-4 py-2">
                           <Rich text={cell} />
                         </td>
                       ))}
@@ -64,7 +64,6 @@ export default function LessonBody({ blocks }) {
             </div>
           );
         })}
-      </div>
-    </Card>
+    </div>
   );
 }

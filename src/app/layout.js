@@ -1,5 +1,6 @@
 import { JetBrains_Mono, Poppins } from "next/font/google";
 import { themeScript } from "@/modules/theme/lib/theme-script";
+import Splash from "@/shared/components/Splash";
 import "./globals.css";
 
 // The app's fonts (see globals.css): Poppins for all text, headings included,
@@ -37,7 +38,10 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <Splash />
+        {children}
+      </body>
     </html>
   );
 }
