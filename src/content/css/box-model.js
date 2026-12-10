@@ -23,8 +23,8 @@ const lesson = {
 <div class="box">I am a box.</div>
 <div class="box">So am I.</div>`,
   quiz: [
-    ask("Which is space inside the border?", ["margin", "padding", "outline"], 1, "Padding is inside, margin is outside."),
-    ask("What does border-box do?", ["Width includes padding and border", "Adds a border", "Removes margin"], 0, "The box stays the width you asked for."),
+    ask("Which is space inside the border?", ["`margin`", "`padding`", "`outline`"], 1, "Padding is inside, `margin` is outside."),
+    ask("What does `border-box` do?", ["Width includes padding and border", "Adds a border", "Removes margin"], 0, "The box stays the width you asked for."),
   ],
 };
 

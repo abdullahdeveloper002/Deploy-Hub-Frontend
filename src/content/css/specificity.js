@@ -25,7 +25,7 @@ const lesson = {
 <p class="note">A class beats the element</p>
 <p class="note" id="special">An id beats the class</p>`,
   quiz: [
-    ask("Which is strongest?", [".menu", "#menu"], 1, "An id outranks a class."),
+    ask("Which is strongest?", ["`.menu`", "`#menu`"], 1, "An id outranks a class."),
     ask("Two equal selectors: which wins?", ["The later one", "The earlier one"], 0, "Order decides a tie."),
   ],
 };

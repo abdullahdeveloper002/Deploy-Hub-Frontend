@@ -1,13 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronsLeft, ChevronsRight, LayoutGrid, LogOut, Play, Settings, SquareTerminal, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  LayoutGrid,
+  LogOut,
+  Play,
+  Settings,
+  SquareTerminal,
+  X,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
-import { COURSES, courseHref, lessonHref } from "@/modules/learn/data/courses";
+import ProgressBar from "@/modules/learn/components/ProgressBar";
+import Topics from "@/modules/learn/components/Topics";
+import { COURSES, courseHref, findCourse, lessonHref } from "@/modules/learn/data/courses";
 import { courseStats, nextLesson, resumeHref, useProgress } from "@/modules/learn/lib/progress";
 import Logo from "@/shared/components/Logo";
 import { IconButton, buttonStyles } from "@/shared/components/ui/button";
+import { IconTile } from "@/shared/components/ui/layout";
 
 // The main pages, listed under their `section` heading. Courses are added from
 // the course list, so a new course shows up here by itself.
@@ -59,12 +74,14 @@ function RailTip({ children }) {
   );
 }
 
-// The sidebar: brand, "Continue learning", the pages and courses, and Log out
-// at the bottom. (Your profile is at the top right of the header.) It follows
-// the theme, like the rest of the page, and is separated from it by one line.
+// The sidebar has two views. The main menu: "Continue learning", the pages and
+// courses, and Log out at the bottom. And, while you're in a course, that
+// course alone: its progress and topics, with a way back to the menu. (Your
+// profile, which also has Log out, is at the top right of the header.)
 //
 // On wide screens it can be collapsed to a narrow rail of icons
-// (`collapsed` + `onToggleCollapse`); each icon then shows its name on hover.
+// (`collapsed` + `onToggleCollapse`); each icon then shows its name on hover,
+// and clicking a course opens the sidebar again to show its topics.
 // Also used inside the phone navigation drawer (`onClose` shows the X), which
 // is never collapsed.
 export default function Sidebar({ pathname, onNavigate, onClose, collapsed = false, onToggleCollapse }) {
@@ -75,41 +92,106 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
   const continueLabel = !next ? "Open playground" : Object.keys(progress.done).length ? "Continue learning" : "Start learning";
   const logoutLabel = loggingOut ? "Logging out…" : "Log out";
 
+  // /dashboard/courses/<course>/<lesson>
+  const [, , section, courseId, lessonId] = pathname.split("/");
+  const course = section === "courses" ? findCourse(courseId) : undefined;
+  // "Back to menu" shows the main menu without leaving the lesson. Moving to
+  // another page brings the course's topics back.
+  const [view, setView] = useState({ pathname, menu: false });
+  if (view.pathname !== pathname) setView({ pathname, menu: false });
+  const showMenu = (menu) => setView({ pathname, menu });
+  const inCourse = Boolean(course) && !collapsed && !view.menu;
+  const scrollRef = useRef(null);
+
+  // Long courses: keep the open topic in sight, without moving the page itself.
+  useEffect(() => {
+    const box = scrollRef.current;
+    const link = box?.querySelector("[aria-current=page]");
+    if (!inCourse || !link) return;
+    const outer = box.getBoundingClientRect();
+    const inner = link.getBoundingClientRect();
+    if (inner.top < outer.top || inner.bottom > outer.bottom) box.scrollTop += inner.top - outer.top - outer.height / 2;
+  }, [pathname, inCourse]);
+
+  const header = (
+    // Same height as the page header, so the two line up.
+    <div
+      className={`flex h-14 shrink-0 items-center gap-2 overflow-hidden border-b border-border ${
+        collapsed ? "justify-center" : "justify-between pl-5 pr-3"
+      }`}
+    >
+      {!collapsed && <Logo href="/dashboard" onClick={onNavigate} />}
+      {onToggleCollapse && (
+        <IconButton
+          label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!collapsed}
+          aria-controls="dashboard-sidebar"
+          onClick={onToggleCollapse}
+          className="size-8"
+        >
+          {collapsed ? <ChevronsRight className="size-4" /> : <ChevronsLeft className="size-4" />}
+        </IconButton>
+      )}
+      {onClose && (
+        <IconButton label="Close navigation" onClick={onClose} className="size-8">
+          <X />
+        </IconButton>
+      )}
+    </div>
+  );
+
+  if (inCourse) {
+    const stats = courseStats(course, progress.done);
+
+    return (
+      <div className="flex h-full flex-col">
+        {header}
+
+        <div className="shrink-0 border-b border-border px-3 pb-4 pt-2">
+          <button
+            type="button"
+            onClick={() => showMenu(true)}
+            className={`${ROW} text-fg-muted hover:bg-muted hover:text-foreground`}
+          >
+            <ArrowLeft className="size-[1.0625rem]" />
+            Back to menu
+          </button>
+          <div className="mt-2 flex items-center gap-3 px-2.5">
+            <IconTile tone="brand">
+              <CourseIcon id={course.id} />
+            </IconTile>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-foreground">{course.name}</p>
+              <p className="truncate text-xs text-fg-subtle">
+                {stats.finished} of {stats.total} completed
+              </p>
+            </div>
+          </div>
+          <ProgressBar percent={stats.percent} label={`${stats.percent}% complete`} className="mt-3" />
+        </div>
+
+        <nav
+          // A new course starts at the top of its own list.
+          key={course.id}
+          ref={scrollRef}
+          aria-label={`${course.name} topics`}
+          className="sidebar-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-3"
+        >
+          {/* The minimum width stops titles re-wrapping while the sidebar slides open. */}
+          <div className="min-w-48">
+            <Topics course={course} current={lessonId} done={progress.done} onSelect={onNavigate} />
+          </div>
+        </nav>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full flex-col">
-      {/* Same height as the header, so the two line up */}
-      <div
-        className={`flex h-14 shrink-0 items-center gap-2 overflow-hidden border-b border-border ${
-          collapsed ? "justify-center" : "justify-between pl-5 pr-3"
-        }`}
-      >
-        {!collapsed && <Logo href="/dashboard" onClick={onNavigate} />}
-        {onToggleCollapse && (
-          <IconButton
-            label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            aria-expanded={!collapsed}
-            aria-controls="dashboard-sidebar"
-            onClick={onToggleCollapse}
-            className="size-8"
-          >
-            {collapsed ? <ChevronsRight className="size-4" /> : <ChevronsLeft className="size-4" />}
-          </IconButton>
-        )}
-        {onClose && (
-          <IconButton label="Close navigation" onClick={onClose} className="size-8">
-            <X />
-          </IconButton>
-        )}
-      </div>
+      {header}
 
-      {/* Collapsed: nothing to scroll, and the hover names must be free to
-          stick out past the rail, so the box doesn't clip. */}
-      <div
-        className={`flex flex-1 flex-col py-4 ${
-          collapsed ? "items-center gap-4 overflow-visible" : "gap-5 overflow-y-auto overflow-x-hidden px-3"
-        }`}
-      >
-        {/* The one main action, in the same place on every page */}
+      {/* The one main action, in the same place on every page */}
+      <div className={`shrink-0 pt-4 ${collapsed ? "flex justify-center" : "border-b border-border px-3 pb-4"}`}>
         {collapsed ? (
           <Link
             href={continueHref}
@@ -129,7 +211,15 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
             {continueLabel}
           </Link>
         )}
+      </div>
 
+      {/* Collapsed: nothing to scroll, and the hover names must be free to
+          stick out past the rail, so the box doesn't clip. */}
+      <div
+        className={`flex min-h-0 flex-1 flex-col py-4 ${
+          collapsed ? "items-center overflow-visible" : "sidebar-scroll overflow-y-auto overflow-x-hidden px-3"
+        }`}
+      >
         <nav aria-label="Dashboard" className={`flex flex-col ${collapsed ? "items-center gap-3" : "gap-4"}`}>
           {SECTIONS.map((section, index) => (
             <div key={section} className={collapsed ? "flex flex-col items-center gap-3" : undefined}>
@@ -144,8 +234,9 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
               <ul className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
                 {NAV.filter((item) => item.section === section).map((item) => {
                   const active = isActive(item, pathname);
-                  // A course opens straight at your topic, with its list beside it.
-                  const target = item.course ? resumeHref(item.course, progress) : item.href;
+                  // A course opens straight at your topic. The one you're already in
+                  // stays on the topic that's open.
+                  const target = !item.course ? item.href : active ? pathname : resumeHref(item.course, progress);
                   // How far through a course you are, once you've started it.
                   const percent = item.course && progress.ready ? courseStats(item.course, progress.done).percent : 0;
 
@@ -154,6 +245,14 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
                       {collapsed ? (
                         <Link
                           href={target}
+                          onClick={
+                            item.course
+                              ? () => {
+                                  showMenu(false);
+                                  onToggleCollapse?.();
+                                }
+                              : undefined
+                          }
                           aria-label={percent ? `${item.label}, ${percent}% complete` : item.label}
                           aria-current={active ? "page" : undefined}
                           className={`${RAIL_ROW} ${toneFor(active)}`}
@@ -167,15 +266,21 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
                       ) : (
                         <Link
                           href={target}
-                          onClick={onNavigate}
+                          // In the phone drawer a course keeps it open, so its topics can be picked.
+                          onClick={item.course ? () => showMenu(false) : onNavigate}
                           aria-current={active ? "page" : undefined}
                           className={`${ROW} ${toneFor(active)}`}
                         >
                           <item.icon className="size-[1.0625rem]" />
                           {item.label}
-                          {percent > 0 && (
-                            <span className="ml-auto text-xs tabular-nums text-fg-subtle">
-                              {percent}%<span className="sr-only"> complete</span>
+                          {item.course && (
+                            <span className="ml-auto flex items-center gap-2.5">
+                              {percent > 0 && (
+                                <span className="text-xs tabular-nums text-fg-subtle">
+                                  {percent}%<span className="sr-only"> complete</span>
+                                </span>
+                              )}
+                              <ChevronRight className="size-4 shrink-0" />
                             </span>
                           )}
                         </Link>

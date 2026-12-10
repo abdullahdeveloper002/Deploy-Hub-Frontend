@@ -28,7 +28,7 @@ const lesson = {
 
 <footer><small>Written by me</small></footer>`,
   quiz: [
-    ask("Which tag holds the main content?", ["<div>", "<main>", "<section>"], 1, "A page has one <main>."),
+    ask("Which tag holds the main content?", ["`<div>`", "`<main>`", "`<section>`"], 1, "A page has one `<main>`."),
     ask("Why use semantic tags?", ["They load faster", "They describe what each part is", "They add colour"], 1, "Meaning helps people, tools and you."),
   ],
 };

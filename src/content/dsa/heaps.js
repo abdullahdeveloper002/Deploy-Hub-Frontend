@@ -31,8 +31,8 @@ function push(value) {
 console.log("smallest:", heap[0]);
 console.log(heap);`,
   quiz: [
-    ask("Where is the smallest item in a min-heap?", ["At index 0", "At the end"], 0, "Every parent is smaller than its children."),
-    ask("What is the cost of adding one item?", ["O(n)", "O(log n)"], 1, "It only climbs the height of the tree."),
+    ask("Where is the smallest item in a min-heap?", ["At index `0`", "At the end"], 0, "Every parent is smaller than its children."),
+    ask("What is the cost of adding one item?", ["`O(n)`", "`O(log n)`"], 1, "It only climbs the height of the tree."),
   ],
 };
 

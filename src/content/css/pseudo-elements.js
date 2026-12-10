@@ -22,7 +22,7 @@ const lesson = {
 <p class="tip">Select some of this text.</p>
 <p>The first letter here is bigger.</p>`,
   quiz: [
-    ask("What must ::before have to show?", ["content", "display: none"], 0, "Without content it is not created."),
+    ask("What must `::before` have to show?", ["`content`", "`display: none`"], 0, "Without content it is not created."),
     ask("How many colons do pseudo-elements use?", ["One", "Two"], 1, "Two colons tell them apart from states."),
   ],
 };

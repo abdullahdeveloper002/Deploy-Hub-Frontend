@@ -33,7 +33,7 @@ const lesson = {
   <div>5</div>
 </div>`,
   quiz: [
-    ask("What does 1fr mean?", ["One pixel", "One share of free space", "One font size"], 1, "fr is short for fraction."),
+    ask("What does `1fr` mean?", ["One pixel", "One share of free space", "One font size"], 1, "`fr` is short for fraction."),
     ask("When is Grid the better choice?", ["Rows and columns together", "A single line of text", "Changing colours"], 0, "Flexbox handles one direction; Grid handles two."),
   ],
 };

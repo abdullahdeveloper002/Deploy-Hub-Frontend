@@ -16,8 +16,8 @@ const lesson = {
 
 <div class="box">This box has a fixed height. Add more text here and it will scroll instead of growing. More and more words until it overflows.</div>`,
   quiz: [
-    ask("Which overflow value adds a scrollbar when needed?", ["auto", "visible"], 0, "visible lets content spill out."),
-    ask("Why use max-width?", ["The box can still shrink", "It makes it taller"], 0, "It caps the size without forcing it."),
+    ask("Which `overflow` value adds a scrollbar when needed?", ["`auto`", "`visible`"], 0, "`visible` lets content spill out."),
+    ask("Why use `max-width`?", ["The box can still shrink", "It makes it taller"], 0, "It caps the size without forcing it."),
   ],
 };
 

@@ -19,8 +19,8 @@ const older = { ...user, age: 37 };
 console.log(older.age, user.age);
 console.log([...[1, 2], 3]);`,
   quiz: [
-    ask("What does { ...user } make?", ["A copy of the object", "The same object"], 0, "Changing the copy leaves the original."),
-    ask("In const [a, b] = [1, 2], what is b?", ["1", "2"], 1, "Array destructuring goes by position."),
+    ask("What does `{ ...user }` make?", ["A copy of the object", "The same object"], 0, "Changing the copy leaves the original."),
+    ask("In `const [a, b] = [1, 2]`, what is `b`?", ["`1`", "`2`"], 1, "Array destructuring goes by position."),
   ],
 };
 

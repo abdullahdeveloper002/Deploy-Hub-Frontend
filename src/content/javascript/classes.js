@@ -25,8 +25,8 @@ class Dog extends Animal {
 console.log(new Animal("Generic").speak());
 console.log(new Dog("Rex").speak());`,
   quiz: [
-    ask("What does constructor do?", ["Sets up a new object", "Deletes it"], 0, "It runs when you use new."),
-    ask("What does extends mean?", ["Inherit from a class", "Make it bigger"], 0, "Dog gets what Animal has."),
+    ask("What does `constructor` do?", ["Sets up a new object", "Deletes it"], 0, "It runs when you use `new`."),
+    ask("What does `extends` mean?", ["Inherit from a class", "Make it bigger"], 0, "`Dog` gets what `Animal` has."),
   ],
 };
 

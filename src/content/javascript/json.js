@@ -17,7 +17,7 @@ const back = JSON.parse(text);
 console.log(back.items[1]);
 console.log(JSON.stringify(order, null, 2));`,
   quiz: [
-    ask("Which turns text into an object?", ["JSON.parse", "JSON.stringify"], 0, "parse reads, stringify writes."),
+    ask("Which turns text into an object?", ["`JSON.parse`", "`JSON.stringify`"], 0, "`parse` reads, `stringify` writes."),
     ask("Is JSON text or code?", ["Text", "A running program"], 0, "It is only a way to write data."),
   ],
 };

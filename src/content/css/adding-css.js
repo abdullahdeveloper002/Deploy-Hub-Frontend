@@ -19,7 +19,7 @@ const lesson = {
 <p style="color: #8a3b12">My inline style wins.</p>`,
   quiz: [
     ask("Which part chooses the elements?", ["The selector", "The value"], 0, "The selector comes before the braces."),
-    ask("How is a CSS comment written?", ["// like this", "/* like this */"], 1, "CSS only has the /* */ form."),
+    ask("How is a CSS comment written?", ["`// like this`", "`/* like this */`"], 1, "CSS only has the `/* */` form."),
   ],
 };
 

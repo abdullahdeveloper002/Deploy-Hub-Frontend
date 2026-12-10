@@ -16,7 +16,7 @@ const lesson = {
 <p>Remove the comment marks above to bring it back.</p>`,
   quiz: [
     ask("Does the browser show comments on the page?", ["Yes", "No"], 1, "Comments stay in the source but are not displayed."),
-    ask("How does a comment start?", ["<!--", "//"], 0, "// is a comment in JavaScript, not in HTML."),
+    ask("How does a comment start?", ["`<!--`", "`//`"], 0, "`//` is a comment in JavaScript, not in HTML."),
   ],
 };
 

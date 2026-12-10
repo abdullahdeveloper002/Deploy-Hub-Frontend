@@ -30,8 +30,8 @@ const lesson = {
   });
 </script>`,
   quiz: [
-    ask("Which adds a listener?", ["addEventListener", "onListen"], 0, "It takes the event name and a function."),
-    ask("What is event.target?", ["The element the event happened on", "The next page"], 0, "It lets you read that element."),
+    ask("Which adds a listener?", ["`addEventListener`", "`onListen`"], 0, "It takes the event name and a function."),
+    ask("What is `event.target`?", ["The element the event happened on", "The next page"], 0, "It lets you read that element."),
   ],
 };
 

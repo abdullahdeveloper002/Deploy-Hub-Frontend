@@ -21,8 +21,8 @@ const lesson = {
 <pre>Spaces    are
    kept here.</pre>`,
   quiz: [
-    ask("Which tag keeps spaces as typed?", ["<pre>", "<p>"], 0, "Inside <pre>, spaces and new lines are shown as written."),
-    ask("Which tag raises text, as in 2³?", ["<sub>", "<sup>"], 1, "sup is superscript, sub is subscript."),
+    ask("Which tag keeps spaces as typed?", ["`<pre>`", "`<p>`"], 0, "Inside `<pre>`, spaces and new lines are shown as written."),
+    ask("Which tag raises text, as in 2³?", ["`<sub>`", "`<sup>`"], 1, "`sup` is superscript, `sub` is subscript."),
   ],
 };
 

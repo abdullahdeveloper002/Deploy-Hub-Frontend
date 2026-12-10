@@ -20,7 +20,7 @@ const lesson = {
 <h2 style="color:#2f6b4f">Styled with an attribute</h2>
 <p>Styled with a style block.</p>`,
   quiz: [
-    ask("Which way styles a whole website?", ["The style attribute", "A linked CSS file"], 1, "Every page can link the same file."),
+    ask("Which way styles a whole website?", ["The `style` attribute", "A linked CSS file"], 1, "Every page can link the same file."),
     ask("What is CSS for?", ["How the page looks", "The page's database"], 0, "CSS handles appearance."),
   ],
 };

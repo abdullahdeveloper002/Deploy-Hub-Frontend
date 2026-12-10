@@ -6,7 +6,7 @@ const lesson = {
   minutes: 6,
   body: [
     "A linked list is a chain of nodes. Each node holds a value and a pointer to the next node.",
-    "Adding at the front is O(1), but finding the item at position k means walking k nodes.",
+    "Adding at the front is `O(1)`, but finding the item at position `k` means walking `k` nodes.",
   ],
   code: `class LinkedList {
   head = null;
@@ -41,7 +41,7 @@ list.reverse();
 console.log(String(list));`,
   quiz: [
     ask("What does each node hold?", ["A value and a link to the next", "Only a value", "An index"], 0, "The links keep the order."),
-    ask("Cost of adding at the front?", ["O(n)", "O(1)", "O(log n)"], 1, "Only one pointer changes."),
+    ask("Cost of adding at the front?", ["`O(n)`", "`O(1)`", "`O(log n)`"], 1, "Only one pointer changes."),
   ],
 };
 

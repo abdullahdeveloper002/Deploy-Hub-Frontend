@@ -20,7 +20,7 @@ const lesson = {
 <p id="more">This paragraph has an id attribute.</p>`,
   quiz: [
     ask("Where are attributes written?", ["In the closing tag", "In the opening tag"], 1, "Attributes always belong to the opening tag."),
-    ask("Which attribute adds a tooltip?", ["title", "alt"], 0, "title shows its text when you hover."),
+    ask("Which attribute adds a tooltip?", ["`title`", "`alt`"], 0, "`title` shows its text when you hover."),
   ],
 };
 

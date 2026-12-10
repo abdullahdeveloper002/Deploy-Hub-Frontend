@@ -22,8 +22,8 @@ if (hour < 12) {
 const open = hour >= 9 && hour < 17;
 console.log(open ? "Open" : "Closed");`,
   quiz: [
-    ask("What does && mean?", ["or", "and", "not"], 1, "Both sides must be true."),
-    ask("What is 3 > 2 ? \"yes\" : \"no\"?", ["\"yes\"", "\"no\"", "true"], 0, "The condition is true, so the first value."),
+    ask("What does `&&` mean?", ["or", "and", "not"], 1, "Both sides must be true."),
+    ask("What is `3 > 2 ? \"yes\" : \"no\"`?", ["`\"yes\"`", "`\"no\"`", "`true`"], 0, "The condition is true, so the first value."),
   ],
 };
 

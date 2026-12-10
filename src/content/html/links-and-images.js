@@ -18,8 +18,8 @@ const lesson = {
   alt="An orange rectangle"
 >`,
   quiz: [
-    ask("Which attribute holds a link's address?", ["src", "href", "alt"], 1, "href is for links; src is for images and scripts."),
-    ask("Why add alt text to an image?", ["It makes the image bigger", "It describes the image to people who can't see it", "It is the file name"], 1, "Screen readers read the alt text aloud."),
+    ask("Which attribute holds a link's address?", ["`src`", "`href`", "`alt`"], 1, "`href` is for links; `src` is for images and scripts."),
+    ask("Why add `alt` text to an image?", ["It makes the image bigger", "It describes the image to people who can't see it", "It is the file name"], 1, "Screen readers read the `alt` text aloud."),
   ],
 };
 

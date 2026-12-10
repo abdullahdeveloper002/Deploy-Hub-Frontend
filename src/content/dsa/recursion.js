@@ -25,7 +25,7 @@ console.log(factorial(5));
 console.log(deepSum([1, [2, [3, 4]], 5]));`,
   quiz: [
     ask("What stops recursion?", ["A base case", "A loop", "A comment"], 0, "It returns without calling again."),
-    ask("What is factorial(3)?", ["3", "6", "9"], 1, "3 × 2 × 1."),
+    ask("What is `factorial(3)`?", ["`3`", "`6`", "`9`"], 1, "3 × 2 × 1."),
   ],
 };
 

@@ -24,8 +24,8 @@ const lesson = {
   </li>
 </ol>`,
   quiz: [
-    ask("Which tag makes a numbered list?", ["<ul>", "<li>", "<ol>"], 2, "ol means ordered list."),
-    ask("What goes around each item?", ["<li>", "<item>", "<p>"], 0, "li means list item."),
+    ask("Which tag makes a numbered list?", ["`<ul>`", "`<li>`", "`<ol>`"], 2, "`ol` means ordered list."),
+    ask("What goes around each item?", ["`<li>`", "`<item>`", "`<p>`"], 0, "`li` means list item."),
   ],
 };
 

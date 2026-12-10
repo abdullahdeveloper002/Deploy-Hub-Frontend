@@ -17,7 +17,7 @@ const lesson = {
   code: `<div style="background:#e8f1ec; padding:8px">I am a div and fill the line.</div>
 <p>A <span style="background:#ffe9a8">span</span> sits inside the text.</p>`,
   quiz: [
-    ask("Which element is inline?", ["<div>", "<span>"], 1, "span stays in the line of text."),
+    ask("Which element is inline?", ["`<div>`", "`<span>`"], 1, "`span` stays in the line of text."),
     ask("A block element...", ["starts on a new line", "never has content"], 0, "Blocks stack on top of each other."),
   ],
 };

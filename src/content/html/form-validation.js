@@ -20,7 +20,7 @@ const lesson = {
   <button>Send</button>
 </form>`,
   quiz: [
-    ask("Which attribute stops an empty field?", ["required", "pattern"], 0, "required must be filled in."),
+    ask("Which attribute stops an empty field?", ["`required`", "`pattern`"], 0, "`required` must be filled in."),
     ask("Is checking in the browser enough?", ["Yes", "No, check on the server too"], 1, "Someone can send data without your page."),
   ],
 };

@@ -26,8 +26,8 @@ const lesson = {
   <label><input type="radio" name="size"> Large</label>
 </p>`,
   quiz: [
-    ask("Which type allows only one choice in a group?", ["radio", "checkbox"], 0, "Radios with the same name exclude each other."),
-    ask("Which type hides what you type?", ["hidden", "password"], 1, "type=\"hidden\" is not shown at all."),
+    ask("Which type allows only one choice in a group?", ["`radio`", "`checkbox`"], 0, "Radios with the same `name` exclude each other."),
+    ask("Which type hides what you type?", ["`hidden`", "`password`"], 1, "`type=\"hidden\"` is not shown at all."),
   ],
 };
 

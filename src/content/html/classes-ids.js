@@ -19,8 +19,8 @@ const lesson = {
 <p class="note">First note</p>
 <p class="note big">Second note, with two classes</p>`,
   quiz: [
-    ask("How many elements may share one id?", ["One", "Any number"], 0, "An id must be unique on the page."),
-    ask("How do you select a class in CSS?", ["#name", ".name"], 1, "A dot means class, # means id."),
+    ask("How many elements may share one `id`?", ["One", "Any number"], 0, "An `id` must be unique on the page."),
+    ask("How do you select a class in CSS?", ["`#name`", "`.name`"], 1, "A dot means class, `#` means id."),
   ],
 };
 

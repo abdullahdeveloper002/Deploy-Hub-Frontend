@@ -26,8 +26,8 @@ console.log(numbers.map((n) => n * 2));
 console.log(numbers.filter((n) => n > 4));
 console.log(numbers.reduce((total, n) => total + n, 0));`,
   quiz: [
-    ask("What is the index of the first item?", ["1", "0", "-1"], 1, "Arrays count from zero."),
-    ask("Which keeps only some items?", ["map", "filter", "push"], 1, "filter keeps items where the test is true."),
+    ask("What is the index of the first item?", ["`1`", "`0`", "`-1`"], 1, "Arrays count from zero."),
+    ask("Which keeps only some items?", ["`map`", "`filter`", "`push`"], 1, "`filter` keeps items where the test is true."),
   ],
 };
 

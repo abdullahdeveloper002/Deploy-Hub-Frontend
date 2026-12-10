@@ -24,8 +24,8 @@ const lesson = {
 <button>Hover me</button>
 <button disabled>Disabled</button>`,
   quiz: [
-    ask("Which styles a hovered link?", ["a:hover", "a::hover"], 0, "States use a single colon."),
-    ask("What does :nth-child(odd) match?", ["Only the first", "Items 1, 3, 5..."], 1, "Odd positions among siblings."),
+    ask("Which styles a hovered link?", ["`a:hover`", "`a::hover`"], 0, "States use a single colon."),
+    ask("What does `:nth-child(odd)` match?", ["Only the first", "Items 1, 3, 5..."], 1, "Odd positions among siblings."),
   ],
 };
 

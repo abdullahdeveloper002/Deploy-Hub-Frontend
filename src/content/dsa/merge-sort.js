@@ -23,7 +23,7 @@ const lesson = {
 
 console.log(mergeSort([38, 27, 43, 3, 9, 82, 10]));`,
   quiz: [
-    ask("What is merge sort's time cost?", ["O(n log n)", "O(n²)"], 0, "log n levels, n work on each."),
+    ask("What is merge sort's time cost?", ["`O(n log n)`", "`O(n²)`"], 0, "`log n` levels, `n` work on each."),
     ask("What happens after splitting?", ["The sorted halves are merged", "One half is thrown away"], 0, "That is binary search, not sorting."),
   ],
 };

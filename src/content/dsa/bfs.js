@@ -31,7 +31,7 @@ function bfs(start) {
 console.log(bfs("A"));`,
   quiz: [
     ask("Which structure does BFS use?", ["A queue", "A stack"], 0, "First in, first out keeps the levels in order."),
-    ask("Why keep a \"seen\" set?", ["To avoid visiting twice", "To sort the nodes"], 0, "Without it, loops never end."),
+    ask("Why keep a `\"seen\"` set?", ["To avoid visiting twice", "To sort the nodes"], 0, "Without it, loops never end."),
   ],
 };
 

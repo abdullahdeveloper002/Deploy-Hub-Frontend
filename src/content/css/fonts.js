@@ -22,7 +22,7 @@ const lesson = {
 <p>This paragraph uses a serif font with comfortable line spacing, which makes longer text easier to read.</p>`,
   quiz: [
     ask("Why list several fonts?", ["A backup if one is missing", "To use them all at once"], 0, "The browser picks the first available."),
-    ask("Which property sets thickness?", ["font-size", "font-weight"], 1, "400 is normal, 700 is bold."),
+    ask("Which property sets thickness?", ["`font-size`", "`font-weight`"], 1, "400 is normal, 700 is bold."),
   ],
 };
 

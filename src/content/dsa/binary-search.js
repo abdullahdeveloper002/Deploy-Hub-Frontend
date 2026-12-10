@@ -25,7 +25,7 @@ const lesson = {
 console.log("found at", binarySearch([2, 5, 8, 12, 16, 23, 38], 23));`,
   quiz: [
     ask("What does binary search need?", ["A sorted list", "A linked list", "Unique letters"], 0, "Order tells it which half to drop."),
-    ask("What is its time cost?", ["O(n)", "O(log n)", "O(1)"], 1, "The search space halves each step."),
+    ask("What is its time cost?", ["`O(n)`", "`O(log n)`", "`O(1)`"], 1, "The search space halves each step."),
   ],
 };
 

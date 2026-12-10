@@ -2,13 +2,16 @@
 
 import { useState, useSyncExternalStore } from "react";
 import CodeEditor from "@/modules/learn/components/CodeEditor";
+import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { useLearnerId } from "@/modules/learn/lib/progress";
 import { Container, PageHeader, Skeleton } from "@/shared/components/ui/layout";
-import SegmentedControl from "@/shared/components/ui/segmented";
+import Dropdown from "@/shared/components/ui/dropdown";
 
-const MODES = [
-  { value: "web", label: "Web page" },
-  { value: "js", label: "JavaScript" },
+// The value is also how a draft is saved, so keep "web" and "js" as they are.
+const LANGUAGES = [
+  { value: "web", label: "HTML", icon: <CourseIcon id="html" /> },
+  { value: "css", label: "CSS", icon: <CourseIcon id="css" /> },
+  { value: "js", label: "JavaScript", icon: <CourseIcon id="javascript" /> },
 ];
 
 const STARTERS = {
@@ -19,6 +22,25 @@ const STARTERS = {
 <h1>Your page</h1>
 <p>Write any HTML, CSS and JavaScript here.</p>
 <button onclick="alert('It works!')">Click me</button>`,
+  css: `/* Style the page on the right. It has:
+   h1, .card (h2, p, button) and ul li */
+h1 {
+  color: #2f6b4f;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid #ccd5cf;
+  border-radius: 12px;
+}
+
+button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #2f6b4f;
+  color: white;
+}`,
   js: `const names = ["Ada", "Grace", "Linus"];
 
 for (const name of names) {
@@ -43,7 +65,7 @@ export default function PlaygroundView() {
     <>
       <PageHeader
         title="Playground"
-        actions={<SegmentedControl label="Language" options={MODES} value={mode} onChange={setMode} />}
+        actions={<Dropdown label="Language" options={LANGUAGES} value={mode} onChange={setMode} />}
       />
       <Container className="py-6">
         {inBrowser ? (
@@ -78,6 +100,8 @@ function Editor({ mode, storageKey }) {
       initialCode={STARTERS[mode]}
       startCode={draft ?? STARTERS[mode]}
       onChange={save}
+      // The same height for every language, so switching doesn't move things.
+      fixedHeight="max(18rem, calc(100dvh - 18.5rem))"
     />
   );
 }

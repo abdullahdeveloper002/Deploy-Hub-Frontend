@@ -18,8 +18,8 @@ const hasTicket = false;
 console.log(age >= 18 && hasTicket);
 console.log(age >= 18 || hasTicket);`,
   quiz: [
-    ask("What is 10 % 3?", ["1", "3"], 0, "% gives the remainder."),
-    ask("Which compares value and type?", ["==", "==="], 1, "=== does not convert types."),
+    ask("What is `10 % 3`?", ["`1`", "`3`"], 0, "`%` gives the remainder."),
+    ask("Which compares value and type?", ["`==`", "`===`"], 1, "`===` does not convert types."),
   ],
 };
 

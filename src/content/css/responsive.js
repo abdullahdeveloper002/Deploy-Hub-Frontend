@@ -28,7 +28,7 @@ const lesson = {
   <div>Three</div>
 </div>`,
   quiz: [
-    ask("What does a media query do?", ["Plays video", "Applies rules for matching screens", "Loads images"], 1, "For example, only on screens wider than 480px."),
+    ask("What does a media query do?", ["Plays video", "Applies rules for matching screens", "Loads images"], 1, "For example, only on screens wider than `480px`."),
     ask("What is mobile first?", ["Writing the phone layout first", "Only supporting phones", "Using an app"], 0, "Then add rules for bigger screens."),
   ],
 };

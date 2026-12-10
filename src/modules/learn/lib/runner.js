@@ -15,6 +15,24 @@ export function webDocument(code) {
     : `<!DOCTYPE html>${base}${code}`;
 }
 
+// The page the CSS playground styles.
+const CSS_SAMPLE = `<h1>Sample page</h1>
+<p>Your CSS styles this page.</p>
+<div class="card">
+  <h2>A card</h2>
+  <p>It has the class <code>card</code>.</p>
+  <button>A button</button>
+</div>
+<ul>
+  <li>First item</li>
+  <li>Second item</li>
+  <li>Third item</li>
+</ul>`;
+
+export function cssDocument(code) {
+  return webDocument(`<style>${code}</style>${CSS_SAMPLE}`);
+}
+
 const TIME_LIMIT_MS = 4000;
 const LINE_LIMIT = 200;
 

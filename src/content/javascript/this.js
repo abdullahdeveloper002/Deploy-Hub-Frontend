@@ -22,8 +22,8 @@ const lesson = {
 console.log(player.describe());
 console.log(player.list(["key", "map"]));`,
   quiz: [
-    ask("In player.describe(), what is this?", ["player", "describe"], 0, "It is the object before the dot."),
-    ask("Does an arrow function have its own this?", ["No", "Yes"], 0, "It borrows the surrounding one."),
+    ask("In `player.describe()`, what is `this`?", ["`player`", "`describe`"], 0, "It is the object before the dot."),
+    ask("Does an arrow function have its own `this`?", ["No", "Yes"], 0, "It borrows the surrounding one."),
   ],
 };
 

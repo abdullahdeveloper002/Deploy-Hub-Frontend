@@ -18,8 +18,8 @@ console.log(greet("Sam"));
 console.log(greet());
 console.log(add(4, 6));`,
   quiz: [
-    ask("What does return do?", ["Prints a value", "Sends a value back and stops the function", "Restarts the function"], 1, "Code after return does not run."),
-    ask("What does (x) => x * 2 return for 4?", ["4", "6", "8"], 2, "It doubles the input."),
+    ask("What does `return` do?", ["Prints a value", "Sends a value back and stops the function", "Restarts the function"], 1, "Code after `return` does not run."),
+    ask("What does `(x) => x * 2` return for `4`?", ["`4`", "`6`", "`8`"], 2, "It doubles the input."),
   ],
 };
 

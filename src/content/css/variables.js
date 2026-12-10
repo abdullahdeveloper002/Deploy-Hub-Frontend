@@ -22,8 +22,8 @@ const lesson = {
   <button>Button</button>
 </div>`,
   quiz: [
-    ask("How do you read a variable?", ["var(--brand)", "$brand"], 0, "$ is used by other tools, not by CSS."),
-    ask("Where are global variables often set?", [":root", "body::after"], 0, ":root is the top of the page."),
+    ask("How do you read a variable?", ["`var(--brand)`", "`$brand`"], 0, "`$` is used by other tools, not by CSS."),
+    ask("Where are global variables often set?", ["`:root`", "`body::after`"], 0, "`:root` is the top of the page."),
   ],
 };
 

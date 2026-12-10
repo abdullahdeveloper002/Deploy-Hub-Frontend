@@ -5,7 +5,7 @@ const lesson = {
   title: "Sorting",
   minutes: 7,
   body: [
-    "Bubble sort swaps neighbours until nothing moves: simple, but O(n²). Merge sort splits the list, sorts each half and merges them: O(n log n).",
+    "Bubble sort swaps neighbours until nothing moves: simple, but `O(n²)`. Merge sort splits the list, sorts each half and merges them: `O(n log n)`.",
     { note: "In real code use `array.sort((a, b) => a - b)`. Learning how sorting works helps you think about algorithms." },
   ],
   code: `function mergeSort(list) {
@@ -26,7 +26,7 @@ const lesson = {
 
 console.log(mergeSort([5, 2, 9, 1, 5, 6]));`,
   quiz: [
-    ask("Which is faster for large lists?", ["Bubble sort", "Merge sort", "They are equal"], 1, "O(n log n) beats O(n²)."),
+    ask("Which is faster for large lists?", ["Bubble sort", "Merge sort", "They are equal"], 1, "`O(n log n)` beats `O(n²)`."),
     ask("What does merge sort do first?", ["Splits the list", "Swaps neighbours", "Removes duplicates"], 0, "Then it sorts and merges the halves."),
   ],
 };

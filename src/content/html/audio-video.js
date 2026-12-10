@@ -23,8 +23,8 @@ const lesson = {
 </video>
 <p>The players are empty because these files do not exist.</p>`,
   quiz: [
-    ask("Which attribute shows the play button?", ["controls", "play"], 0, "Without controls there is nothing to press."),
-    ask("What does loop do?", ["Speeds it up", "Starts again when it ends"], 1, "loop repeats the media."),
+    ask("Which attribute shows the play button?", ["`controls`", "`play`"], 0, "Without `controls` there is nothing to press."),
+    ask("What does `loop` do?", ["Speeds it up", "Starts again when it ends"], 1, "`loop` repeats the media."),
   ],
 };
 

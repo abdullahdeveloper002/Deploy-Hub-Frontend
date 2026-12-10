@@ -19,7 +19,7 @@ const lesson = {
 <div class="box">I shrink when the window is narrow.</div>`,
   quiz: [
     ask("What does the viewport tag do?", ["Fits the page to the device width", "Adds a border"], 0, "It stops phones from zooming out."),
-    ask("Which rule stops images overflowing?", ["max-width: 100%", "width: 2000px"], 0, "The image can shrink but not grow past its box."),
+    ask("Which rule stops images overflowing?", ["`max-width: 100%`", "`width: 2000px`"], 0, "The image can shrink but not grow past its box."),
   ],
 };
 

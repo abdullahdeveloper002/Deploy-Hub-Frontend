@@ -21,8 +21,8 @@ const b = createCounter();
 console.log(a(), a(), a());
 console.log(b());`,
   quiz: [
-    ask("Why does a() keep counting?", ["It remembers its own count", "count is a global"], 0, "Each closure keeps its variables."),
-    ask("Do a and b share count?", ["Yes", "No"], 1, "Each call of createCounter makes a new one."),
+    ask("Why does `a()` keep counting?", ["It remembers its own `count`", "`count` is a global"], 0, "Each closure keeps its variables."),
+    ask("Do `a` and `b` share `count`?", ["Yes", "No"], 1, "Each call of `createCounter` makes a new one."),
   ],
 };
 

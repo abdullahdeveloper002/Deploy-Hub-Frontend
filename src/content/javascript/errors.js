@@ -22,8 +22,8 @@ try {
   console.log("Done");
 }`,
   quiz: [
-    ask("Which block handles the error?", ["catch", "try"], 0, "try holds the risky code."),
-    ask("When does finally run?", ["Only after an error", "Always"], 1, "It runs with or without an error."),
+    ask("Which block handles the error?", ["`catch`", "`try`"], 0, "`try` holds the risky code."),
+    ask("When does `finally` run?", ["Only after an error", "Always"], 1, "It runs with or without an error."),
   ],
 };
 

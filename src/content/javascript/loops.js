@@ -23,8 +23,8 @@ while (n > 0) {
   n--;
 }`,
   quiz: [
-    ask("How many times does i < 3 run, starting at 0?", ["2", "3", "4"], 1, "For i = 0, 1 and 2."),
-    ask("Which loop walks through a list's values?", ["for...of", "for...in", "do...if"], 0, "for...in walks through keys instead."),
+    ask("How many times does `i < 3` run, starting at 0?", ["2", "3", "4"], 1, "For `i` = 0, 1 and 2."),
+    ask("Which loop walks through a list's values?", ["`for...of`", "`for...in`", "`do...if`"], 0, "`for...in` walks through keys instead."),
   ],
 };
 

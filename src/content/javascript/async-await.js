@@ -22,8 +22,8 @@ async function main() {
 main();
 console.log("This prints before the waiting ends");`,
   quiz: [
-    ask("Where can you use await in this lesson?", ["Inside an async function", "In any normal function"], 0, "A normal function cannot pause."),
-    ask("What does Promise.all do?", ["Waits for all of them", "Runs only the first"], 0, "It resolves when every promise has."),
+    ask("Where can you use `await` in this lesson?", ["Inside an `async` function", "In any normal function"], 0, "A normal function cannot pause."),
+    ask("What does `Promise.all` do?", ["Waits for all of them", "Runs only the first"], 0, "It resolves when every promise has."),
   ],
 };
 

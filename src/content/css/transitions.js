@@ -19,7 +19,7 @@ const lesson = {
 <div class="box">Hover me</div>`,
   quiz: [
     ask("What does a transition need to run?", ["A change in a value", "A video"], 0, "For example on hover."),
-    ask("In \"width 0.4s\", what is 0.4s?", ["The delay before the page loads", "How long the change takes"], 1, "It is the duration."),
+    ask("In `width 0.4s`, what is `0.4s`?", ["The delay before the page loads", "How long the change takes"], 1, "It is the duration."),
   ],
 };
 

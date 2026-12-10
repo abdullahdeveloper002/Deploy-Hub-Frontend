@@ -22,7 +22,7 @@ show();
 console.log(typeof inside);`,
   quiz: [
     ask("Can outer code read a variable made in a function?", ["Yes", "No"], 1, "The variable stays in the function."),
-    ask("Where does a const in an if block live?", ["In that block", "In the whole file"], 0, "let and const are block scoped."),
+    ask("Where does a `const` in an `if` block live?", ["In that block", "In the whole file"], 0, "`let` and `const` are block scoped."),
   ],
 };
 

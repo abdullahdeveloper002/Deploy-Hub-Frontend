@@ -25,7 +25,7 @@ console.log(findPair([1, 3, 4, 6, 8, 11], 10));
 console.log(findPair([1, 2, 3], 100));`,
   quiz: [
     ask("What must be true of this array?", ["It is sorted", "It has even length", "It has no zeros"], 0, "Sorting tells us which pointer to move."),
-    ask("What is its Big-O time?", ["O(n²)", "O(n)", "O(1)"], 1, "Each step moves one pointer, at most n steps."),
+    ask("What is its Big-O time?", ["`O(n²)`", "`O(n)`", "`O(1)`"], 1, "Each step moves one pointer, at most n steps."),
   ],
 };
 

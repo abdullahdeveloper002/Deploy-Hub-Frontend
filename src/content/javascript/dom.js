@@ -26,8 +26,8 @@ const lesson = {
   });
 </script>`,
   quiz: [
-    ask("Which finds an element by CSS selector?", ["document.find()", "document.querySelector()", "document.select()"], 1, "It returns the first match."),
-    ask("How do you react to a click?", ["addEventListener(\"click\", fn)", "onPress(fn)", "click = fn"], 0, "You pass the function to run."),
+    ask("Which finds an element by CSS selector?", ["`document.find()`", "`document.querySelector()`", "`document.select()`"], 1, "It returns the first match."),
+    ask("How do you react to a click?", ["`addEventListener(\"click\", fn)`", "`onPress(fn)`", "`click = fn`"], 0, "You pass the function to run."),
   ],
 };
 

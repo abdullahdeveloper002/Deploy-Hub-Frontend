@@ -1,10 +1,11 @@
-import { JetBrains_Mono, Poppins } from "next/font/google";
+import { Poppins, Red_Hat_Mono } from "next/font/google";
 import { themeScript } from "@/modules/theme/lib/theme-script";
 import Splash from "@/shared/components/Splash";
 import "./globals.css";
 
 // The app's fonts (see globals.css): Poppins for all text, headings included,
-// and JetBrains Mono for code only.
+// and Red Hat Mono for code only: plain, rounded letters that sit comfortably
+// beside Poppins.
 // Poppins isn't a variable font, so each weight the app uses is listed.
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -12,8 +13,8 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const redHatMono = Red_Hat_Mono({
+  variable: "--font-red-hat-mono",
   subsets: ["latin"],
 });
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }) {
       // Smooth scrolling (globals.css) is only for in-page links; page changes jump straight to the top.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${poppins.variable} ${redHatMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

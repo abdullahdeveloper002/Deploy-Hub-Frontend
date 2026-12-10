@@ -100,7 +100,7 @@ export default function ProductPreview() {
               <div>
                 <p className="text-xl font-semibold text-foreground">Functions</p>
                 <p className="mt-1 text-sm text-fg-muted">
-                  A function is a reusable piece of code. It takes parameters and can return a result.
+                  A function is a reusable piece of code. It takes parameters and can <code>return</code> a result.
                 </p>
               </div>
 
@@ -129,7 +129,9 @@ export default function ProductPreview() {
               </div>
 
               <div className="rounded-lg border border-border bg-surface px-4 py-3">
-                <p className="text-sm font-medium text-foreground">What does return do?</p>
+                <p className="text-sm font-medium text-foreground">
+                  What does <code>return</code> do?
+                </p>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs">
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-success/40 bg-success/10 px-3 py-1.5 font-medium text-success">
                     <Check className="size-3.5" />

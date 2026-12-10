@@ -20,8 +20,8 @@ const lesson = {
 <p>Inside a folder: <code>pages/about.html</code></p>
 <p>One level up: <code>../index.html</code></p>`,
   quiz: [
-    ask("What does ../ mean?", ["Go one folder up", "Start at the website's top"], 0, "Each ../ climbs one folder."),
-    ask("Which is an absolute address?", ["images/a.jpg", "https://example.com/a.jpg"], 1, "It includes the full address of the website."),
+    ask("What does `../` mean?", ["Go one folder up", "Start at the website's top"], 0, "Each `../` climbs one folder."),
+    ask("Which is an absolute address?", ["`images/a.jpg`", "`https://example.com/a.jpg`"], 1, "It includes the full address of the website."),
   ],
 };
 

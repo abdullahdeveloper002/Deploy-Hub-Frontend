@@ -22,8 +22,8 @@ const lesson = {
 
 <div class="dot"></div>`,
   quiz: [
-    ask("What defines the animation steps?", ["@keyframes", "@media"], 0, "@media is for conditions like screen width."),
-    ask("What does infinite mean?", ["Very slow", "Repeats forever"], 1, "It never stops."),
+    ask("What defines the animation steps?", ["`@keyframes`", "`@media`"], 0, "`@media` is for conditions like screen width."),
+    ask("What does `infinite` mean?", ["Very slow", "Repeats forever"], 1, "It never stops."),
   ],
 };
 

@@ -24,8 +24,8 @@ const lesson = {
 <div class="panel">A solid colour</div>
 <div class="dots"></div>`,
   quiz: [
-    ask("Which value fills the whole box with a picture?", ["cover", "contain"], 0, "contain shows the whole picture, maybe leaving gaps."),
-    ask("What stops a picture repeating?", ["background-size: none", "background-repeat: no-repeat"], 1, "Pictures tile by default."),
+    ask("Which value fills the whole box with a picture?", ["`cover`", "`contain`"], 0, "`contain` shows the whole picture, maybe leaving gaps."),
+    ask("What stops a picture repeating?", ["`background-size: none`", "`background-repeat: no-repeat`"], 1, "Pictures tile by default."),
   ],
 };
 

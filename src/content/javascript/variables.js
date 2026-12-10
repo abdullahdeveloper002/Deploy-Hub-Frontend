@@ -17,8 +17,8 @@ console.log(name);
 console.log(score);
 console.log(\`\${name} has \${score} points\`);`,
   quiz: [
-    ask("Which keyword allows reassigning?", ["const", "let", "fixed"], 1, "const cannot be reassigned."),
-    ask("What are backtick strings good for?", ["Putting values inside text with ${}", "Making text bold", "Comments"], 0, "They are called template literals."),
+    ask("Which keyword allows reassigning?", ["`const`", "`let`", "`fixed`"], 1, "`const` cannot be reassigned."),
+    ask("What are backtick strings good for?", ["Putting values inside text with `${}`", "Making text bold", "Comments"], 0, "They are called template literals."),
   ],
 };
 

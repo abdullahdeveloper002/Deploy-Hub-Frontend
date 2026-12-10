@@ -18,8 +18,8 @@ const lesson = {
 <h2>Warm and readable</h2>
 <p>Good line spacing makes long text much easier to read.</p>`,
   quiz: [
-    ask("Which unit follows the reader's font setting?", ["px", "rem", "cm"], 1, "rem is based on the root font size."),
-    ask("Which property changes text colour?", ["text-color", "font-color", "color"], 2, "It is simply color."),
+    ask("Which unit follows the reader's font setting?", ["`px`", "`rem`", "`cm`"], 1, "`rem` is based on the root font size."),
+    ask("Which property changes text colour?", ["`text-color`", "`font-color`", "`color`"], 2, "It is simply `color`."),
   ],
 };
 

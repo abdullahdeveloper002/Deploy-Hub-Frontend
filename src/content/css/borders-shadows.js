@@ -22,8 +22,8 @@ const lesson = {
 <div class="card">A rounded card</div>
 <div class="dashed">A dashed box</div>`,
   quiz: [
-    ask("What rounds the corners?", ["border-radius", "border-style"], 0, "A bigger radius gives a rounder corner."),
-    ask("Which value makes a dotted line of dashes?", ["solid", "dashed"], 1, "border-style can be solid, dashed, dotted and more."),
+    ask("What rounds the corners?", ["`border-radius`", "`border-style`"], 0, "A bigger radius gives a rounder corner."),
+    ask("Which value makes a dotted line of dashes?", ["`solid`", "`dashed`"], 1, "`border-style` can be `solid`, `dashed`, `dotted` and more."),
   ],
 };
 

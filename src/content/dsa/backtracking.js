@@ -24,7 +24,7 @@ const lesson = {
 
 console.log(permutations(["A", "B", "C"]));`,
   quiz: [
-    ask("What does picked.pop() do here?", ["Undoes the last choice", "Ends the program"], 0, "Then another choice can be tried."),
+    ask("What does `picked.pop()` do here?", ["Undoes the last choice", "Ends the program"], 0, "Then another choice can be tried."),
     ask("How many orders do 3 letters have?", ["3", "6"], 1, "3 × 2 × 1."),
   ],
 };

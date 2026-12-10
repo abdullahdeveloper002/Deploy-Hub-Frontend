@@ -24,7 +24,7 @@ const lesson = {
 <div class="b">scale</div>
 <div class="c">translate</div>`,
   quiz: [
-    ask("Which makes a box bigger?", ["scale", "rotate"], 0, "scale(1.2) is 20% bigger."),
+    ask("Which makes a box bigger?", ["`scale`", "`rotate`"], 0, "`scale(1.2)` is 20% bigger."),
     ask("Do transforms push other elements away?", ["No", "Yes"], 0, "The space in the layout stays the same."),
   ],
 };

@@ -27,8 +27,8 @@ const lesson = {
   </body>
 </html>`,
   quiz: [
-    ask("Where does the tab name come from?", ["<title>", "<h1>"], 0, "The title element names the tab."),
-    ask("What does charset utf-8 help with?", ["Showing letters and symbols correctly", "Loading images"], 0, "UTF-8 covers nearly every language."),
+    ask("Where does the tab name come from?", ["`<title>`", "`<h1>`"], 0, "The `title` element names the tab."),
+    ask("What does `charset utf-8` help with?", ["Showing letters and symbols correctly", "Loading images"], 0, "UTF-8 covers nearly every language."),
   ],
 };
 

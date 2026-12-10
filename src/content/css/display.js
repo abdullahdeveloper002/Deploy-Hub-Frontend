@@ -24,8 +24,8 @@ const lesson = {
 <span class="ib">inline-block</span>
 <p style="display: none">You cannot see me.</p>`,
   quiz: [
-    ask("What does display: none do?", ["Removes the element from the layout", "Makes it see-through but keeps its space"], 0, "visibility: hidden keeps the space; display: none does not."),
-    ask("Which accepts a width and stays in the line?", ["inline", "inline-block"], 1, "It mixes both behaviours."),
+    ask("What does `display: none` do?", ["Removes the element from the layout", "Makes it see-through but keeps its space"], 0, "`visibility: hidden` keeps the space; `display: none` does not."),
+    ask("Which accepts a width and stays in the line?", ["`inline`", "`inline-block`"], 1, "It mixes both behaviours."),
   ],
 };
 

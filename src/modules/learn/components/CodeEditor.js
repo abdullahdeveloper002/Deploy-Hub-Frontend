@@ -2,7 +2,7 @@
 
 import { Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { JS_RUNNER_DOC, WEB_SANDBOX, webDocument } from "@/modules/learn/lib/runner";
+import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, webDocument } from "@/modules/learn/lib/runner";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import CopyButton from "@/shared/components/ui/copy-button";
@@ -12,14 +12,25 @@ const MIN_LINES = 10;
 const MAX_LINES = 22;
 
 const never = () => () => {};
+const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js" };
 const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foreground", info: "text-foreground" };
 
 // "Try it yourself": edit the code on the left, see the result on the right
-// (below on narrow screens). `kind`: "web" shows the code as a page, "js"
-// shows what it prints. It runs once when the page opens, then on Run or
+// (below on narrow screens). `kind`: "web" shows the code as a page, "css"
+// styles a sample page with it, "js" shows what it prints. It runs once when the page opens, then on Run or
 // Ctrl + Enter. "Reset" goes back to `initialCode`; `startCode` is what the box
-// holds at first (a saved draft, if there is one).
-export default function CodeEditor({ initialCode, startCode = initialCode, kind, title = "Try it yourself", onChange }) {
+// holds at first (a saved draft, if there is one). `stacked` keeps the result
+// under the code at every width; `fixedHeight` stops the box sizing itself to
+// the code.
+export default function CodeEditor({
+  initialCode,
+  startCode = initialCode,
+  kind,
+  title = "Try it yourself",
+  onChange,
+  stacked = false,
+  fixedHeight,
+}) {
   const [code, setCode] = useState(startCode);
   const [run, setRun] = useState({ id: 0, code: startCode });
   const [output, setOutput] = useState([]);
@@ -36,8 +47,7 @@ export default function CodeEditor({ initialCode, startCode = initialCode, kind,
   const runId = useRef(0);
 
   const lineCount = code.split("\n").length;
-  // A page that shows the editor beside other things can cap it with --code-max.
-  const height = `min(${Math.min(Math.max(lineCount, MIN_LINES), MAX_LINES) * LINE_REM + 1.5}rem, var(--code-max, 100rem))`;
+  const height = fixedHeight ?? `${Math.min(Math.max(lineCount, MIN_LINES), MAX_LINES) * LINE_REM + 1.5}rem`;
 
   // What a JavaScript run prints.
   useEffect(() => {
@@ -106,9 +116,11 @@ export default function CodeEditor({ initialCode, startCode = initialCode, kind,
         </div>
       </div>
 
-      <div className="grid grid-cols-1 @3xl:grid-cols-2">
+      <div className={`grid grid-cols-1 ${stacked ? "" : "@3xl:grid-cols-2"}`}>
         <div className="flex min-w-0 flex-col">
-          <PaneTitle>{kind === "js" ? "script.js" : "index.html"}</PaneTitle>
+          <PaneTitle>
+            <span className="font-mono">{FILE_NAMES[kind]}</span>
+          </PaneTitle>
           <div className="flex min-w-0 font-mono text-[0.8125rem] leading-6" style={{ height }}>
             <pre
               ref={gutterRef}
@@ -136,7 +148,7 @@ export default function CodeEditor({ initialCode, startCode = initialCode, kind,
           </div>
         </div>
 
-        <div className="flex min-h-56 min-w-0 flex-col border-t border-border @3xl:border-l @3xl:border-t-0">
+        <div className={`flex min-h-56 min-w-0 flex-col border-t border-border ${stacked ? "" : "@3xl:border-l @3xl:border-t-0"}`}>
           <PaneTitle>{kind === "js" ? "Console" : "Result"}</PaneTitle>
 
           {kind === "js" ? (
@@ -171,7 +183,7 @@ export default function CodeEditor({ initialCode, startCode = initialCode, kind,
                   key={run.id}
                   title="Result of your code"
                   sandbox={WEB_SANDBOX}
-                  srcDoc={webDocument(run.code)}
+                  srcDoc={kind === "css" ? cssDocument(run.code) : webDocument(run.code)}
                   className="size-full"
                 />
               )}

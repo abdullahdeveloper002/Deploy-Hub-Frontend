@@ -25,7 +25,7 @@ const lesson = {
 <div style="font-size: 1.5rem">1.5rem text</div>
 <div style="width: 30vw">30vw wide</div>`,
   quiz: [
-    ask("What does 1rem equal?", ["The base font size", "1 percent of the window"], 0, "Usually 16px unless changed."),
+    ask("What does `1rem` equal?", ["The base font size", "1 percent of the window"], 0, "Usually `16px` unless changed."),
     ask("50% width is half of...", ["the screen", "the parent"], 1, "Percentages look at the parent element."),
   ],
 };

@@ -14,8 +14,8 @@ const lesson = {
 <h2>Another section</h2>
 <p>First line<br>Second line</p>`,
   quiz: [
-    ask("Which heading is the most important?", ["<h6>", "<h1>", "<head>"], 1, "<h1> is the top-level heading. <head> is not a heading at all."),
-    ask("Which tag marks important text?", ["<strong>", "<big>", "<br>"], 0, "<strong> says the words matter, and browsers show them bold."),
+    ask("Which heading is the most important?", ["`<h6>`", "`<h1>`", "`<head>`"], 1, "`<h1>` is the top-level heading. `<head>` is not a heading at all."),
+    ask("Which tag marks important text?", ["`<strong>`", "`<big>`", "`<br>`"], 0, "`<strong>` says the words matter, and browsers show them bold."),
   ],
 };
 

@@ -21,8 +21,8 @@ const lesson = {
 </form>
 <p>Press Send with the fields empty and see what happens.</p>`,
   quiz: [
-    ask("What connects a label to its input?", ["The same class", "for on the label, id on the input", "The order they appear in"], 1, "for and id must hold the same value."),
-    ask("Which type checks for an email address?", ["type=\"email\"", "type=\"text\"", "type=\"mail\""], 0, "The browser checks the shape of the address for you."),
+    ask("What connects a label to its input?", ["The same class", "`for` on the label, `id` on the input", "The order they appear in"], 1, "`for` and `id` must hold the same value."),
+    ask("Which type checks for an email address?", ["`type=\"email\"`", "`type=\"text\"`", "`type=\"mail\"`"], 0, "The browser checks the shape of the address for you."),
   ],
 };
 

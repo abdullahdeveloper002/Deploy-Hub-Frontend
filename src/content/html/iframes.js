@@ -13,8 +13,8 @@ const lesson = {
 <iframe title="Small example" width="260" height="100"
   srcdoc="<h4>Hello from inside</h4>"></iframe>`,
   quiz: [
-    ask("What does an iframe show?", ["Another page", "Only an image"], 0, "It embeds a whole document."),
-    ask("Why add a title to it?", ["To make it faster", "For screen readers"], 1, "The title says what the frame contains."),
+    ask("What does an `iframe` show?", ["Another page", "Only an image"], 0, "It embeds a whole document."),
+    ask("Why add a `title` to it?", ["To make it faster", "For screen readers"], 1, "The `title` says what the frame contains."),
   ],
 };
 

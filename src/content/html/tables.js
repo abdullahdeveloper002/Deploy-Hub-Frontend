@@ -20,7 +20,7 @@ const lesson = {
   <tr><td>JavaScript</td><td>Behaviour</td></tr>
 </table>`,
   quiz: [
-    ask("Which tag is a table row?", ["<td>", "<tr>", "<th>"], 1, "tr means table row."),
+    ask("Which tag is a table row?", ["`<td>`", "`<tr>`", "`<th>`"], 1, "`tr` means table row."),
     ask("What are tables for?", ["Page layout", "Data in rows and columns", "Images only"], 1, "Use CSS for layout."),
   ],
 };

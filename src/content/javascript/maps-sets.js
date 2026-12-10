@@ -17,8 +17,8 @@ stock.set("pear", 0);
 console.log(stock.get("apple"), stock.has("kiwi"));
 for (const [fruit, count] of stock) console.log(fruit, count);`,
   quiz: [
-    ask("What does a Set remove?", ["Duplicates", "Numbers"], 0, "Each value appears once."),
-    ask("How do you read from a Map?", ["map.get(key)", "map[key]"], 0, "Map has its own methods."),
+    ask("What does a `Set` remove?", ["Duplicates", "Numbers"], 0, "Each value appears once."),
+    ask("How do you read from a `Map`?", ["`map.get(key)`", "`map[key]`"], 0, "`Map` has its own methods."),
   ],
 };
 

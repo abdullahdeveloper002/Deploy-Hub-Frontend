@@ -22,8 +22,8 @@ const doubled = (list) => list.map((n) => n * 2);
 console.log(sum([1, 2, 3]));
 console.log(doubled([1, 2, 3]));`,
   quiz: [
-    ask("What space does one counter use?", ["O(1)", "O(n)"], 0, "It does not grow with the input."),
-    ask("Copying an array of n items needs...", ["O(1)", "O(n)"], 1, "The copy is as long as the input."),
+    ask("What space does one counter use?", ["`O(1)`", "`O(n)`"], 0, "It does not grow with the input."),
+    ask("Copying an array of n items needs...", ["`O(1)`", "`O(n)`"], 1, "The copy is as long as the input."),
   ],
 };
 

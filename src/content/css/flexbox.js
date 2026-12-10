@@ -32,8 +32,8 @@ const lesson = {
   <button>Sign up</button>
 </div>`,
   quiz: [
-    ask("What goes on the parent to use Flexbox?", ["display: flex", "flex: parent", "position: flex"], 0, "The parent becomes a flex container."),
-    ask("Which property adds space between items?", ["spacing", "gap", "between"], 1, "gap works in Flexbox and Grid."),
+    ask("What goes on the parent to use Flexbox?", ["`display: flex`", "`flex: parent`", "`position: flex`"], 0, "The parent becomes a flex container."),
+    ask("Which property adds space between items?", ["`spacing`", "`gap`", "`between`"], 1, "`gap` works in Flexbox and Grid."),
   ],
 };
 

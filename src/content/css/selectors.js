@@ -27,8 +27,8 @@ const lesson = {
 <p class="highlight">Picked by class.</p>
 <a href="#">Hover over me</a>`,
   quiz: [
-    ask("How do you select the class card?", ["#card", ".card", "card"], 1, "A dot means class; # means id."),
-    ask("Which wins: .note or p?", [".note", "p", "Neither"], 0, "A class is more specific than a tag."),
+    ask("How do you select the class `card`?", ["`#card`", "`.card`", "`card`"], 1, "A dot means class; `#` means id."),
+    ask("Which wins: `.note` or `p`?", ["`.note`", "`p`", "Neither"], 0, "A class is more specific than a tag."),
   ],
 };
 

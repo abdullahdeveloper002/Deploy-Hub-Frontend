@@ -69,7 +69,9 @@ export default function Quiz({ questions }) {
                       >
                         {correct ? <Check className="size-3.5" /> : wrong ? <X className="size-3.5" /> : String.fromCharCode(65 + n)}
                       </span>
-                      <span className="min-w-0">{option}</span>
+                      <span className="min-w-0 break-words">
+                        <Rich text={option} plain />
+                      </span>
                       {correct && <span className="sr-only">, correct answer</span>}
                       {wrong && <span className="sr-only">, wrong answer</span>}
                     </button>

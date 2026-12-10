@@ -21,7 +21,7 @@ async function makeTea() {
 makeTea();
 console.log("This prints before the tea is ready.");`,
   quiz: [
-    ask("Where can you use await like this?", ["Inside an async function", "Inside any if", "Only in HTML"], 0, "async functions can await promises."),
+    ask("Where can you use `await` like this?", ["Inside an `async` function", "Inside any `if`", "Only in HTML"], 0, "`async` functions can `await` promises."),
     ask("What is a promise?", ["A kind of loop", "A result that arrives later", "A comment"], 1, "It either resolves or rejects."),
   ],
 };

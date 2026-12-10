@@ -25,7 +25,7 @@ console.log(isBalanced("(]"));
 console.log(isBalanced("(("));`,
   quiz: [
     ask("What order does a stack use?", ["First in, first out", "Last in, first out", "Sorted"], 1, "The newest item leaves first."),
-    ask("Which removes the top item?", ["pop", "push", "shift"], 0, "shift removes from the other end."),
+    ask("Which removes the top item?", ["`pop`", "`push`", "`shift`"], 0, "`shift` removes from the other end."),
   ],
 };
 

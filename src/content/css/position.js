@@ -26,8 +26,8 @@ const lesson = {
   <span class="badge">New</span>
 </div>`,
   quiz: [
-    ask("An absolute box is placed inside...", ["the nearest positioned parent", "always the window"], 0, "Give the parent position: relative."),
-    ask("Which stays put while scrolling?", ["fixed", "static"], 0, "fixed is measured from the window."),
+    ask("An absolute box is placed inside...", ["the nearest positioned parent", "always the window"], 0, "Give the parent `position: relative`."),
+    ask("Which stays put while scrolling?", ["`fixed`", "`static`"], 0, "`fixed` is measured from the window."),
   ],
 };
 

@@ -21,7 +21,7 @@ const lesson = {
 <p>Press Tab to move between the field and the button.</p>`,
   quiz: [
     ask("What is alt text for?", ["Describing an image", "Changing its size"], 0, "Screen readers read it aloud."),
-    ask("Which element is for an action?", ["<button>", "<div>"], 0, "Buttons work with the keyboard without extra code."),
+    ask("Which element is for an action?", ["`<button>`", "`<div>`"], 0, "Buttons work with the keyboard without extra code."),
   ],
 };
 

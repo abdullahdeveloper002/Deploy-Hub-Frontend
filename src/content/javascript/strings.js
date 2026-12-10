@@ -22,8 +22,8 @@ console.log(name.slice(0, 3));
 console.log(name.split(" "));
 console.log(\`Hello, \${name}!\`);`,
   quiz: [
-    ask("Which quotes allow ${name}?", ["Double quotes", "Backticks"], 1, "These are called template literals."),
-    ask("What does \"cat\".slice(1) give?", ["\"at\"", "\"ca\""], 0, "It starts at index 1 and goes to the end."),
+    ask("Which quotes allow `${name}`?", ["Double quotes", "Backticks"], 1, "These are called template literals."),
+    ask("What does `\"cat\".slice(1)` give?", ["`\"at\"`", "`\"ca\"`"], 0, "It starts at index 1 and goes to the end."),
   ],
 };
 

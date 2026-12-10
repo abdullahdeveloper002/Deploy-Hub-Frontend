@@ -19,7 +19,7 @@ const lesson = {
 <input placeholder="Your email">
 <button>Subscribe</button>`,
   quiz: [
-    ask("What does cursor: pointer show?", ["The hand pointer", "A text cursor"], 0, "It signals something can be clicked."),
+    ask("What does `cursor: pointer` show?", ["The hand pointer", "A text cursor"], 0, "It signals something can be clicked."),
     ask("Why keep a focus style?", ["So keyboard users see where they are", "To load faster"], 0, "Focus shows the active control."),
   ],
 };

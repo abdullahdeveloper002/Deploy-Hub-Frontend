@@ -21,7 +21,7 @@ const { add, half } = math;
 console.log(add(2, 3));
 console.log(half(10));`,
   quiz: [
-    ask("What makes a function usable by other files?", ["export", "return"], 0, "Only exported names can be imported."),
+    ask("What makes a function usable by other files?", ["`export`", "`return`"], 0, "Only exported names can be imported."),
     ask("Why split code into modules?", ["Easier to manage and reuse", "It changes the language"], 0, "Small files are easier to read."),
   ],
 };

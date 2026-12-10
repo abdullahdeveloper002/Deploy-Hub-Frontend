@@ -23,8 +23,8 @@ console.log(prices.find((p) => p > 8));
 console.log(prices.reduce((sum, p) => sum + p, 0));
 console.log([...prices].sort((a, b) => a - b));`,
   quiz: [
-    ask("Which method keeps only some items?", ["filter", "map"], 0, "map keeps the count the same."),
-    ask("What does reduce produce?", ["Always an array", "A single accumulated value"], 1, "It can be a number, object or anything."),
+    ask("Which method keeps only some items?", ["`filter`", "`map`"], 0, "`map` keeps the count the same."),
+    ask("What does `reduce` produce?", ["Always an array", "A single accumulated value"], 1, "It can be a number, object or anything."),
   ],
 };
 

@@ -19,7 +19,7 @@ const lesson = {
 console.log(quickSort([33, 10, 55, 71, 10, 3]));`,
   quiz: [
     ask("What is the chosen item called?", ["The pivot", "The root"], 0, "Others are compared with it."),
-    ask("What is the worst case?", ["O(n)", "O(n²)"], 1, "It happens when the pivot is always the smallest or largest."),
+    ask("What is the worst case?", ["`O(n)`", "`O(n²)`"], 1, "It happens when the pivot is always the smallest or largest."),
   ],
 };
 

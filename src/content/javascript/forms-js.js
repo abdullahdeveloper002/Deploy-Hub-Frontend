@@ -24,8 +24,8 @@ const lesson = {
   });
 </script>`,
   quiz: [
-    ask("What does preventDefault do on submit?", ["Stops the page reload", "Clears the form"], 0, "It cancels the browser's own action."),
-    ask("Which event fires when a form is sent?", ["click", "submit"], 1, "submit also covers pressing Enter."),
+    ask("What does `preventDefault` do on submit?", ["Stops the page reload", "Clears the form"], 0, "It cancels the browser's own action."),
+    ask("Which event fires when a form is sent?", ["`click`", "`submit`"], 1, "`submit` also covers pressing Enter."),
   ],
 };
 

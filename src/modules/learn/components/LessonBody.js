@@ -1,17 +1,31 @@
 import { Lightbulb } from "lucide-react";
 import Rich from "@/modules/learn/components/Rich";
 
-// The text of a lesson (the block kinds are described in data/html.js).
+// The text of a lesson (the block kinds are described in content/index.js).
 export default function LessonBody({ blocks }) {
   return (
     // No card: the text reads straight on the page; boxes are for things you use.
-    <div className="flex max-w-3xl flex-col gap-4 text-[0.9375rem] leading-7 text-fg-muted">
+    <div className="flex flex-col gap-4 text-[0.9375rem] leading-7 text-fg-muted">
         {blocks.map((block, i) => {
           if (typeof block === "string") {
             return (
               <p key={i} className="text-pretty">
                 <Rich text={block} />
               </p>
+            );
+          }
+          if (block.heading) {
+            return (
+              <h2 key={i} className="mt-3 text-lg font-semibold text-foreground">
+                {block.heading}
+              </h2>
+            );
+          }
+          if (block.code) {
+            return (
+              <pre key={i} className="overflow-x-auto rounded-lg border border-border bg-surface px-4 py-3 font-mono text-[0.8125rem] leading-6 text-foreground">
+                {block.code}
+              </pre>
             );
           }
           if (block.list) {

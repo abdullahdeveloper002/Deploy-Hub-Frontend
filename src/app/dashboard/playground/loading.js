@@ -7,7 +7,7 @@ export default function PlaygroundLoading() {
     <div aria-busy="true" aria-label="Loading">
       <Container className="flex items-center justify-between gap-4 pt-6">
         <Skeleton className="h-8 w-40" />
-        <Skeleton className="h-9 w-48" />
+        <Skeleton className="h-9 w-44" />
       </Container>
       <Container className="py-6">
         <EditorSkeleton sideBySide />

@@ -58,7 +58,7 @@ export default function UserMenu({ user }) {
         <div
           role="menu"
           aria-label="Account"
-          className="absolute right-0 top-full z-30 mt-2 w-64 overflow-hidden rounded-lg border border-border bg-surface p-1.5 shadow-lg shadow-black/10 motion-safe:animate-dialog-in dark:shadow-black/50"
+          className="absolute right-0 top-full z-30 mt-2 w-64 overflow-hidden rounded-lg border border-border bg-surface p-1.5 shadow-lg shadow-black/10 dark:shadow-black/50"
         >
           {/* Who's logged in */}
           <div className="flex items-center gap-3 px-2.5 pb-2.5 pt-2">
