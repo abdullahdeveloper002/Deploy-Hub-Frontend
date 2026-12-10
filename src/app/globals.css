@@ -41,14 +41,11 @@
   little denser: its controls are 4px shorter. Only things that are truly
   round stay `rounded-full`: avatars, status dots, step markers and bars.
 
-  Type: the same fonts everywhere.
-  Poppins (font-sans)        all text and numbers; headings and the name use
-                             it too (font-heading)
-  Red Hat Mono (font-mono)   anything you could type or copy: commands, logs,
-                             file and folder names, IDs, commit hashes,
-                             branch and variable names
-  Write those as <code> (or <Code> from ui/code inside a sentence) and don't
-  give them their own text size: they follow the text around them.
+  Type: one font everywhere, Poppins: text, numbers, headings and code.
+  `font-mono` still marks code (anything you could type or copy), so it can be
+  styled on its own: it is Poppins too, with wider spaces so indentation shows.
+  Write code as <code> (or <Code> from ui/code inside a sentence) and don't
+  give it its own text size: it follows the text around it.
 */
 :root {
   /* Calm: neutrals carry a slight green tint (so they match the accent
@@ -141,7 +138,7 @@
   --color-ring: var(--ring);
   --font-heading: var(--font-poppins), system-ui, sans-serif;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
-  --font-mono: var(--font-red-hat-mono), ui-monospace, monospace;
+  --font-mono: var(--font-poppins), system-ui, sans-serif;
 }
 
 /* Entrance animations for menus, the search dialog, and the mobile navigation drawer. */
@@ -236,6 +233,8 @@
   samp,
   .font-mono {
     font-variant-ligatures: none;
+    /* Poppins has narrow spaces; widen them so indented code reads as indented. */
+    word-spacing: 0.2em;
   }
 
   /* One focus ring for every link, button and control (keyboard focus only). */

@@ -5,11 +5,20 @@
 // What the preview of HTML / CSS code may do.
 export const WEB_SANDBOX = "allow-scripts allow-forms allow-modals";
 
+// The preview is a page of its own and can't use the app's font files, so it
+// asks Google Fonts for Poppins. Offline it falls back to the system font.
+const POPPINS =
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">';
+
 // Wraps HTML code in a small base page. <base> keeps "#" links inside the
-// preview (they would otherwise load this app into it).
+// preview (they would otherwise load this app into it). The learner's own CSS
+// still wins over these defaults; :where() gives the code and form control
+// rule no weight at all.
 export function webDocument(code) {
   const base =
-    '<meta charset="utf-8"><base href="about:srcdoc"><style>body{font-family:system-ui,sans-serif;margin:16px;color:#161b18}</style>';
+    `<meta charset="utf-8"><base href="about:srcdoc">${POPPINS}` +
+    "<style>body{font-family:Poppins,system-ui,sans-serif;margin:16px;color:#161b18}" +
+    ":where(code,pre,kbd,samp,button,input,select,textarea){font-family:inherit}</style>";
   return /<head[^>]*>/i.test(code)
     ? code.replace(/<head[^>]*>/i, (head) => head + base)
     : `<!DOCTYPE html>${base}${code}`;
