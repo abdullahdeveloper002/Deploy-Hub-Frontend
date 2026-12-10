@@ -2,12 +2,11 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 // Same width and side padding on every dashboard page, so nothing jumps
-// when switching pages. Content fills the space next to the sidebar and
-// starts on the left (not centered); the cap only stops lines getting
-// too long on very wide monitors. The header uses the same side padding,
-// so its right edge lines up with the cards below.
+// when switching pages. Content fills all the space next to the sidebar, with
+// no width cap (a cap left an empty strip on the right of wide screens). The
+// header uses the same side padding, so its right edge lines up with the cards.
 export function Container({ className = "", children }) {
-  return <div className={`w-full max-w-[110rem] px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
+  return <div className={`w-full px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
 
 // The title at the top of each dashboard page. With `tabs` (a <Tabs />),
