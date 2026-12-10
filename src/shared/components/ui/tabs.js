@@ -3,7 +3,7 @@
 import { useRef } from "react";
 
 // Underlined tabs that switch the content below them (no page load): the
-// picked one has a teal line under it. Put them at the bottom of a
+// picked one has a green line under it. Put them at the bottom of a
 // <PageHeader tabs={...}> so that line sits on the header's own bottom border.
 // Pair with <TabPanel>, using the same `id`.
 //

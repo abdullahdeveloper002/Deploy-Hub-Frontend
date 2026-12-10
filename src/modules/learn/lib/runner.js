@@ -1,0 +1,87 @@
+// Runs the learner's code, always inside a sandboxed <iframe> WITHOUT
+// allow-same-origin: the code can't read this site's cookies or storage, or
+// call its API as you.
+
+// What the preview of HTML / CSS code may do.
+export const WEB_SANDBOX = "allow-scripts allow-forms allow-modals";
+
+// Wraps HTML code in a small base page. <base> keeps "#" links inside the
+// preview (they would otherwise load this app into it).
+export function webDocument(code) {
+  const base =
+    '<meta charset="utf-8"><base href="about:srcdoc"><style>body{font-family:system-ui,sans-serif;margin:16px;color:#161b18}</style>';
+  return /<head[^>]*>/i.test(code)
+    ? code.replace(/<head[^>]*>/i, (head) => head + base)
+    : `<!DOCTYPE html>${base}${code}`;
+}
+
+const TIME_LIMIT_MS = 4000;
+const LINE_LIMIT = 200;
+
+// Runs in a worker, so a long loop never freezes the page.
+const WORKER = `
+const format = (value) => {
+  if (typeof value === "string") return value;
+  if (value instanceof Error) return value.name + ": " + value.message;
+  if (typeof value !== "object" || value === null) return String(value);
+  try {
+    return JSON.stringify(value, (key, item) => {
+      if (item instanceof Map) return Object.fromEntries(item);
+      if (item instanceof Set) return [...item];
+      if (typeof item === "bigint" || (typeof item === "number" && !isFinite(item))) return String(item);
+      return item;
+    });
+  } catch {
+    return String(value);
+  }
+};
+let lines = 0;
+const send = (level, args) => {
+  lines += 1;
+  if (lines <= ${LINE_LIMIT}) postMessage({ type: "log", level, text: args.map(format).join(" ") });
+  else if (lines === ${LINE_LIMIT} + 1) postMessage({ type: "log", level: "warn", text: "More output was left out." });
+};
+for (const level of ["log", "info", "warn", "error"]) console[level] = (...args) => send(level, args);
+console.table = (value) => send("log", [value]);
+self.onunhandledrejection = (event) => send("error", [event.reason]);
+self.onmessage = async (event) => {
+  try {
+    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+    await new AsyncFunction(event.data)();
+  } catch (error) {
+    send("error", [error]);
+  }
+  postMessage({ type: "done" });
+};
+`;
+
+// The hidden page that starts a fresh worker for every run, and stops one
+// that takes too long.
+export const JS_RUNNER_DOC = `<!DOCTYPE html><script>
+let worker;
+let timer;
+addEventListener("message", (event) => {
+  if (event.source !== parent) return;
+  const { code, run } = event.data;
+  worker?.terminate();
+  clearTimeout(timer);
+  const url = URL.createObjectURL(new Blob([${JSON.stringify(WORKER)}], { type: "text/javascript" }));
+  worker = new Worker(url);
+  const send = (message) => parent.postMessage({ run, ...message }, "*");
+  timer = setTimeout(() => {
+    worker.terminate();
+    send({ type: "log", level: "error", text: "Stopped: the code ran for too long. Is there an endless loop?" });
+    send({ type: "done" });
+  }, ${TIME_LIMIT_MS});
+  worker.onmessage = (reply) => {
+    if (reply.data.type === "done") clearTimeout(timer);
+    send(reply.data);
+  };
+  worker.onerror = (error) => {
+    clearTimeout(timer);
+    send({ type: "log", level: "error", text: error.message || "The code could not run." });
+    send({ type: "done" });
+  };
+  worker.postMessage(code);
+});
+</script>`;

@@ -1,16 +1,9 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import {
-  ArrowRight,
-  FolderTree,
-  GitBranch,
-  History,
-  RotateCw,
-  Share2,
-  SquareTerminal,
-} from "lucide-react";
-import FrameworkRow from "@/modules/landing/components/FrameworkRow";
+import { ArrowRight, Check, CircleHelp, Flame, Play, SquareTerminal, TrendingUp } from "lucide-react";
 import { SECTIONS } from "@/modules/landing/components/LandingHeader";
+import CourseIcon from "@/modules/learn/components/CourseIcon";
+import { COURSES, courseHref } from "@/modules/learn/data/courses";
 import Logo from "@/shared/components/Logo";
 import RingBackdrop from "@/shared/components/RingBackdrop";
 import { ButtonLink } from "@/shared/components/ui/button";
@@ -20,26 +13,26 @@ import { ButtonLink } from "@/shared/components/ui/button";
 
 const STEPS = [
   {
-    title: "Connect GitHub",
-    text: "Sign in with GitHub, or link it later from Settings. Private repositories work too.",
+    title: "Read a short lesson",
+    text: "One idea at a time, in plain words, with an example you can follow.",
   },
   {
-    title: "Pick a repository",
-    text: "Choose a repo from your list. In a monorepo, pick the folder that holds your app.",
+    title: "Run the code",
+    text: "Change the example and press Run. You see the result right away, with nothing to install.",
   },
   {
-    title: "Get a live URL",
-    text: "Deploy Hub installs, builds and hosts it, then gives your project its own address.",
+    title: "Check yourself",
+    text: "Answer a couple of questions, mark the lesson done and move to the next one.",
   },
 ];
 
 const FEATURES = [
-  { icon: GitBranch, title: "GitHub import", text: "Your most recently updated repositories, public and private, one click away." },
-  { icon: FolderTree, title: "Monorepo ready", text: "Point a project at any folder in the repo with the Root Directory setting." },
-  { icon: SquareTerminal, title: "Live build logs", text: "Watch every step of the build as it happens, and see exactly why one failed." },
-  { icon: RotateCw, title: "One-click redeploy", text: "Pull the latest code and build again whenever you want, straight from the project page." },
-  { icon: History, title: "Deployment history", text: "Every build is kept with its status, commit and log, so you can look back any time." },
-  { icon: Share2, title: "Public share link", text: "Open your local deployment to the internet with a temporary link you can send to anyone." },
+  { icon: SquareTerminal, title: "Code in the browser", text: "An editor on every lesson: HTML and CSS show as a page, JavaScript prints to a console." },
+  { icon: Play, title: "Playground", text: "A blank page to try your own ideas. Your draft is kept for next time." },
+  { icon: CircleHelp, title: "Quick quizzes", text: "Find out at once whether you got it, with a line explaining why." },
+  { icon: TrendingUp, title: "Progress tracking", text: "See how far you are in each course and carry on from the lesson you left." },
+  { icon: Flame, title: "Day streak", text: "A small count of the days in a row you have learned something." },
+  { icon: Check, title: "No setup", text: "Everything runs in your browser. Open a lesson and start typing." },
 ];
 
 function SectionIntro({ eyebrow, title, text }) {
@@ -54,21 +47,38 @@ function SectionIntro({ eyebrow, title, text }) {
   );
 }
 
-export function Frameworks() {
+export function Courses({ signedIn }) {
   return (
-    <section id="frameworks" className="scroll-mt-20 border-y border-border bg-surface/60">
-      <div className="mx-auto max-w-5xl px-5 pt-14 sm:px-8">
+    <section id="courses" className="scroll-mt-20 border-y border-border bg-surface/60">
+      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
         <SectionIntro
-          eyebrow="Frameworks"
-          title="Your framework, detected automatically"
-          text="Deploy Hub reads your project and picks the right build for it."
+          eyebrow="Courses"
+          title="Pick where to start"
+          text="Four courses, from your first tag to data structures and algorithms."
         />
-      </div>
-      {/* Same width as the header bar (its outer padding and max-w-6xl), so the strip runs edge to edge of it. */}
-      <div className="px-3 pb-14 sm:px-5">
-        <div className="reveal mx-auto max-w-6xl">
-          <FrameworkRow />
-        </div>
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {COURSES.map((course, i) => (
+            <li key={course.id} className="reveal" style={{ "--reveal-i": i }}>
+              <Link
+                href={signedIn ? courseHref(course.id) : "/signup"}
+                className="group flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-brand"
+              >
+                <span className="flex size-11 items-center justify-center rounded-lg bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15">
+                  <CourseIcon id={course.id} className="size-5" />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold text-foreground">{course.name}</h3>
+                <p className="mt-2 text-sm text-pretty text-fg-muted">{course.description}</p>
+                <span className="mt-auto flex items-center justify-between pt-6 text-sm">
+                  <span className="text-fg-subtle">{course.lessons.length} lessons</span>
+                  <span className="inline-flex items-center gap-1 font-medium text-brand-fg">
+                    Start
+                    <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -77,7 +87,7 @@ export function Frameworks() {
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-20 mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      <SectionIntro eyebrow="How it works" title="From repository to live site in three steps" />
+      <SectionIntro eyebrow="How it works" title="Learn by doing, in three steps" />
       <ol className="relative mt-14 grid gap-6 md:grid-cols-3">
         {/* One line through the center of every number circle (wide screens).
             It runs from the middle of the first column to the middle of the
@@ -114,8 +124,8 @@ export function Features() {
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
         <SectionIntro
           eyebrow="Features"
-          title="Everything you need to ship a website"
-          text="The parts of deploying that usually take an afternoon, handled for you."
+          title="Everything you need to practise"
+          text="Reading is half of it. The other half is typing the code yourself."
         />
         <ul className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }, i) => (
@@ -139,7 +149,7 @@ export function Features() {
 export function FinalCta({ signedIn }) {
   return (
     <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      {/* Plain card in the page's own colours (white in light, dark surface in dark), with the teal only on the button */}
+      {/* Plain card in the page's own colours (white in light, dark surface in dark), with the brand colour only on the button */}
       <div className="reveal relative isolate overflow-hidden rounded-xl border border-border bg-surface px-6 py-16 text-center shadow-sm sm:px-12 sm:py-20">
         <RingBackdrop className="-z-10 top-1/2" />
         <div>
@@ -149,11 +159,11 @@ export function FinalCta({ signedIn }) {
           </p>
           {/* Two lines, like the hero: the action first, the promise softer. */}
           <h2 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance text-foreground sm:text-5xl">
-            Your next deploy{" "}
-            <span className="block text-fg-muted">is a few clicks away</span>
+            Your first lesson{" "}
+            <span className="block text-fg-muted">takes four minutes</span>
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-fg-muted">
-            Connect a repository and watch it go live, with no servers or config files to set up.
+            Make an account, open a lesson and run your first line of code.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             {signedIn ? (
@@ -164,7 +174,7 @@ export function FinalCta({ signedIn }) {
             ) : (
               <>
                 <ButtonLink href="/signup" variant="primary" size="xl" className="group">
-                  Start deploying
+                  Start learning
                   <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
                 </ButtonLink>
                 <ButtonLink href="/login" size="xl">
@@ -193,7 +203,7 @@ export function LandingFooter() {
           <span aria-hidden="true" className="hidden sm:inline">
             ·
           </span>
-          <span>© {new Date().getFullYear()} Deploy Hub</span>
+          <span>© {new Date().getFullYear()} Learning Hub</span>
         </div>
         {/* A dot between neighbours; the links stay a plain row. */}
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-3">

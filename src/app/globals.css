@@ -6,26 +6,25 @@
 /*
   Color tokens. Use these instead of fixed colors (zinc-800, white, ...) so
   every part of the app switches cleanly between light and dark.
-  Solid colors only: Deploy Hub doesn't use color gradients.
+  Solid colors only: Learning Hub doesn't use color gradients.
 
   bg-background   page          bg-surface   cards, sidebar, header, menus
   bg-muted        hover, strips bg-accent    selected item, skeleton
   border-border   lines         border-border-strong  hovered lines
   text-foreground main text     text-fg-muted  secondary   text-fg-subtle  hints
 
-  The brand color is teal green: main buttons, links, the picked tab, project
-  letters, small tinted icon tiles, the focus ring. Solid teal is for the main
+  The brand color is a calm green: main buttons, links, the picked tab,
+  progress bars, small tinted icon tiles, the focus ring. Solid green is for the main
   action only; everything else uses the soft tint.
   bg-brand        solid fill, with text-brand-contrast on it (hover:bg-brand-hover)
-  bg-brand-soft   teal tint, with text-brand-fg on it
+  bg-brand-soft   green tint, with text-brand-fg on it
   text-brand-fg   brand-colored text and icons (lighter in dark mode so it
                   stays readable)
 
   Layers: the page (bg-background) is the lowest and cards (bg-surface) sit on
-  it. A picked tab or segment is the teal tint (bg-brand-soft text-brand-fg),
+  it. A picked tab or segment is the green tint (bg-brand-soft text-brand-fg),
   never inverted to white-on-black. Status (ready, failed, building) is a
-  tinted pill in its status color; green "ready" is a yellower green than the
-  teal accent so the two don't get mixed up.
+  tinted pill in its status color; "warning" is a mustard yellow.
 
   bg-ink is for the few solid marks (landing step numbers, picked framework
   tile): near-black in light mode, off-white in dark, with text-ink-contrast
@@ -43,9 +42,8 @@
   round stay `rounded-full`: avatars, status dots, step markers and bars.
 
   Type: the same fonts everywhere.
-  Outfit (font-heading)      headings (h1-h3 get it by themselves) and the
-                             "Deploy Hub" name
-  Poppins (font-sans)        all other text and numbers
+  Poppins (font-sans)        all text and numbers; headings and the name use
+                             it too (font-heading)
   JetBrains Mono (font-mono) anything you could type or copy: commands, logs,
                              file and folder names, IDs, commit hashes,
                              branch and variable names
@@ -53,29 +51,29 @@
   give them their own text size: they follow the text around them.
 */
 :root {
-  /* Fresh but calm: neutrals carry a slight teal tint (so they match the
-     accent instead of looking flat gray) and one teal-green accent. */
-  --background: #f3f7f6;
+  /* Calm: neutrals carry a slight green tint (so they match the accent
+     instead of looking flat gray) and one soft green accent. */
+  --background: #f8f9f8;
   --surface: #ffffff;
-  --muted: #e9f0ee;
-  --accent: #dbe6e3;
-  --border: #dce5e3;
-  --border-strong: #c2cfcc;
-  --foreground: #111c1b;
-  --fg-muted: #44524f;
-  --fg-subtle: #5b6a67;
-  --fg-faint: #84928f;
-  --brand: #0f766e;
-  --brand-hover: #0c5f59;
-  --brand-soft: #dff3ef;
-  --brand-fg: #0b6b63;
+  --muted: #f1f4f2;
+  --accent: #e6ebe8;
+  --border: #e2e8e4;
+  --border-strong: #ccd5cf;
+  --foreground: #161b18;
+  --fg-muted: #47524c;
+  --fg-subtle: #5f6a64;
+  --fg-faint: #88928c;
+  --brand: #2f6b4f;
+  --brand-hover: #24553e;
+  --brand-soft: #e8f1ec;
+  --brand-fg: #2b6048;
   --brand-contrast: #ffffff;
-  --ink: #14211f;
+  --ink: #1b221e;
   --ink-contrast: #ffffff;
   --success: #126f36;
-  --warning: #a14a07;
+  --warning: #7c5c00;
   --danger: #c81e1e;
-  --ring: #0f766e;
+  --ring: #2f6b4f;
   /* Control corners and heights. `.dash` makes the heights denser below. */
   --radius-control: 0.5rem;
   --h-sm: 2rem;
@@ -94,28 +92,28 @@
 }
 
 .dark {
-  /* In dark mode the accent is a bright teal with dark text on it. */
-  --background: #0a100f;
-  --surface: #101817;
-  --muted: #17211f;
-  --accent: #1f2c2a;
-  --border: #22302d;
-  --border-strong: #33443f;
-  --foreground: #e6eeec;
-  --fg-muted: #9aaba7;
-  --fg-subtle: #7f918d;
-  --fg-faint: #5a6b67;
-  --brand: #2cc9b5;
-  --brand-hover: #4fd8c6;
-  --brand-soft: #10322e;
-  --brand-fg: #5fe0cf;
-  --brand-contrast: #04211e;
-  --ink: #e6eeec;
-  --ink-contrast: #0a100f;
-  --success: #4ade80;
-  --warning: #e5b04a;
-  --danger: #f08a8a;
-  --ring: #5fe0cf;
+  /* In dark mode the accent is a soft sage green with dark text on it. */
+  --background: #0d100f;
+  --surface: #141917;
+  --muted: #1c2220;
+  --accent: #252d29;
+  --border: #252d29;
+  --border-strong: #3a453f;
+  --foreground: #e9edeb;
+  --fg-muted: #a5b0aa;
+  --fg-subtle: #8a958f;
+  --fg-faint: #66706b;
+  --brand: #86bfa0;
+  --brand-hover: #9dccb1;
+  --brand-soft: #1c2f26;
+  --brand-fg: #9dccb1;
+  --brand-contrast: #0b2216;
+  --ink: #e9edeb;
+  --ink-contrast: #0d100f;
+  --success: #7cc794;
+  --warning: #d6bb62;
+  --danger: #f58a8a;
+  --ring: #9dccb1;
   color-scheme: dark;
 }
 
@@ -141,7 +139,7 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-ring: var(--ring);
-  --font-heading: var(--font-outfit), system-ui, sans-serif;
+  --font-heading: var(--font-poppins), system-ui, sans-serif;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }

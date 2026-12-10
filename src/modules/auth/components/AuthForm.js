@@ -17,7 +17,7 @@ const MODES = {
   login: {
     endpoint: "/api/auth/login",
     title: "Welcome back",
-    subtitle: "Log in to manage your projects and deployments.",
+    subtitle: "Log in to carry on where you left off.",
     submitLabel: "Log in",
     pendingLabel: "Logging in…",
     switchText: "Don't have an account?",
@@ -27,7 +27,7 @@ const MODES = {
   signup: {
     endpoint: "/api/auth/signup",
     title: "Create your account",
-    subtitle: "Import a repository and get a live URL in minutes.",
+    subtitle: "Lessons with code you can run in your browser.",
     submitLabel: "Create account",
     pendingLabel: "Creating account…",
     switchText: "Already have an account?",
@@ -71,8 +71,8 @@ export default function AuthForm({ mode, redirectTo = "/dashboard", initialError
 
   return (
     <div className="flex flex-col">
-      <h1 className="text-2xl font-semibold tracking-tight">{copy.title}</h1>
-      <p className="mt-1.5 text-sm text-fg-muted [@media(max-height:680px)]:hidden">{copy.subtitle}</p>
+      <h1 className="text-center text-2xl font-semibold tracking-tight">{copy.title}</h1>
+      <p className="mt-1.5 text-center text-sm text-fg-muted [@media(max-height:680px)]:hidden">{copy.subtitle}</p>
 
       {/* The card is the SaaS look; on short windows it drops its frame so the form still fits. */}
       <div className="mt-6 flex flex-col gap-4 rounded-xl border border-border bg-surface p-6 shadow-sm [@media(max-height:680px)]:mt-3 [@media(max-height:680px)]:gap-3 [@media(max-height:680px)]:border-0 [@media(max-height:680px)]:bg-transparent [@media(max-height:680px)]:p-0 [@media(max-height:680px)]:shadow-none">

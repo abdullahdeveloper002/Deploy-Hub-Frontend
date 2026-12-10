@@ -88,7 +88,7 @@ export default function PasswordCard({ user, onChanged }) {
               error={fields.newPassword?.[0]}
             />
             <SettingsField
-              label="Repeat new password"
+              label="Confirm new password"
               type="password"
               autoComplete="new-password"
               value={form.repeat}

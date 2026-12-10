@@ -3,9 +3,9 @@ import Logo from "@/shared/components/Logo";
 import { ButtonLink } from "@/shared/components/ui/button";
 
 export const SECTIONS = [
-  { id: "features", label: "Features" },
+  { id: "courses", label: "Courses" },
   { id: "how-it-works", label: "How it works" },
-  { id: "frameworks", label: "Frameworks" },
+  { id: "features", label: "Features" },
 ];
 
 // The bar across the top of the home page: one rounded bar that floats a
@@ -15,7 +15,7 @@ export const SECTIONS = [
 export default function LandingHeader({ signedIn }) {
   return (
     <header className="sticky top-3 z-30 mt-3 px-3 sm:px-5">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 rounded-xl border border-border bg-surface/90 pl-5 pr-2.5 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 rounded-xl border border-border bg-surface/90 pl-4 pr-2.5 sm:gap-4 sm:pl-5 backdrop-blur-md">
         <div className="flex flex-1 items-center">
           <Logo />
         </div>

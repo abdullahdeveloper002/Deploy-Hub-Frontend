@@ -1,22 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronsLeft, ChevronsRight, LayoutGrid, LogOut, Plus, Rocket, Settings, X } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, LayoutGrid, LogOut, Play, Settings, SquareTerminal, X } from "lucide-react";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
+import CourseIcon from "@/modules/learn/components/CourseIcon";
+import { COURSES, courseHref, lessonHref } from "@/modules/learn/data/courses";
+import { courseStats, nextLesson, useProgress } from "@/modules/learn/lib/progress";
 import Logo from "@/shared/components/Logo";
 import { IconButton, buttonStyles } from "@/shared/components/ui/button";
 
-// The main pages, listed under their `section` heading. Add an item here when
-// its page is built. `matches` tells which pages count as "inside" an item.
+// The main pages, listed under their `section` heading. Courses are added from
+// the course list, so a new course shows up here by itself.
 export const NAV = [
-  {
-    section: "Workspace",
-    label: "Overview",
-    href: "/dashboard",
-    icon: LayoutGrid,
-    matches: (p) => p === "/dashboard" || p.startsWith("/dashboard/projects/"),
-  },
-  { section: "Workspace", label: "Deployments", href: "/dashboard/deployments", icon: Rocket },
+  { section: "Learn", label: "Dashboard", href: "/dashboard", icon: LayoutGrid, matches: (p) => p === "/dashboard" },
+  { section: "Learn", label: "Playground", href: "/dashboard/playground", icon: SquareTerminal },
+  ...COURSES.map((course) => ({
+    section: "Courses",
+    label: course.name,
+    href: courseHref(course.id),
+    icon: (props) => <CourseIcon id={course.id} {...props} />,
+    course,
+  })),
   { section: "Account", label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
@@ -35,7 +39,7 @@ const ROW =
 // The same row when the sidebar is collapsed: just the icon in a square.
 const RAIL_ROW = "group relative flex size-9 items-center justify-center rounded-md transition-colors";
 
-// The page you're on is the teal tint; the others are quiet until hovered.
+// The page you're on is the green tint; the others are quiet until hovered.
 function toneFor(active) {
   return active
     ? "bg-brand-soft font-medium text-brand-fg"
@@ -55,7 +59,7 @@ function RailTip({ children }) {
   );
 }
 
-// The sidebar: brand, "New project", the pages grouped by section, and Log out
+// The sidebar: brand, "Continue learning", the pages and courses, and Log out
 // at the bottom. (Your profile is at the top right of the header.) It follows
 // the theme, like the rest of the page, and is separated from it by one line.
 //
@@ -63,9 +67,12 @@ function RailTip({ children }) {
 // (`collapsed` + `onToggleCollapse`); each icon then shows its name on hover.
 // Also used inside the phone navigation drawer (`onClose` shows the X), which
 // is never collapsed.
-export default function Sidebar({ projects, pathname, onNavigate, onClose, collapsed = false, onToggleCollapse }) {
+export default function Sidebar({ pathname, onNavigate, onClose, collapsed = false, onToggleCollapse }) {
   const { logout, loggingOut } = useLogout();
-  const buildingCount = projects.filter((p) => p.latestDeployment?.isActive).length;
+  const progress = useProgress();
+  const next = nextLesson(progress);
+  const continueHref = next ? lessonHref(next.course.id, next.lesson.id) : "/dashboard/playground";
+  const continueLabel = !next ? "Open playground" : Object.keys(progress.done).length ? "Continue learning" : "Start learning";
   const logoutLabel = loggingOut ? "Logging out…" : "Log out";
 
   return (
@@ -99,33 +106,31 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
           stick out past the rail, so the box doesn't clip. */}
       <div
         className={`flex flex-1 flex-col py-4 ${
-          collapsed ? "items-center gap-4 overflow-visible" : "gap-6 overflow-y-auto overflow-x-hidden px-3"
+          collapsed ? "items-center gap-4 overflow-visible" : "gap-5 overflow-y-auto overflow-x-hidden px-3"
         }`}
       >
         {/* The one main action, in the same place on every page */}
         {collapsed ? (
           <Link
-            href="/dashboard/new"
-            aria-label="New project"
-            aria-current={pathname === "/dashboard/new" ? "page" : undefined}
+            href={continueHref}
+            aria-label={continueLabel}
             className={`${RAIL_ROW} bg-brand text-brand-contrast shadow-xs hover:bg-brand-hover`}
           >
-            <Plus />
-            <RailTip>New project</RailTip>
+            <Play className="size-4" />
+            <RailTip>{continueLabel}</RailTip>
           </Link>
         ) : (
           <Link
-            href="/dashboard/new"
+            href={continueHref}
             onClick={onNavigate}
-            aria-current={pathname === "/dashboard/new" ? "page" : undefined}
             className={buttonStyles({ variant: "primary", size: "md", className: "w-full overflow-hidden" })}
           >
-            <Plus />
-            New project
+            <Play />
+            {continueLabel}
           </Link>
         )}
 
-        <nav aria-label="Dashboard" className={`flex flex-col ${collapsed ? "items-center gap-3" : "gap-5"}`}>
+        <nav aria-label="Dashboard" className={`flex flex-col ${collapsed ? "items-center gap-3" : "gap-4"}`}>
           {SECTIONS.map((section, index) => (
             <div key={section} className={collapsed ? "flex flex-col items-center gap-3" : undefined}>
               {/* Collapsed: a short line stands in for the section name. */}
@@ -139,27 +144,22 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
               <ul className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
                 {NAV.filter((item) => item.section === section).map((item) => {
                   const active = isActive(item, pathname);
-                  const building = item.href === "/dashboard/deployments" && buildingCount > 0;
+                  // How far through a course you are, once you've started it.
+                  const percent = item.course && progress.ready ? courseStats(item.course, progress.done).percent : 0;
 
                   return (
                     <li key={item.href}>
                       {collapsed ? (
                         <Link
                           href={item.href}
-                          aria-label={building ? `${item.label}, ${buildingCount} building` : item.label}
+                          aria-label={percent ? `${item.label}, ${percent}% complete` : item.label}
                           aria-current={active ? "page" : undefined}
                           className={`${RAIL_ROW} ${toneFor(active)}`}
                         >
                           <item.icon className="size-[1.0625rem]" />
-                          {building && (
-                            <span
-                              aria-hidden="true"
-                              className="absolute right-1 top-1 size-2 rounded-full bg-warning ring-2 ring-surface motion-safe:animate-pulse"
-                            />
-                          )}
                           <RailTip>
                             {item.label}
-                            {building && <span className="ml-1.5 text-warning">{buildingCount} building</span>}
+                            {percent > 0 && <span className="ml-1.5 text-brand-fg">{percent}%</span>}
                           </RailTip>
                         </Link>
                       ) : (
@@ -171,14 +171,9 @@ export default function Sidebar({ projects, pathname, onNavigate, onClose, colla
                         >
                           <item.icon className="size-[1.0625rem]" />
                           {item.label}
-                          {building && (
-                            <span
-                              title={`${buildingCount} building`}
-                              className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-warning/15 px-1.5 py-0.5 text-xs font-medium tabular-nums text-warning"
-                            >
-                              <span aria-hidden="true" className="size-1.5 rounded-full bg-warning motion-safe:animate-pulse" />
-                              {buildingCount}
-                              <span className="sr-only"> building</span>
+                          {percent > 0 && (
+                            <span className="ml-auto text-xs tabular-nums text-fg-subtle">
+                              {percent}%<span className="sr-only"> complete</span>
                             </span>
                           )}
                         </Link>

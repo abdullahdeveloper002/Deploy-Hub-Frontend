@@ -1,0 +1,83 @@
+"use client";
+
+import { Check, X } from "lucide-react";
+import { useState } from "react";
+import Rich from "@/modules/learn/components/Rich";
+import { Button } from "@/shared/components/ui/button";
+import { Card, CardHeader } from "@/shared/components/ui/card";
+
+// A few questions at the end of a lesson. Picking an option shows right or
+// wrong at once, with a line of why.
+export default function Quiz({ questions }) {
+  const [picked, setPicked] = useState({});
+  const answered = Object.keys(picked).length;
+  const right = questions.filter((q, i) => picked[i] === q.answer).length;
+
+  return (
+    <Card aria-label="Quiz">
+      <CardHeader
+        title="Check yourself"
+        description={
+          answered === questions.length
+            ? `You got ${right} of ${questions.length} right.`
+            : `${questions.length} quick ${questions.length === 1 ? "question" : "questions"}.`
+        }
+        action={
+          answered > 0 && (
+            <Button size="sm" onClick={() => setPicked({})}>
+              Try again
+            </Button>
+          )
+        }
+      />
+
+      <ol className="divide-y divide-border">
+        {questions.map((q, i) => {
+          const choice = picked[i];
+          const done = choice !== undefined;
+
+          return (
+            <li key={q.question} className="px-6 py-5">
+              <p id={`question-${i}`} className="text-sm font-medium text-foreground">
+                {i + 1}. <Rich text={q.question} />
+              </p>
+              <div role="group" aria-labelledby={`question-${i}`} className="mt-3 flex flex-wrap gap-2">
+                {q.options.map((option, n) => {
+                  const correct = done && n === q.answer;
+                  const wrong = done && n === choice && n !== q.answer;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      disabled={done}
+                      onClick={() => setPicked((all) => ({ ...all, [i]: n }))}
+                      className={`inline-flex min-h-(--h-md) items-center gap-2 rounded-(--radius-control) border px-3.5 py-1.5 text-left text-sm transition-colors ${
+                        correct
+                          ? "border-success/40 bg-success/10 font-medium text-success"
+                          : wrong
+                            ? "border-danger/40 bg-danger/10 text-danger"
+                            : done
+                              ? "border-border text-fg-subtle"
+                              : "border-border text-foreground hover:border-brand hover:bg-brand-soft"
+                      }`}
+                    >
+                      {correct && <Check />}
+                      {wrong && <X />}
+                      {option}
+                    </button>
+                  );
+                })}
+              </div>
+              {done && (
+                <p role="status" className="mt-3 text-sm text-fg-muted">
+                  {choice === q.answer ? "Correct. " : "Not quite. "}
+                  <Rich text={q.why} />
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </Card>
+  );
+}

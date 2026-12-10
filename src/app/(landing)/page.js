@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import { getCurrentUser } from "@/modules/auth/lib/auth.server";
-import FrameworkLogos from "@/modules/landing/components/FrameworkLogos";
 import LandingHeader from "@/modules/landing/components/LandingHeader";
-import { FinalCta, Features, Frameworks, HowItWorks, LandingFooter } from "@/modules/landing/components/LandingSections";
+import { Courses, FinalCta, Features, HowItWorks, LandingFooter } from "@/modules/landing/components/LandingSections";
 import ProductPreview from "@/modules/landing/components/ProductPreview";
+import CourseIcon from "@/modules/learn/components/CourseIcon";
+import { COURSES } from "@/modules/learn/data/courses";
 import GithubIcon from "@/shared/components/GithubIcon";
 import RingBackdrop from "@/shared/components/RingBackdrop";
 import { githubLoginHref } from "@/modules/github/lib/github";
@@ -24,19 +25,19 @@ export default async function Home() {
 
           <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-20 pt-14 text-center sm:px-8 sm:pt-20">
             <h1
-              className="max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
+              className="max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
             >
-              Push your code.
+              Learn to code.
               <br />
-              <span className="text-fg-muted">Get a live URL.</span>
+              <span className="text-fg-muted">Run it right here.</span>
             </h1>
 
             <p
               className="mt-5 max-w-xl text-lg text-pretty text-fg-muted motion-safe:animate-rise-in"
               style={{ animationDelay: "120ms" }}
             >
-              Connect a GitHub repository and Deploy Hub installs, builds and hosts your web app, with no servers to
-              set up.
+              Short lessons in HTML, CSS, JavaScript and DSA, with code you can change and run in your browser.
+              Nothing to install.
             </p>
 
             <div
@@ -51,7 +52,7 @@ export default async function Home() {
               ) : (
                 <>
                   <ButtonLink href="/signup" variant="primary" size="xl" className="group">
-                    Start deploying
+                    Start learning
                     <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
                   </ButtonLink>
                   {/* A full page load: GitHub login starts on the server. */}
@@ -64,7 +65,17 @@ export default async function Home() {
             </div>
 
             <div className="mt-7 motion-safe:animate-rise-in" style={{ animationDelay: "240ms" }}>
-              <FrameworkLogos />
+              <ul aria-label="Courses" className="flex flex-wrap justify-center gap-2">
+                {COURSES.map((course) => (
+                  <li
+                    key={course.id}
+                    className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-fg-muted"
+                  >
+                    <CourseIcon id={course.id} className="text-brand-fg" />
+                    {course.name}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="mt-12 w-full motion-safe:animate-rise-in sm:mt-14" style={{ animationDelay: "300ms" }}>
@@ -73,7 +84,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <Frameworks />
+        <Courses signedIn={signedIn} />
         <HowItWorks />
         <Features />
         <FinalCta signedIn={signedIn} />
