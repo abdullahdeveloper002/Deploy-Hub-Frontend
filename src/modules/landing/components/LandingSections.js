@@ -139,9 +139,9 @@ export function Features() {
 export function FinalCta({ signedIn }) {
   return (
     <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      {/* Always dark (like the sidebar and the framework console): a strong ending */}
-      <div className="dark reveal relative isolate overflow-hidden rounded-xl border border-border bg-surface px-6 py-16 text-center shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:px-12 sm:py-20">
-        <RingBackdrop glow className="-z-10 top-1/2" />
+      {/* Plain card in the page's own colours (white in light, dark surface in dark), with the teal only on the button */}
+      <div className="reveal relative isolate overflow-hidden rounded-xl border border-border bg-surface px-6 py-16 text-center shadow-sm sm:px-12 sm:py-20">
+        <RingBackdrop className="-z-10 top-1/2" />
         <div>
           <p className="inline-flex items-center gap-2 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-medium text-fg-muted">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
