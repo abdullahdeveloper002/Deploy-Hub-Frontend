@@ -1,4 +1,4 @@
-// Calls this app's /api from the browser (Next.js forwards it to the backend).
+// Calls this app's /api (the route handlers in src/app/api) from the browser.
 // Returns the JSON answer (null when there is none), or throws an Error whose
 // message is ready to show. `error.fields` holds per-field form errors.
 export async function apiRequest(url, { method = "GET", body } = {}) {
@@ -16,7 +16,7 @@ export async function apiRequest(url, { method = "GET", body } = {}) {
   if (!res.ok) {
     const error = new Error(
       data?.error?.message ??
-        (data ? "Something went wrong. Please try again." : "Can't reach the server. Is the backend running?"),
+        (data ? "Something went wrong. Please try again." : "Can't reach the server. Please try again."),
     );
     error.status = res.status;
     error.fields = data?.error?.fields ?? {};

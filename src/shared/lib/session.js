@@ -1,2 +1,2 @@
-// Name of the login cookie the backend sets. Must match sessionCookieName in backend/src/config.js.
+// Name of the login cookie.
 export const SESSION_COOKIE = "session";

@@ -3,20 +3,14 @@ import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { backendFetch } from "@/shared/lib/backend.server";
+import { getApp } from "@/server/app.server";
 import { SESSION_COOKIE } from "@/shared/lib/session";
 
-// Asks the backend who the current user is. Returns null when logged out.
-// `cache` makes repeated calls in one render (layout + page) hit the backend once.
+// The logged-in user, or null. `cache` makes repeated calls in one render
+// (layout + page) look it up once.
 export const getCurrentUser = cache(async () => {
-  if (!(await cookies()).has(SESSION_COOKIE)) return null;
-
-  const res = await backendFetch("/api/auth/me");
-  if (res.status === 401) return null;
-  if (!res.ok) throw new Error(`Auth check failed with status ${res.status}`);
-
-  const { user } = await res.json();
-  return user;
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return token ? getApp().authService.getUserBySessionToken(token) : null;
 });
 
 // Use at the top of any page that requires login.
