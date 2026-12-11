@@ -11,7 +11,10 @@ export default function SettingsLoading() {
       <Container className="py-6">
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <Skeleton className="h-96 rounded-lg" />
-          <Skeleton className="h-60 rounded-lg" />
+          <div className="grid gap-6">
+            <Skeleton className="h-60 rounded-lg" />
+            <Skeleton className="h-20 rounded-lg" />
+          </div>
         </div>
       </Container>
     </div>

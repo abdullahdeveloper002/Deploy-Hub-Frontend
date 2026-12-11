@@ -1,5 +1,6 @@
 import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
+import { installScript } from "@/modules/install/lib/install-script";
 import { themeScript } from "@/modules/theme/lib/theme-script";
 import Splash from "@/shared/components/Splash";
 import "./globals.css";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: installScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <Splash />
