@@ -2,6 +2,7 @@
 
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useDismiss } from "@/shared/hooks/useDismiss";
 
 const ITEM =
   "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-fg-muted transition-colors " +
@@ -16,16 +17,11 @@ export default function Dropdown({ label, options, value, onChange }) {
   const buttonRef = useRef(null);
   const current = options.find((option) => option.value === value);
 
-  // Opening puts the keyboard on the picked choice; clicking outside closes.
+  // Opening puts the keyboard on the picked choice.
   useEffect(() => {
-    if (!open) return;
-    boxRef.current.querySelector("[aria-checked=true]")?.focus({ preventScroll: true });
-    function onPointerDown(event) {
-      if (!boxRef.current?.contains(event.target)) setOpen(false);
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    if (open) boxRef.current.querySelector("[aria-checked=true]")?.focus({ preventScroll: true });
   }, [open]);
+  useDismiss(boxRef, open, setOpen);
 
   function close() {
     setOpen(false);
@@ -53,7 +49,7 @@ export default function Dropdown({ label, options, value, onChange }) {
         aria-expanded={open}
         aria-label={`${label}: ${current.label}`}
         // Its own style, not the Button one: nothing here moves or shrinks on click.
-        className="flex h-(--h-md) w-44 items-center gap-2 rounded-(--radius-control) border border-border bg-surface px-4 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-muted"
+        className="flex h-(--h-md) w-[9.75rem] items-center gap-2 rounded-(--radius-control) border border-border bg-surface px-3 sm:w-44 sm:px-4 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-muted"
       >
         <span className="mr-auto flex items-center gap-2 [&_svg]:text-brand-fg">
           {current.icon}

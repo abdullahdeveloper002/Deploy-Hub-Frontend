@@ -55,7 +55,7 @@ export default function LessonView({ courseId, lessonId }) {
         </h1>
       </header>
 
-      <LessonBody blocks={lesson.body} />
+      <LessonBody courseId={courseId} blocks={lesson.body} />
 
       {/* key: each lesson starts with its own code and fresh answers. */}
       <CodeEditor key={`code-${key}`} initialCode={lesson.code} kind={runKind(course, lesson)} stacked />

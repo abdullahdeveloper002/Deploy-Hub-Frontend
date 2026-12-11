@@ -13,7 +13,8 @@
   border-border   lines         border-border-strong  hovered lines
   text-foreground main text     text-fg-muted  secondary   text-fg-subtle  hints
 
-  The brand color is a calm green: main buttons, links, the picked tab,
+  The brand color is a calm green unless the visitor picks another in Settings
+  (modules/theme/lib/accent.js). It marks main buttons, links, the picked tab,
   progress bars, small tinted icon tiles, the focus ring. Solid green is for the main
   action only; everything else uses the soft tint.
   bg-brand        solid fill, with text-brand-contrast on it (hover:bg-brand-hover)
@@ -70,6 +71,11 @@
   --warning: #7c5c00;
   --danger: #c81e1e;
   --ring: #2f6b4f;
+  /* Code colours in lessons (see modules/learn/components/CodeBlock.js). */
+  --code-keyword: var(--brand-fg);
+  --code-name: #245f94;
+  --code-string: #985014;
+  --code-number: #7b3fa0;
   /* Control corners and heights. `.dash` makes the heights denser below. */
   --radius-control: 0.5rem;
   --h-sm: 2rem;
@@ -110,6 +116,9 @@
   --warning: #d6bb62;
   --danger: #f58a8a;
   --ring: #9dccb1;
+  --code-name: #8cc0ea;
+  --code-string: #e5b98a;
+  --code-number: #cbaaec;
   color-scheme: dark;
 }
 
@@ -135,6 +144,10 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-ring: var(--ring);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-name: var(--code-name);
+  --color-code-string: var(--code-string);
+  --color-code-number: var(--code-number);
   --font-heading: var(--font-poppins), system-ui, sans-serif;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
   --font-mono: var(--font-red-hat-mono), ui-monospace, monospace;

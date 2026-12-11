@@ -2,10 +2,9 @@
 
 import { useRef } from "react";
 
-// A row of options where exactly one is picked — status filters, grid/list
-// switches. Works like radio buttons: Tab to it, arrow keys change the pick.
+// A row of options where exactly one is picked — a theme or a layout switch. Works like radio buttons: Tab to it, arrow keys change the pick.
 //
-// options: [{ value, label, icon?, count?, iconOnly? }]
+// options: [{ value, label, icon?, iconOnly? }]
 export default function SegmentedControl({ label, options, value, onChange, className = "" }) {
   const groupRef = useRef(null);
 
@@ -49,9 +48,6 @@ export default function SegmentedControl({ label, options, value, onChange, clas
           >
             {option.icon}
             {!option.iconOnly && option.label}
-            {option.count !== undefined && (
-              <span className={`text-xs tabular-nums ${checked ? "opacity-80" : "text-fg-subtle"}`}>{option.count}</span>
-            )}
           </button>
         );
       })}

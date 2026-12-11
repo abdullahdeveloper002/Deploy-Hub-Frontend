@@ -17,15 +17,15 @@ import { useEffect, useRef, useState } from "react";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import ProgressBar from "@/modules/learn/components/ProgressBar";
 import Topics from "@/modules/learn/components/Topics";
-import { COURSES, courseHref, findCourse, lessonHref } from "@/modules/learn/data/courses";
-import { courseStats, nextLesson, resumeHref, useProgress } from "@/modules/learn/lib/progress";
+import { COURSES, courseHref, parseCoursePath } from "@/modules/learn/data/courses";
+import { continueTarget, courseStats, resumeHref, useProgress } from "@/modules/learn/lib/progress";
 import Logo from "@/shared/components/Logo";
 import { IconButton, buttonStyles } from "@/shared/components/ui/button";
 import { IconTile } from "@/shared/components/ui/layout";
 
 // The main pages, listed under their `section` heading. Courses are added from
 // the course list, so a new course shows up here by itself.
-export const NAV = [
+const NAV = [
   { section: "Learn", label: "Dashboard", href: "/dashboard", icon: LayoutGrid, matches: (p) => p === "/dashboard" },
   { section: "Learn", label: "Playground", href: "/dashboard/playground", icon: SquareTerminal },
   ...COURSES.map((course) => ({
@@ -84,13 +84,9 @@ function RailTip({ children }) {
 // is never collapsed.
 export default function Sidebar({ pathname, onNavigate, onClose, collapsed = false, onToggleCollapse }) {
   const progress = useProgress();
-  const next = nextLesson(progress);
-  const continueHref = next ? lessonHref(next.course.id, next.lesson.id) : "/dashboard/playground";
-  const continueLabel = !next ? "Open playground" : Object.keys(progress.done).length ? "Continue learning" : "Start learning";
-
-  // /dashboard/courses/<course>/<lesson>
-  const [, , section, courseId, lessonId] = pathname.split("/");
-  const course = section === "courses" ? findCourse(courseId) : undefined;
+  const { next, href: continueHref, started } = continueTarget(progress);
+  const continueLabel = !next ? "Open playground" : started ? "Continue learning" : "Start learning";
+  const { course, lessonId } = parseCoursePath(pathname);
   // "Back to menu" shows the main menu without leaving the lesson. Moving to
   // another page brings the course's topics back.
   const [view, setView] = useState({ pathname, menu: false });
@@ -153,7 +149,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
             Back to menu
           </button>
           <div className="mt-2 flex items-center gap-3 px-2.5">
-            <IconTile tone="brand">
+            <IconTile>
               <CourseIcon id={course.id} />
             </IconTile>
             <div className="min-w-0">

@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import CodeEditor from "@/modules/learn/components/CodeEditor";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { Container, PageHeader, Skeleton } from "@/shared/components/ui/layout";
 import Dropdown from "@/shared/components/ui/dropdown";
+import { useInBrowser } from "@/shared/hooks/useInBrowser";
+import { readStored, writeStored } from "@/shared/lib/storage";
 
 // The value is also how a draft is saved, so keep "web" and "js" as they are.
 const LANGUAGES = [
@@ -68,17 +70,11 @@ function App() {
 createRoot(document.getElementById("root")).render(<App />);`,
 };
 
-const never = () => () => {};
-
 // An empty page to experiment in. What you type is kept in this browser.
 export default function PlaygroundView() {
   const [mode, setMode] = useState("web");
   // The saved draft is only known in the browser.
-  const inBrowser = useSyncExternalStore(
-    never,
-    () => true,
-    () => false,
-  );
+  const inBrowser = useInBrowser();
 
   return (
     <>
@@ -98,19 +94,7 @@ export default function PlaygroundView() {
 }
 
 function Editor({ mode, storageKey }) {
-  const [draft] = useState(() => {
-    try {
-      return localStorage.getItem(storageKey);
-    } catch {
-      return null;
-    }
-  });
-
-  function save(code) {
-    try {
-      localStorage.setItem(storageKey, code);
-    } catch {}
-  }
+  const [draft] = useState(() => readStored(storageKey));
 
   return (
     <CodeEditor
@@ -118,7 +102,7 @@ function Editor({ mode, storageKey }) {
       kind={mode}
       initialCode={STARTERS[mode]}
       startCode={draft ?? STARTERS[mode]}
-      onChange={save}
+      onChange={(code) => writeStored(storageKey, code)}
       // The same height for every language, so switching doesn't move things.
       fixedHeight="max(18rem, calc(100dvh - 18.5rem))"
     />

@@ -6,5 +6,5 @@ export default async function CourseLayout({ children, params }) {
   const { course } = await params;
   if (!findCourse(course)) notFound();
 
-  return <CourseShell courseId={course}>{children}</CourseShell>;
+  return <CourseShell>{children}</CourseShell>;
 }

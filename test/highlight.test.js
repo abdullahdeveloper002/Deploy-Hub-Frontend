@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import css from "@/content/css/index";
+import dsa from "@/content/dsa/index";
+import html from "@/content/html/index";
+import javascript from "@/content/javascript/index";
+import python from "@/content/python/index";
+import react from "@/content/react/index";
+import { codeLanguage, highlight } from "@/modules/learn/lib/highlight";
+
+const join = (pieces) => pieces.map((piece) => piece.text).join("");
+const typed = (code, language) => highlight(code, language).filter((p) => p.type).map((p) => `${p.type}:${p.text}`);
+
+test("colouring never changes the code of any lesson", () => {
+  for (const course of [html, css, javascript, react, python, dsa]) {
+    for (const lesson of course.sections.flatMap((section) => section.lessons)) {
+      for (const block of lesson.body) {
+        const code = block.syntax ?? block.code;
+        if (code) assert.equal(join(highlight(code, codeLanguage(course.id, code))), code, `${course.id}/${lesson.id}`);
+      }
+    }
+  }
+});
+
+test("colours tags, attributes and values", () => {
+  assert.deepEqual(typed('<rect x="10" />', "html"), ["tag:<rect", "attr:x", 'string:"10"', "tag:/>"]);
+});
+
+test("colours the CSS and JavaScript inside a page", () => {
+  const found = typed("<style>p { color: red; }</style>\n<script>const a = 1;</script>", "html");
+  assert.ok(found.includes("attr:color"));
+  assert.ok(found.includes("keyword:const"));
+});
+
+test("an apostrophe in text does not start a string", () => {
+  assert.deepEqual(typed("<p>Don't stop, it's fine</p>", "jsx"), ["tag:<p", "tag:</p"]);
+});

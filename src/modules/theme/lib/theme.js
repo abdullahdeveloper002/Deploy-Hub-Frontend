@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { THEME_KEY as KEY } from "@/modules/theme/lib/theme-script";
+import { writeStored } from "@/shared/lib/storage";
 
 // The theme is "light" or "dark". The choice is saved in localStorage, and the
 // script in app/layout.js puts the `dark` class on <html> before the page
@@ -22,11 +23,7 @@ function applyTheme(theme) {
 }
 
 export function setTheme(theme) {
-  try {
-    localStorage.setItem(KEY, theme);
-  } catch {
-    // Storage can be blocked; the theme still changes for this visit.
-  }
+  writeStored(KEY, theme);
   applyTheme(theme);
   listeners.forEach((listener) => listener());
 }

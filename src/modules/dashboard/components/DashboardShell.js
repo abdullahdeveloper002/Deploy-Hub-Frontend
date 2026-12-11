@@ -7,9 +7,8 @@ import { useState } from "react";
 import NotificationBell from "@/modules/dashboard/components/NotificationBell";
 import Sidebar from "@/modules/dashboard/components/Sidebar";
 import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
-import { courseHref, findCourse } from "@/modules/learn/data/courses";
+import { courseHref, parseCoursePath } from "@/modules/learn/data/courses";
 import ThemeToggle from "@/modules/theme/components/ThemeToggle";
-import Logo from "@/shared/components/Logo";
 import { IconButton } from "@/shared/components/ui/button";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
 
@@ -23,9 +22,7 @@ const HOME = { href: "/dashboard", title: "Dashboard" };
 
 function pageFor(pathname) {
   if (PAGES[pathname]) return { title: PAGES[pathname], parents: [] };
-  // /dashboard/courses/<course>/<lesson>
-  const [, , section, courseId, lessonId] = pathname.split("/");
-  const course = section === "courses" && findCourse(courseId);
+  const { course, lessonId } = parseCoursePath(pathname);
   if (!course) return { title: "Dashboard", parents: [] };
   const lesson = course.lessons.find((item) => item.id === lessonId);
   return lesson
@@ -49,8 +46,6 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
     saveSidebarCollapsed(next);
   }
 
-  const sidebarProps = { pathname };
-
   return (
     // `dash` gives everything inside the dashboard's tighter shape (see globals.css).
     <div className="dash flex flex-1">
@@ -62,7 +57,7 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
           collapsed ? "w-14" : "w-60"
         }`}
       >
-        <Sidebar {...sidebarProps} collapsed={collapsed} onToggleCollapse={toggleCollapsed} />
+        <Sidebar pathname={pathname} collapsed={collapsed} onToggleCollapse={toggleCollapsed} />
       </aside>
 
       <div
@@ -75,7 +70,7 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
       </div>
 
       <MobileNav open={navOpen} onClose={() => setNavOpen(false)}>
-        <Sidebar {...sidebarProps} onNavigate={() => setNavOpen(false)} onClose={() => setNavOpen(false)} />
+        <Sidebar pathname={pathname} onNavigate={() => setNavOpen(false)} onClose={() => setNavOpen(false)} />
       </MobileNav>
     </div>
   );
@@ -86,13 +81,10 @@ function Header({ page, navOpen, onOpenNav }) {
   return (
     // Same side padding as the page content (Container), so the edges line up.
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-      {/* Phones and tablets: menu button and app name (the sidebar is hidden).
-          The name is dropped on the narrowest phones to leave room for the page title. */}
+      {/* Phones and tablets: the sidebar is hidden, so this opens it (with the app name). */}
       <IconButton label="Open navigation" onClick={onOpenNav} aria-expanded={navOpen} className="-ml-1.5 lg:hidden">
         <Menu className="size-[1.125rem]" />
       </IconButton>
-      <Logo href="/dashboard" className="max-[359px]:hidden lg:hidden" />
-      <Separator className="max-[359px]:hidden lg:hidden" />
 
       <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
         <ol className="flex min-w-0 items-center gap-2 text-sm">
@@ -116,9 +108,9 @@ function Header({ page, navOpen, onOpenNav }) {
   );
 }
 
-function Separator({ className = "" }) {
+function Separator() {
   return (
-    <span aria-hidden="true" className={`select-none text-fg-faint ${className}`}>
+    <span aria-hidden="true" className="select-none text-fg-faint">
       /
     </span>
   );

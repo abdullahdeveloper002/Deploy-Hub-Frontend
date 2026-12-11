@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Bell, PartyPopper } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
-import { lessonHref } from "@/modules/learn/data/courses";
-import { nextLesson, useProgress } from "@/modules/learn/lib/progress";
+import { continueTarget, useProgress } from "@/modules/learn/lib/progress";
 import { IconButton } from "@/shared/components/ui/button";
 import { IconTile } from "@/shared/components/ui/layout";
+import { useDismiss } from "@/shared/hooks/useDismiss";
+import { readStored, writeStored } from "@/shared/lib/storage";
+
+// Remembers the lesson whose dot was last cleared.
+const SEEN_KEY = "learn-seen";
 
 // The bell in the header: where to carry on learning. A dot on it means there is
 // a lesson waiting that you haven't looked at here yet.
@@ -19,39 +23,18 @@ export default function NotificationBell() {
   const pathname = usePathname();
   const progress = useProgress();
 
-  const next = progress.ready ? nextLesson(progress) : null;
-  const fresh = !Object.keys(progress.done).length;
-  const href = next ? lessonHref(next.course.id, next.lesson.id) : "/dashboard/playground";
-  const seenKey = "learn-seen";
+  const target = continueTarget(progress);
+  const { href } = target;
+  const next = progress.ready ? target.next : null;
   // Nothing is "new" while you are on that very lesson.
-  const unread = Boolean(next) && href !== pathname && seenNow !== next.key && readSeen(seenKey) !== next.key;
-
-  // Close when clicking outside or pressing Escape.
-  useEffect(() => {
-    if (!open) return;
-    function onPointerDown(event) {
-      if (!wrapRef.current?.contains(event.target)) setOpen(false);
-    }
-    function onKeyDown(event) {
-      if (event.key === "Escape") setOpen(false);
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
+  const unread = Boolean(next) && href !== pathname && seenNow !== next.key && readStored(SEEN_KEY) !== next.key;
+  useDismiss(wrapRef, open, setOpen);
 
   function toggle() {
     setOpen((value) => !value);
     if (!next) return;
     setSeenNow(next.key);
-    try {
-      localStorage.setItem(seenKey, next.key);
-    } catch {
-      // Storage can be blocked: the dot just comes back after a reload.
-    }
+    writeStored(SEEN_KEY, next.key);
   }
 
   return (
@@ -84,12 +67,12 @@ export default function NotificationBell() {
               onClick={() => setOpen(false)}
               className="group flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted focus-visible:-outline-offset-2"
             >
-              <IconTile size="md" tone="brand">
+              <IconTile size="md">
                 {next ? <CourseIcon id={next.course.id} /> : <PartyPopper />}
               </IconTile>
               <span className="min-w-0 flex-1">
                 <span className="block text-xs text-fg-subtle">
-                  {fresh ? "Start here" : next ? "Continue learning" : "All done"}
+                  {!target.started ? "Start here" : next ? "Continue learning" : "All done"}
                 </span>
                 <span className="block truncate text-sm font-semibold text-foreground">
                   {next ? next.lesson.title : "You've finished every lesson"}
@@ -105,13 +88,4 @@ export default function NotificationBell() {
       )}
     </div>
   );
-}
-
-// The lesson whose dot was last cleared.
-function readSeen(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
 }

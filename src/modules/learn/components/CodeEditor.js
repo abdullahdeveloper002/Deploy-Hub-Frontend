@@ -1,19 +1,19 @@
 "use client";
 
 import { Play, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pythonLoaded, runPython } from "@/modules/learn/lib/python";
 import { reactDocument } from "@/modules/learn/lib/react";
 import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, webDocument } from "@/modules/learn/lib/runner";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import CopyButton from "@/shared/components/ui/copy-button";
+import { useInBrowser } from "@/shared/hooks/useInBrowser";
 
 const LINE_REM = 1.5;
 const MIN_LINES = 10;
 const MAX_LINES = 22;
 
-const never = () => () => {};
 const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js", py: "main.py", react: "App.jsx" };
 const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foreground", info: "text-foreground" };
 
@@ -42,11 +42,7 @@ export default function CodeEditor({
   const prints = kind === "js" || kind === "py";
   const stopPython = useRef(null);
   // The frames are only made in the browser, so their load event can't be missed.
-  const inBrowser = useSyncExternalStore(
-    never,
-    () => true,
-    () => false,
-  );
+  const inBrowser = useInBrowser();
   const frameRef = useRef(null);
   const gutterRef = useRef(null);
   const leaveOnTab = useRef(false);

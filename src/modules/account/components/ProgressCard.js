@@ -40,7 +40,7 @@ export default function ProgressCard() {
                   href={resumeHref(course, progress)}
                   className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-muted/60 focus-visible:-outline-offset-2"
                 >
-                  <IconTile size="md" tone="brand">
+                  <IconTile size="md">
                     <CourseIcon id={course.id} />
                   </IconTile>
                   <span className="min-w-0 flex-1">

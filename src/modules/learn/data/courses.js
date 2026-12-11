@@ -22,6 +22,13 @@ export function findCourse(courseId) {
   return COURSES.find((course) => course.id === courseId);
 }
 
+// Which course and topic a dashboard address is in, if any:
+// /dashboard/courses/<course>/<lesson>
+export function parseCoursePath(pathname) {
+  const [, , section, courseId, lessonId] = pathname.split("/");
+  return { course: section === "courses" ? findCourse(courseId) : undefined, lessonId };
+}
+
 // How a lesson's code runs: "web" shows it as a page, "js" and "py" show what
 // it prints, "react" renders components.
 const KINDS = { javascript: "js", dsa: "js", python: "py", react: "react" };

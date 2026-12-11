@@ -1,12 +1,8 @@
-export function Card({ className = "", danger = false, children, ...props }) {
+export function Card({ className = "", children, ...props }) {
   return (
     // Flat: a hairline border and no shadow, so cards sit on the page like
-    // panels instead of floating above it. `danger` outlines the card in red,
-    // for actions that can't be undone.
-    <section
-      className={`overflow-hidden rounded-lg border bg-surface ${danger ? "border-danger/40" : "border-border"} ${className}`}
-      {...props}
-    >
+    // panels instead of floating above it.
+    <section className={`overflow-hidden rounded-lg border border-border bg-surface ${className}`} {...props}>
       {children}
     </section>
   );
@@ -29,10 +25,6 @@ export function CardHeader({ id, title, description, action, className = "" }) {
       {action && <div className="shrink-0">{action}</div>}
     </div>
   );
-}
-
-export function CardBody({ className = "", children }) {
-  return <div className={`px-6 py-5 ${className}`}>{children}</div>;
 }
 
 // The muted strip at the bottom of a card: helper text on the left, actions on the right.

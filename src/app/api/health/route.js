@@ -1,3 +1,3 @@
-import { json, route } from "@/shared/server/route";
+import { json } from "@/shared/server/respond";
 
-export const GET = route(() => json({ ok: true }));
+export const GET = () => json({ ok: true });

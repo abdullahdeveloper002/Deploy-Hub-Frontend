@@ -9,8 +9,6 @@ const BASE =
 const VARIANTS = {
   // The main action of a screen. Aim for one per view.
   primary: "bg-brand text-brand-contrast shadow-xs hover:bg-brand-hover",
-  // Tinted: a key action repeated on every row, where a solid fill would shout.
-  soft: "bg-brand-soft text-brand-fg hover:bg-brand hover:text-brand-contrast",
   secondary: "border border-border bg-surface text-foreground shadow-xs hover:border-border-strong hover:bg-muted",
   ghost: "text-fg-muted hover:bg-muted hover:text-foreground",
   danger: "border border-border bg-surface text-danger shadow-xs hover:border-danger/40 hover:bg-danger/10",

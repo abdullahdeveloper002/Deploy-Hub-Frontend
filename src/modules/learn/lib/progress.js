@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { COURSES, lessonHref, lessonKey } from "@/modules/learn/data/courses";
+import { readStored, writeStored } from "@/shared/lib/storage";
 
 // What the learner has done. It is kept in this browser (localStorage):
 // { done: { "html/lists": "2026-12-10" }, days: [...], last }.
@@ -31,12 +32,7 @@ function adoptAccountWork() {
 if (typeof window !== "undefined") adoptAccountWork();
 
 function read() {
-  let raw = null;
-  try {
-    raw = localStorage.getItem(STORAGE_KEY);
-  } catch {
-    // Storage can be blocked: the app still works, nothing is remembered.
-  }
+  const raw = readStored(STORAGE_KEY);
   if (cache && cache.raw === raw) return cache.value;
 
   let value = EMPTY;
@@ -50,10 +46,7 @@ function read() {
 }
 
 function write(value) {
-  try {
-    if (value) localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-    else localStorage.removeItem(STORAGE_KEY);
-  } catch {}
+  writeStored(STORAGE_KEY, value && JSON.stringify(value));
   listeners.forEach((listener) => listener());
 }
 
@@ -127,7 +120,7 @@ export function resumeHref(course, progress) {
 // Where "Continue" should go: the lesson you were on if it isn't finished,
 // else the next unfinished one in that course, else the first unfinished one.
 // null when everything is done.
-export function nextLesson({ done, last }, onlyCourse) {
+function nextLesson({ done, last }, onlyCourse) {
   const all = (onlyCourse ? [onlyCourse] : COURSES).flatMap((course) =>
     course.lessons.map((lesson) => ({ course, lesson, key: lessonKey(course.id, lesson.id) })),
   );
@@ -136,4 +129,14 @@ export function nextLesson({ done, last }, onlyCourse) {
     all.findIndex((item) => item.key === last),
   );
   return [...all.slice(from), ...all.slice(0, from)].find((item) => !done[item.key]) ?? null;
+}
+
+// The "carry on" link, shared by the sidebar button and the header bell.
+export function continueTarget(progress) {
+  const next = nextLesson(progress);
+  return {
+    next,
+    href: next ? lessonHref(next.course.id, next.lesson.id) : "/dashboard/playground",
+    started: Object.keys(progress.done).length > 0,
+  };
 }

@@ -1,10 +1,9 @@
 import { Lightbulb } from "lucide-react";
+import CodeBlock from "@/modules/learn/components/CodeBlock";
 import Rich from "@/modules/learn/components/Rich";
 
-const CODE_BOX = "overflow-x-auto px-4 py-3 font-mono text-[0.8125rem] leading-6 text-foreground";
-
 // The text of a lesson (the block kinds are described in content/index.js).
-export default function LessonBody({ blocks }) {
+export default function LessonBody({ courseId, blocks }) {
   return (
     // No card: the text reads straight on the page; boxes are for things you use.
     <div className="flex flex-col gap-4 text-[0.9375rem] leading-7 text-fg-muted">
@@ -33,26 +32,8 @@ export default function LessonBody({ blocks }) {
               </div>
             );
           }
-          // The general shape: a green edge sets it apart from the examples.
-          if (block.syntax) {
-            return (
-              <pre key={i} className={`${CODE_BOX} rounded-lg border border-l-4 border-border border-l-brand bg-surface`}>
-                {block.syntax}
-              </pre>
-            );
-          }
-          if (block.code) {
-            return (
-              <div key={i} className="overflow-hidden rounded-lg border border-border bg-surface">
-                <pre className={CODE_BOX}>{block.code}</pre>
-                {block.output && (
-                  <div className="border-t border-border bg-muted/60">
-                    <p className="px-4 pt-2 text-xs font-medium text-fg-muted">Output</p>
-                    <pre className={`${CODE_BOX} pt-1`}>{block.output}</pre>
-                  </div>
-                )}
-              </div>
-            );
+          if (block.syntax || block.code) {
+            return <CodeBlock key={i} courseId={courseId} code={block.syntax ?? block.code} output={block.output} />;
           }
           if (block.list) {
             return (
