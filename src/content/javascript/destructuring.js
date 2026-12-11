@@ -88,7 +88,7 @@ console.log(a, b);`,
     },
     { note: "A fallback is used only for `undefined`. If the value is `null`, you get `null`." },
   ],
-  code: `const user = { name: "Ada", role: "admin", age: 36 };
+  code: `const user = { name: "Muhammad Abdullah", role: "admin", age: 36 };
 const { name, ...rest } = user;
 console.log(name, rest);
 

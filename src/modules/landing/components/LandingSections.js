@@ -27,7 +27,7 @@ const STEPS = [
 ];
 
 const FEATURES = [
-  { icon: SquareTerminal, title: "Code in the browser", text: "An editor on every lesson: HTML and CSS show as a page, JavaScript prints to a console." },
+  { icon: SquareTerminal, title: "Code in the browser", text: "An editor on every lesson: web pages and React show on screen, JavaScript and Python print to a console." },
   { icon: Play, title: "Playground", text: "A blank page to try your own ideas. Your draft is kept for next time." },
   { icon: CircleHelp, title: "Quick quizzes", text: "Find out at once whether you got it, with a line explaining why." },
   { icon: TrendingUp, title: "Progress tracking", text: "See how far you are in each course and carry on from the lesson you left." },
@@ -54,9 +54,9 @@ export function Courses() {
         <SectionIntro
           eyebrow="Courses"
           title="Pick where to start"
-          text="Four courses, from your first tag to data structures and algorithms."
+          text="Six courses, from your first tag to data structures and algorithms."
         />
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {COURSES.map((course, i) => (
             <li key={course.id} className="reveal" style={{ "--reveal-i": i }}>
               <Link

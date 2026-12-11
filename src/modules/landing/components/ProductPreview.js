@@ -15,11 +15,11 @@ const CODE = [
   '  return "Hello, " + name;',
   "}",
   "",
-  'console.log(greet("Ada"));',
+  'console.log(greet("Muhammad Abdullah"));',
   'console.log(greet("Sam"));',
 ];
 
-const OUTPUT = ["Hello, Ada", "Hello, Sam"];
+const OUTPUT = ["Hello, Muhammad Abdullah", "Hello, Sam"];
 
 // The lesson shown, numbered from the real course so it stays right.
 const LESSONS = COURSES.find((course) => course.id === "javascript").lessons;
@@ -28,7 +28,7 @@ const LESSON_NUMBER = LESSONS.findIndex((lesson) => lesson.id === "functions") +
 function Row({ icon, label, active, note }) {
   return (
     <span
-      className={`flex h-9 items-center gap-2.5 rounded-md px-2.5 text-sm ${
+      className={`flex h-7 items-center gap-2.5 rounded-md px-2.5 text-sm ${
         active ? "bg-brand-soft font-medium text-brand-fg" : "text-fg-muted"
       }`}
     >
@@ -41,7 +41,7 @@ function Row({ icon, label, active, note }) {
 
 function Group({ title, children }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-0.5">
       <p className="px-2 pb-1 text-[0.6875rem] font-medium uppercase tracking-wider text-fg-subtle">{title}</p>
       {children}
     </div>
@@ -62,7 +62,7 @@ export default function ProductPreview() {
 
         <div className="grid lg:grid-cols-[13rem_minmax(0,1fr)]">
           {/* Sidebar: same groups and active style as the real one */}
-          <aside className="hidden flex-col gap-5 border-r border-border bg-surface px-3 py-4 lg:flex">
+          <aside className="hidden flex-col gap-3 border-r border-border bg-surface px-3 py-4 lg:flex">
             <p className="px-2 leading-none">
               <Wordmark className="text-lg" />
             </p>

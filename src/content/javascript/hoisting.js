@@ -83,7 +83,7 @@ console.log(city);`,
     },
     { note: "Declare variables with `const` or `let` before you use them. Then you rarely need to think about hoisting." },
   ],
-  code: `console.log(sayHello("Ada"));
+  code: `console.log(sayHello("Muhammad Abdullah"));
 
 function sayHello(name) {
   return "Hello, " + name;

@@ -22,9 +22,12 @@ export function findCourse(courseId) {
   return COURSES.find((course) => course.id === courseId);
 }
 
-// How a lesson's code runs: "web" shows it as a page, "js" shows console output.
+// How a lesson's code runs: "web" shows it as a page, "js" and "py" show what
+// it prints, "react" renders components.
+const KINDS = { javascript: "js", dsa: "js", python: "py", react: "react" };
+
 export function runKind(course, lesson) {
-  return lesson.kind ?? (course.id === "javascript" || course.id === "dsa" ? "js" : "web");
+  return lesson.kind ?? KINDS[course.id] ?? "web";
 }
 
 // The lessons before and after this one in its course, and the heading it is under.

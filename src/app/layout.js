@@ -1,10 +1,11 @@
 import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { themeScript } from "@/modules/theme/lib/theme-script";
 import Splash from "@/shared/components/Splash";
 import "./globals.css";
 
-// The app's one font (see globals.css): Poppins for everything, headings and
-// code included.
+// The app's two fonts (see globals.css): Poppins for text and headings, Red Hat
+// Mono for code.
 // Poppins isn't a variable font, so each weight the app uses is listed.
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -12,12 +13,23 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
+// Taken from an installed package instead of Google, so it doesn't depend on a
+// download that can time out and leave code in a fallback font.
+const redHatMono = localFont({
+  src: "../../node_modules/@fontsource-variable/red-hat-mono/files/red-hat-mono-latin-wght-normal.woff2",
+  variable: "--font-red-hat-mono",
+  weight: "300 700",
+  // Without this the stand-in while loading is a proportional font.
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "monospace"],
+});
+
 export const metadata = {
   title: {
     default: "Learning Hub",
     template: "%s – Learning Hub",
   },
-  description: "Learn HTML, CSS, JavaScript and DSA with code you can run in your browser.",
+  description: "Learn HTML, CSS, JavaScript, React, Python and DSA with code you can run in your browser.",
 };
 
 export default function RootLayout({ children }) {
@@ -28,7 +40,7 @@ export default function RootLayout({ children }) {
       // Smooth scrolling (globals.css) is only for in-page links; page changes jump straight to the top.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${poppins.variable} h-full antialiased`}
+      className={`${poppins.variable} ${redHatMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

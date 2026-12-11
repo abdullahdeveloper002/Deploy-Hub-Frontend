@@ -2,6 +2,8 @@
 
 import { Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { pythonLoaded, runPython } from "@/modules/learn/lib/python";
+import { reactDocument } from "@/modules/learn/lib/react";
 import { JS_RUNNER_DOC, WEB_SANDBOX, cssDocument, webDocument } from "@/modules/learn/lib/runner";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
@@ -12,12 +14,13 @@ const MIN_LINES = 10;
 const MAX_LINES = 22;
 
 const never = () => () => {};
-const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js" };
+const FILE_NAMES = { web: "index.html", css: "style.css", js: "script.js", py: "main.py", react: "App.jsx" };
 const LEVELS = { error: "text-danger", warn: "text-warning", log: "text-foreground", info: "text-foreground" };
 
 // "Try it yourself": edit the code on the left, see the result on the right
 // (below on narrow screens). `kind`: "web" shows the code as a page, "css"
-// styles a sample page with it, "js" shows what it prints. It runs once when the page opens, then on Run or
+// styles a sample page with it, "js" and "py" show what it prints, "react" renders
+// its components. It runs once when the page opens, then on Run or
 // Ctrl + Enter. "Reset" goes back to `initialCode`; `startCode` is what the box
 // holds at first (a saved draft, if there is one). `stacked` keeps the result
 // under the code at every width; `fixedHeight` stops the box sizing itself to
@@ -34,7 +37,10 @@ export default function CodeEditor({
   const [code, setCode] = useState(startCode);
   const [run, setRun] = useState({ id: 0, code: startCode });
   const [output, setOutput] = useState([]);
-  const [running, setRunning] = useState(false);
+  const [running, setRunning] = useState(kind === "py");
+  const [preview, setPreview] = useState(null); // the built React page
+  const prints = kind === "js" || kind === "py";
+  const stopPython = useRef(null);
   // The frames are only made in the browser, so their load event can't be missed.
   const inBrowser = useSyncExternalStore(
     never,
@@ -61,13 +67,40 @@ export default function CodeEditor({
     return () => window.removeEventListener("message", onMessage);
   }, [kind]);
 
+  // What a Python run prints. `listen` also runs the code once when the page opens.
+  function listen(source) {
+    stopPython.current?.();
+    stopPython.current = runPython(source, (message) => {
+      if (message.type === "done") setRunning(false);
+      else if (message.type === "log") setOutput((lines) => [...lines, message]);
+    });
+  }
+
+  useEffect(() => {
+    if (kind !== "py") return;
+    listen(startCode);
+    return () => stopPython.current?.();
+    // Only on opening: later runs come from the Run button.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (kind !== "react") return;
+    let current = true;
+    reactDocument(run.code).then((doc) => current && setPreview({ id: run.id, doc }));
+    return () => {
+      current = false;
+    };
+  }, [kind, run]);
+
   function start(source) {
     runId.current += 1;
     setRun({ id: runId.current, code: source });
-    if (kind !== "js") return;
+    if (!prints) return;
     setOutput([]);
     setRunning(true);
-    frameRef.current?.contentWindow?.postMessage({ code: source, run: runId.current }, "*");
+    if (kind === "py") listen(source);
+    else frameRef.current?.contentWindow?.postMessage({ code: source, run: runId.current }, "*");
   }
 
   function edit(next) {
@@ -89,7 +122,8 @@ export default function CodeEditor({
     } else if (event.key === "Tab" && !event.shiftKey && !leaveOnTab.current) {
       event.preventDefault();
       const box = event.currentTarget;
-      box.setRangeText("  ", box.selectionStart, box.selectionEnd, "end");
+      // Python is usually indented by four spaces, the rest by two.
+      box.setRangeText(kind === "py" ? "    " : "  ", box.selectionStart, box.selectionEnd, "end");
       edit(box.value);
     } else {
       leaveOnTab.current = false;
@@ -149,9 +183,9 @@ export default function CodeEditor({
         </div>
 
         <div className={`flex min-h-56 min-w-0 flex-col border-t border-border ${stacked ? "" : "@3xl:border-l @3xl:border-t-0"}`}>
-          <PaneTitle>{kind === "js" ? "Console" : "Result"}</PaneTitle>
+          <PaneTitle>{prints ? "Console" : "Result"}</PaneTitle>
 
-          {kind === "js" ? (
+          {prints ? (
             <div
               role="log"
               aria-label="Console output"
@@ -163,9 +197,15 @@ export default function CodeEditor({
                 </p>
               ))}
               {output.length === 0 && (
-                <p className="text-fg-subtle">{running ? "Running…" : "Nothing was printed."}</p>
+                <p className="text-fg-subtle">
+                  {!running
+                    ? "Nothing was printed."
+                    : kind === "py" && inBrowser && !pythonLoaded()
+                      ? "Loading Python… the first time takes a few seconds."
+                      : "Running…"}
+                </p>
               )}
-              {inBrowser && (
+              {kind === "js" && inBrowser && (
                 <iframe
                   ref={frameRef}
                   title="Code runner"
@@ -177,13 +217,13 @@ export default function CodeEditor({
               )}
             </div>
           ) : (
-            <div className="h-0 min-h-0 flex-1 bg-white">
-              {inBrowser && (
+            <div className={`h-0 min-h-0 flex-1 bg-white ${kind === "react" ? "min-h-72" : ""}`}>
+              {inBrowser && (kind !== "react" || preview) && (
                 <iframe
-                  key={run.id}
+                  key={kind === "react" ? preview.id : run.id}
                   title="Result of your code"
                   sandbox={WEB_SANDBOX}
-                  srcDoc={kind === "css" ? cssDocument(run.code) : webDocument(run.code)}
+                  srcDoc={kind === "react" ? preview.doc : kind === "css" ? cssDocument(run.code) : webDocument(run.code)}
                   className="size-full"
                 />
               )}

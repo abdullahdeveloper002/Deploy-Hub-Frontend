@@ -8,9 +8,13 @@ export default function SettingsView() {
       <PageHeader title="Settings" />
 
       <Container className="py-6">
-        <div className="flex max-w-3xl flex-col gap-6">
+        {/* Fills the width on wide screens: progress is the main card, the theme sits beside it. */}
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          {/* A box of its own: the card and its dialog stay one grid cell. */}
+          <div className="min-w-0">
+            <ProgressCard />
+          </div>
           <AppearanceCard />
-          <ProgressCard />
         </div>
       </Container>
     </>

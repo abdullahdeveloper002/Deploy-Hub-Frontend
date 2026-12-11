@@ -92,7 +92,7 @@ console.log(user.address?.city);`,
     { note: "When a variable has the same name as the key, you can write it once: `{ name }` means `{ name: name }`." },
   ],
   code: `const user = {
-  name: "Ada",
+  name: "Muhammad Abdullah",
   skills: ["math", "code"],
   hello() {
     return "Hi, I'm " + this.name;

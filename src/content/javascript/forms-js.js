@@ -54,7 +54,7 @@ const lesson = {
     "`FormData` collects every field that has a `name`.",
     {
       code: `<form id="signup">
-  <input name="user" value="Ada">
+  <input name="user" value="Muhammad Abdullah">
   <input name="city" value="London">
   <button>Send</button>
 </form>

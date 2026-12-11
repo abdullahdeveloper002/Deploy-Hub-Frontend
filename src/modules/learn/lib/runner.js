@@ -6,9 +6,10 @@
 export const WEB_SANDBOX = "allow-scripts allow-forms allow-modals";
 
 // The preview is a page of its own and can't use the app's font files, so it
-// asks Google Fonts for Poppins. Offline it falls back to the system font.
-const POPPINS =
-  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">';
+// asks Google Fonts for the same two. Offline it falls back to system fonts.
+export const FONTS =
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&display=swap">';
+export const CODE_FONT = "'Red Hat Mono',ui-monospace,monospace";
 
 // Wraps HTML code in a small base page. <base> keeps "#" links inside the
 // preview (they would otherwise load this app into it). The learner's own CSS
@@ -16,9 +17,9 @@ const POPPINS =
 // rule no weight at all.
 export function webDocument(code) {
   const base =
-    `<meta charset="utf-8"><base href="about:srcdoc">${POPPINS}` +
+    `<meta charset="utf-8"><base href="about:srcdoc">${FONTS}` +
     "<style>body{font-family:Poppins,system-ui,sans-serif;margin:16px;color:#161b18}" +
-    ":where(code,pre,kbd,samp,button,input,select,textarea){font-family:inherit}</style>";
+    `:where(button,input,select,textarea){font-family:inherit}:where(code,pre,kbd,samp){font-family:${CODE_FONT}}</style>`;
   // A real <head> tag, not <header>.
   const head = /<head(\s[^>]*)?>/i;
   return head.test(code)

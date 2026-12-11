@@ -35,11 +35,11 @@ const lesson = {
     { heading: "Examples" },
     "`trim` removes spaces at both ends. It is useful for form input.",
     {
-      code: `const input = "  Ada@Example.com  ";
+      code: `const input = "  Abdullah@Example.com  ";
 const email = input.trim().toLowerCase();
 console.log(email);
 console.log(input.length, email.length);`,
-      output: "ada@example.com\n19 15",
+      output: "abdullah@example.com\n24 20",
     },
     "`slice` takes a part of a string. The end index is not included.",
     {
@@ -88,10 +88,10 @@ console.log(parts.join("/"));`,
     },
     { note: "To put a quote inside a string, use the other kind of quote, as in `\"It's fine\"`, or put a backslash before it." },
   ],
-  code: `const name = "Ada Lovelace";
+  code: `const name = "Muhammad Abdullah";
 console.log(name.length);
 console.log(name.toUpperCase());
-console.log(name.includes("Love"));
+console.log(name.includes("Abdu"));
 console.log(name.slice(0, 3));
 console.log(name.split(" "));
 console.log(\`Hello, \${name}!\`);`,

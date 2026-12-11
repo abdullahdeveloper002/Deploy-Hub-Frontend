@@ -46,9 +46,9 @@ console.log(price * quantity);`,
     },
     "A template literal, written with backtick quotes, puts variables inside text.",
     {
-      code: `const user = "Ada";
+      code: `const user = "Muhammad Abdullah";
 console.log(\`Hello, \${user}!\`);`,
-      output: "Hello, Ada!",
+      output: "Hello, Muhammad Abdullah!",
     },
 
     { heading: "let, const and var" },
@@ -81,7 +81,7 @@ console.log(\`Hello, \${user}!\`);`,
     },
     { note: "Start with `const`. Change it to `let` only when you need to give the variable a new value." },
   ],
-  code: `const name = "Ada";
+  code: `const name = "Muhammad Abdullah";
 let score = 10;
 
 score = score + 5;

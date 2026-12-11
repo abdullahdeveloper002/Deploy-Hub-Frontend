@@ -30,7 +30,8 @@ export default function Home() {
               className="mt-5 max-w-xl text-lg text-pretty text-fg-muted motion-safe:animate-rise-in"
               style={{ animationDelay: "120ms" }}
             >
-              Short lessons in HTML, CSS, JavaScript and DSA, with code you can change and run in your browser.
+              Short lessons in HTML, CSS, JavaScript, React, Python and DSA, with code you can change and run in your
+              browser.
               Nothing to install.
             </p>
 

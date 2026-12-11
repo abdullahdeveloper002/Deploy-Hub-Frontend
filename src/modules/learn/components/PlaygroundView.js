@@ -11,6 +11,8 @@ const LANGUAGES = [
   { value: "web", label: "HTML", icon: <CourseIcon id="html" /> },
   { value: "css", label: "CSS", icon: <CourseIcon id="css" /> },
   { value: "js", label: "JavaScript", icon: <CourseIcon id="javascript" /> },
+  { value: "py", label: "Python", icon: <CourseIcon id="python" /> },
+  { value: "react", label: "React", icon: <CourseIcon id="react" /> },
 ];
 
 const STARTERS = {
@@ -40,11 +42,30 @@ button {
   background: #2f6b4f;
   color: white;
 }`,
-  js: `const names = ["Ada", "Grace", "Linus"];
+  js: `const names = ["Muhammad Abdullah", "Grace", "Linus"];
 
 for (const name of names) {
   console.log(\`Hello, \${name}!\`);
 }`,
+  py: `names = ["Muhammad Abdullah", "Grace", "Linus"]
+
+for name in names:
+    print(f"Hello, {name}!")`,
+  react: `import { useState } from "react";
+import { createRoot } from "react-dom/client";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <h1>Your React app</h1>
+      <button onClick={() => setCount(count + 1)}>Clicked {count} times</button>
+    </>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<App />);`,
 };
 
 const never = () => () => {};

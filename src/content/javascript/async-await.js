@@ -102,7 +102,7 @@ main();`,
 
 async function main() {
   console.log("Start");
-  const user = await wait(500, "Ada");
+  const user = await wait(500, "Muhammad Abdullah");
   console.log("Got", user);
 
   const both = await Promise.all([wait(300, "A"), wait(300, "B")]);

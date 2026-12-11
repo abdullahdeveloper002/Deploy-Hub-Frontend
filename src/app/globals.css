@@ -41,9 +41,8 @@
   little denser: its controls are 4px shorter. Only things that are truly
   round stay `rounded-full`: avatars, status dots, step markers and bars.
 
-  Type: one font everywhere, Poppins: text, numbers, headings and code.
-  `font-mono` still marks code (anything you could type or copy), so it can be
-  styled on its own: it is Poppins too, with wider spaces so indentation shows.
+  Type: Poppins for text, numbers and headings, Red Hat Mono for code.
+  `font-mono` marks code (anything you could type or copy).
   Write code as <code> (or <Code> from ui/code inside a sentence) and don't
   give it its own text size: it follows the text around it.
 */
@@ -138,7 +137,7 @@
   --color-ring: var(--ring);
   --font-heading: var(--font-poppins), system-ui, sans-serif;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
-  --font-mono: var(--font-poppins), system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, monospace;
 }
 
 /* Entrance animations for menus, the search dialog, and the mobile navigation drawer. */
@@ -233,8 +232,6 @@
   samp,
   .font-mono {
     font-variant-ligatures: none;
-    /* Poppins has narrow spaces; widen them so indented code reads as indented. */
-    word-spacing: 0.2em;
   }
 
   /* One focus ring for every link, button and control (keyboard focus only). */

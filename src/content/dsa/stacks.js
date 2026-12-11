@@ -80,7 +80,7 @@ let text = "Hi";
 history.push(text);
 text = "Hi there";
 history.push(text);
-text = "Hi there, Ada";
+text = "Hi there, Muhammad Abdullah";
 
 text = history.pop(); // undo
 console.log(text);

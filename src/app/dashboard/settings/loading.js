@@ -9,13 +9,9 @@ export default function SettingsLoading() {
         <Skeleton className="h-8 w-32" />
       </Container>
       <Container className="py-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
-          <Skeleton className="h-9 w-full lg:h-29 lg:w-52 lg:shrink-0" />
-          <div className="flex min-w-0 flex-1 flex-col gap-6">
-            <Skeleton className="h-96 rounded-lg" />
-            <Skeleton className="h-18 rounded-lg" />
-            <Skeleton className="h-32 rounded-lg" />
-          </div>
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <Skeleton className="h-96 rounded-lg" />
+          <Skeleton className="h-20 rounded-lg" />
         </div>
       </Container>
     </div>
