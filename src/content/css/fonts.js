@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "fonts",
   title: "Fonts",
-  minutes: 6,
+  minutes: 9,
   body: [
     { definition: "A font is the design of the letters, and CSS font properties choose that design and set its size, thickness and style." },
     "`font-family` takes a list. The browser uses the first one it has, so end with a general family.",
@@ -30,6 +30,27 @@ const lesson = {
         ["`system-ui`", "The font the device uses for its own screens"],
     ] },
 
+    "A family is one particular font, such as `Georgia`. A generic family is a whole group of similar fonts: just as the word fruit can mean any fruit, `serif` can mean any serif font.",
+    { flow: ["Poppins?", "Arial?", "any sans-serif"], caption: "For font-family: Poppins, Arial, sans-serif the browser uses the first font it can." },
+
+    { heading: "Web safe fonts" },
+    "Web safe fonts are fonts that are already installed on most computers, so nothing has to be downloaded. No font is on every device, so still finish the list with a generic family.",
+    { table: [
+        ["Web safe font", "Generic family"],
+        ["Arial, Verdana, Tahoma, Trebuchet MS", "`sans-serif`"],
+        ["Georgia, Times New Roman", "`serif`"],
+        ["Courier New", "`monospace`"],
+    ] },
+
+    { heading: "Google Fonts" },
+    "Google Fonts is a free library of web fonts. To use one:",
+    { list: [
+        "Open fonts.google.com and choose a font.",
+        "Choose the styles you want and copy the code the site gives you.",
+        "Paste the `<link>` lines inside the `<head>` of your HTML, or the `@import` line at the very top of your CSS file.",
+        "Use the font's name in `font-family`.",
+    ] },
+    { code: "<link href=\"https://fonts.googleapis.com/css2?family=Baloo+Bhai+2&display=swap\" rel=\"stylesheet\">\n\n<style>\n  footer {\n    font-family: \"Baloo Bhai 2\", sans-serif;\n  }\n</style>" },
     { heading: "When to set fonts" },
     { list: [
         "Set a family and line height once on `body`. The rest of the page inherits them.",
@@ -53,6 +74,7 @@ const lesson = {
         ["`font-size`", "How big", "`1rem`, `1.5rem`, `18px`"],
         ["`font-weight`", "How thick", "`normal` (400), `bold` (700), `100` to `900`"],
         ["`font-style`", "Upright or slanted", "`normal`, `italic`"],
+        ["`font-variant`", "Small capital letters", "`normal`, `small-caps`"],
         ["`line-height`", "Space between lines", "`1.5`, `1.2` for headings"],
         ["`letter-spacing`", "Space between letters", "`0.05em`, `-0.02em`"],
         ["`font`", "Several of these at once", "`italic 1rem/1.5 serif`"],
@@ -64,6 +86,12 @@ const lesson = {
         "Putting quotes around `sans-serif`. It is then read as the name of a font.",
         "Asking for a weight the font does not have. The browser uses another weight or fakes it.",
         "Loading many fonts and weights, which makes the page slow.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Add a footer to your page layout and give it the Google Font `Baloo Bhai 2`.",
+        "Make all the text in the footer uppercase with `text-transform: uppercase`.",
+        "Try `font-style: italic` and `font-variant: small-caps` on a heading.",
     ] },
     { note: "A `line-height` without a unit, such as `1.5`, grows with each element's own font size." },
   ],

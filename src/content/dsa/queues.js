@@ -9,6 +9,8 @@ const lesson = {
     "A queue is first in, first out, like a line at a shop. You add at the back and remove from the front.",
     "Adding is often called enqueue, and removing is called dequeue. A JavaScript array can be used as a queue.",
 
+    { cells: ["Sara", "Ali", "Hina"], under: ["front", "", "back"], mark: [0], caption: "Sara has waited longest, so Sara leaves next. New people join at the back." },
+
     { heading: "How it works" },
     {
       list: [

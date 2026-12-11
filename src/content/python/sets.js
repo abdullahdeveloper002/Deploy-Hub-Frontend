@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "sets",
   title: "Sets",
-  minutes: 6,
+  minutes: 8,
   body: [
     { definition: "A set is a group of values with no repeats and no fixed order." },
     "If you add a value that is already there, nothing happens. Because there is no order, a set has no positions, so you cannot write `s[0]`.",
@@ -18,6 +18,8 @@ const lesson = {
         ["`&`", "An operator that works on two sets: items in both"],
       ],
     },
+
+    { cells: [2, 4, 6, 8, 10], mark: [2, 3], under: ["A", "A", "both", "both", "B"], caption: "A = {2, 4, 6, 8} and B = {6, 8, 10}. The marked values are in both." },
 
     { heading: "When to use a set" },
     {
@@ -74,6 +76,24 @@ print(sorted(maths | art))`,
       ],
     },
 
+    "The same jobs have method names too. Some tools change the set itself.",
+    {
+      code: `a = {2, 4, 6, 8}
+b = {6, 8, 10}
+
+print(sorted(a.union(b)))
+print(sorted(a.intersection(b)))
+print(len(a))
+
+a.remove(4)
+a.pop()
+print(len(a))
+a.clear()
+print(a)`,
+      output: "[2, 4, 6, 8, 10]\n[6, 8]\n4\n2\nset()",
+    },
+    "`pop()` removes some item and gives it back. You cannot choose which one. To change a value in a set, remove the old one and add the new one.",
+
     { heading: "Common mistakes" },
     {
       list: [
@@ -83,6 +103,17 @@ print(sorted(maths | art))`,
       ],
     },
     { note: "To remove repeats but keep the first order of a list, use `list(dict.fromkeys(items))`." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Read eight numbers and print each different number once.",
+        "Can one set hold both `18` and `\"18\"`?",
+        "Start with an empty set, add `20`, `20.0` and `\"20\"`. What is `len()` now?",
+        "What is the type of `{}`?",
+        "Can a set hold a list, such as `{8, 7, [1, 2]}`? Try it and read the error.",
+      ],
+    },
   ],
   code: `numbers = [4, 1, 4, 2, 1, 4]
 unique = set(numbers)

@@ -9,6 +9,8 @@ const lesson = {
     "Linear search is the simplest search. It looks at the first item, then the second, then the third, and so on.",
     "It does not need sorted data. It works on anything you can read one item at a time, such as an array, a string or a linked list.",
 
+    { cells: [7, 10, 2, 9, 11], mark: [2], caption: "Searching for 2: check 7, then 10, then 2. Found at index 2." },
+
     { heading: "How it works" },
     {
       list: [
@@ -101,6 +103,16 @@ console.log(users.findIndex((user) => user.id === 5));`,
       ],
     },
     "If the target is in the list and every position is equally likely, you check about half of the items on average. Half of `n` is still `O(n)`.",
+
+    { heading: "Linear search or binary search?" },
+    {
+      table: [
+        ["Point", "Linear search", "Binary search"],
+        ["Data", "Sorted or unsorted", "Sorted only"],
+        ["Comparisons used", "Equal or not", "Smaller or bigger"],
+        ["Worst case", "`O(n)`", "`O(log n)`"],
+      ],
+    },
 
     { heading: "Common mistakes" },
     {

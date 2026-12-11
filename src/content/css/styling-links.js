@@ -54,6 +54,11 @@ const lesson = {
         "Putting important information in a hover style only. Touch screens have no real hover.",
         "Styling a link button with just `.button`. `a:visited` is stronger and changes its colour. Write `a.button`.",
     ] },
+    { heading: "Practice" },
+    { list: [
+        "Remove the underlines from the menu links of your page layout, and show an underline or a background on hover and focus instead.",
+        "Give links four different looks with `:link`, `:visited`, `:hover` and `:active`.",
+    ] },
     { note: "Use a link to go somewhere and a `button` to do something, even if they look the same." },
   ],
   code: `<style>

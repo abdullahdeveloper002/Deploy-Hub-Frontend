@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "array-methods",
   title: "Array methods",
-  minutes: 8,
+  minutes: 10,
   body: [
     { definition: "A method is a function that belongs to a value. Array methods are built-in tools for working with the items of an array." },
     "Array methods take a function and run it for each item. A function that you give to another function is called a callback.",
@@ -21,6 +21,8 @@ const lesson = {
         ["`result`", "What the method uses: a new value, or true or false"],
       ],
     },
+
+    { flow: ["[1, 2, 3, 4]", "filter: even", "[2, 4]", "map: times 10", "[20, 40]"], caption: "Methods can be chained, one after another" },
 
     { heading: "When to use each method" },
     {
@@ -62,6 +64,31 @@ console.log([...scores].sort((a, b) => b - a));`,
       output: "[1,10,5]\n[1,5,10]\n[10,5,1]",
     },
 
+    { heading: "Looping through an array" },
+    "`forEach` calls your function once for each item. The function receives the value, its index and the whole array. `map` and `filter` give the same three things.",
+    {
+      code: `const letters = ["a", "b", "c"];
+
+letters.forEach((value, index, array) => {
+  console.log(index, value, "of", array.length);
+});`,
+      output: "0 a of 3\n1 b of 3\n2 c of 3",
+    },
+    "`for...of` gives the values and `for...in` gives the keys, which are strings. `Array.from` builds a real array from something like a string or a Set.",
+    {
+      code: `const list = ["x", "y"];
+
+for (const value of list) console.log(value);
+for (const key in list) console.log(key, typeof key);
+
+console.log(Array.from("Sana"));`,
+      output: `x
+y
+0 string
+1 string
+["S","a","n","a"]`,
+    },
+
     { heading: "Method reference" },
     {
       table: [
@@ -77,6 +104,8 @@ console.log([...scores].sort((a, b) => b - a));`,
         ["`flat`", "A new array with inner arrays opened up", "No"],
         ["`sort`", "The same array, now in order", "Yes"],
         ["`toSorted`", "A sorted copy", "No"],
+        ["`reverse`", "The same array, back to front", "Yes"],
+        ["`Array.from`", "A new array from another value", "No"],
       ],
     },
 
@@ -87,6 +116,15 @@ console.log([...scores].sort((a, b) => b - a));`,
         "Expecting `forEach` to give back a new array. Use `map` for that.",
         "Calling `reduce` on an empty array without a starting value. This throws a `TypeError`.",
         "Sorting the original by accident. Copy first with `[...list]`.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "From an array of numbers, keep only those that can be divided by 10.",
+        "Make a new array with the square of every number.",
+        "Use `reduce` to find the factorial of `n` from the array `[1, 2, ..., n]`.",
+        "Hint: `Array.from({ length: n }, (_, i) => i + 1)` builds that array.",
       ],
     },
     { note: "In `reduce((total, item) => ..., 0)`, the `0` is the starting value of `total`. Whatever you return becomes `total` for the next item." },

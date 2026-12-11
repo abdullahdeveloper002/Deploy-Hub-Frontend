@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "string-formatting",
   title: "String formatting",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "String formatting means putting values inside text and choosing how they look." },
     "The easiest way is an f-string. Write `f` before the first quote, then put variables or calculations inside curly brackets.",
@@ -66,6 +66,24 @@ print(f"{0.256:.1%}")`,
       ],
     },
 
+    { heading: "The format() method" },
+    "Before f-strings, people used `format()`, and you will still see it. Each `{ }` is filled by one argument.",
+    { syntax: "\"text {} and {}\".format(first, second)" },
+    {
+      table: [
+        ["Part", "What it means"],
+        ["`{}`", "Filled with the arguments in order"],
+        ["`{0}`, `{1}`", "Filled with the argument at that position"],
+        ["`{name}`", "Filled with the argument called `name`"],
+      ],
+    },
+    {
+      code: `print("{} is a good {}".format("Abdullah", "student"))
+print("{1} is a good {0}".format("Abdullah", "student"))
+print("{who} scored {mark}".format(who="Sara", mark=91))`,
+      output: "Abdullah is a good student\nstudent is a good Abdullah\nSara scored 91",
+    },
+
     { heading: "Common mistakes" },
     {
       list: [
@@ -75,6 +93,11 @@ print(f"{0.256:.1%}")`,
       ],
     },
     { note: "To print a real curly bracket inside an f-string, write it twice: `{{` or `}}`." },
+
+    { heading: "Practice" },
+    {
+      list: ["Read a student's name, marks and phone number, then print them in one sentence with `format()`."],
+    },
   ],
   code: `item = "notebook"
 price = 2.5

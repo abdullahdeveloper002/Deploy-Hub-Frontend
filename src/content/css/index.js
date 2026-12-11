@@ -29,6 +29,8 @@ import stylingLinksLesson from "@/content/css/styling-links";
 import listsAndTablesLesson from "@/content/css/lists-and-tables";
 import dropdownsLesson from "@/content/css/dropdowns";
 import tooltipsLesson from "@/content/css/tooltips";
+import domIdClassLesson from "@/content/css/dom-id-class";
+import projectShopLesson from "@/content/css/project-shop";
 
 // The CSS course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -40,27 +42,39 @@ const course = {
   sections: [
     {
       title: "Basics",
-      lessons: [introductionLesson, addingCssLesson, selectorsLesson, combinatorsLesson, specificityLesson, colorsAndTextLesson, unitsLesson],
+      lessons: [introductionLesson, domIdClassLesson, addingCssLesson, selectorsLesson, combinatorsLesson, specificityLesson],
+    },
+    {
+      title: "Colours and backgrounds",
+      lessons: [colorsAndTextLesson, backgroundsLesson, opacityLesson],
     },
     {
       title: "Boxes",
-      lessons: [boxModelLesson, bordersShadowsLesson, backgroundsLesson, opacityLesson, sizingLesson, overflowLesson],
+      lessons: [boxModelLesson, bordersShadowsLesson],
+    },
+    {
+      title: "Display and fonts",
+      lessons: [displayLesson, fontsLesson],
+    },
+    {
+      title: "Size, position and lists",
+      lessons: [unitsLesson, sizingLesson, overflowLesson, positionLesson, listsAndTablesLesson],
     },
     {
       title: "Layout",
-      lessons: [displayLesson, positionLesson, floatLesson, flexboxLesson, gridLesson, responsiveLesson],
+      lessons: [floatLesson, flexboxLesson, gridLesson, responsiveLesson],
     },
     {
-      title: "Text and states",
-      lessons: [fontsLesson, pseudoClassesLesson, pseudoElementsLesson, buttonsFormsLesson],
+      title: "Motion",
+      lessons: [transformsLesson, transitionsLesson, animationsLesson],
     },
     {
-      title: "Links, lists and menus",
-      lessons: [stylingLinksLesson, listsAndTablesLesson, dropdownsLesson, tooltipsLesson],
+      title: "More styling",
+      lessons: [pseudoClassesLesson, pseudoElementsLesson, stylingLinksLesson, buttonsFormsLesson, dropdownsLesson, tooltipsLesson, variablesLesson],
     },
     {
-      title: "Motion and variables",
-      lessons: [transitionsLesson, transformsLesson, animationsLesson, variablesLesson],
+      title: "Projects",
+      lessons: [projectShopLesson],
     },
   ],
 };

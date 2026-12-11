@@ -10,6 +10,16 @@ const lesson = {
     "Breadth-first search finds the path with the fewest edges. That is not enough when the edges have different weights.",
     "Dijkstra's algorithm is greedy. It always works next on the closest node that is not finished yet. Because no weight is negative, no later route can make that distance smaller.",
 
+    {
+      graph: {
+        nodes: { A: [0, 1], B: [2, 0], C: [2, 2], D: [4, 1] },
+        edges: [["A", "B", 4], ["A", "C", 1], ["C", "B", 2], ["B", "D", 1], ["C", "D", 5]],
+        directed: true,
+        mark: ["A"],
+      },
+      caption: "From A, the shortest way to D is A, C, B, D, with a total of 4.",
+    },
+
     { heading: "How it works" },
     {
       list: [

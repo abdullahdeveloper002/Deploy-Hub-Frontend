@@ -3,11 +3,14 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "operators",
   title: "Operators",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "An operator is a symbol that does something with one or more values. The values it works on are called operands." },
     "Operators work with values: `+ - * / %` for maths and `**` for powers.",
     "Compare with `===` (same value and type) and `!==`. Combine conditions with `&&` (and), `||` (or) and `!` (not).",
+
+    "Any piece of code that produces a value is called an expression. `77`, `\"Sam\"` and `7 + 8` are all expressions. In `7 + 8`, the `+` is the operator, `7` and `8` are the operands and `15` is the result.",
+    { tree: ["+", "2", ["*", "3", "4"]], caption: "2 + 3 * 4: the lower part is worked out first, so the answer is 14" },
 
     { heading: "Syntax" },
     { syntax: "left operator right\n!value\nname += value;\nname++;" },
@@ -74,6 +77,32 @@ console.log(volume || 50);`,
         ["`??`", "Fallback for `null` or `undefined`", "`null ?? 2` is `2`"],
         ["`? :`", "Choose between two values", "`ok ? \"yes\" : \"no\"`"],
       ],
+    },
+
+    { heading: "Assignment operators" },
+    {
+      table: [
+        ["Short form", "Means"],
+        ["`x = y`", "Put the value of y into x"],
+        ["`x += y`", "`x = x + y`"],
+        ["`x -= y`", "`x = x - y`"],
+        ["`x *= y`", "`x = x * y`"],
+        ["`x /= y`", "`x = x / y`"],
+        ["`x %= y`", "`x = x % y`"],
+        ["`x **= y`", "`x = x ** y`"],
+      ],
+    },
+
+    { heading: "Type and bitwise operators" },
+    "`typeof` and `instanceof` are type operators: they ask what kind of value you have. Bitwise operators work on the single bits (0s and 1s) of whole numbers. You will rarely need them as a beginner.",
+    {
+      code: `console.log(typeof 7, [] instanceof Array);
+
+console.log(5 & 3);  // and:  101 & 011 = 001
+console.log(5 | 3);  // or:   101 | 011 = 111
+console.log(5 ^ 3);  // xor:  101 ^ 011 = 110
+console.log(5 << 1); // shift left: 1010`,
+      output: "number true\n1\n7\n6\n10",
     },
 
     { heading: "Common mistakes" },

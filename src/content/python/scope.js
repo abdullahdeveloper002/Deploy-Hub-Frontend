@@ -92,6 +92,8 @@ print(counter())`,
       ],
     },
 
+    { layers: ["Built-in: print, len", "Global: the whole file", "Enclosing: outer function", "Local: this function"], caption: "Python looks from the inside box outwards" },
+
     { heading: "Common mistakes" },
     {
       list: [

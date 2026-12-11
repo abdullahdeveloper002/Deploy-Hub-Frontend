@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "loops",
   title: "Loops",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "A loop is code that runs again and again, as long as a condition is true or once for each item in a list." },
     "A loop repeats code. A `for` loop has a start, a condition and a step. `for...of` walks through a list.",
@@ -20,6 +20,8 @@ const lesson = {
         ["`item`", "The current value from the list"],
       ],
     },
+
+    { flow: ["let i = 1", "Is i <= 4?", "Run the body", "i++, then test again"], caption: "A for loop ends when the test is false" },
 
     { heading: "When to use loops" },
     {
@@ -60,6 +62,36 @@ do {
       output: "n is 10",
     },
 
+    "`for...in` gives the keys of an object, one at a time.",
+    {
+      code: `const marks = { Ali: 98, Sara: 70, Omar: 75 };
+
+for (const name in marks) {
+  console.log(name + ": " + marks[name]);
+}`,
+      output: "Ali: 98\nSara: 70\nOmar: 75",
+    },
+    "`for...of` gives the values of something that can be walked through in order, such as a string or an array.",
+    {
+      code: `for (const letter of "web") {
+  console.log(letter);
+}`,
+      output: "w\ne\nb",
+    },
+    "A `while` loop is useful when you do not know how many tries you will need.",
+    {
+      code: `const guesses = [3, 9, 7];
+const secret = 7;
+let i = 0;
+
+while (guesses[i] !== secret) {
+  console.log(guesses[i] + ": try again");
+  i++;
+}
+console.log("Correct!");`,
+      output: "3: try again\n9: try again\nCorrect!",
+    },
+
     { heading: "Loop reference" },
     {
       table: [
@@ -80,6 +112,15 @@ do {
         "Using `i <= list.length`. The last index is `length - 1`, so use `<`.",
         "Forgetting to change the variable in a `while` loop, so it never ends.",
         "Using `for...in` on an array. It gives the index as text, not the value.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Print the marks in `const marks = { ali: 98, sara: 70, omar: 75 };` with a `for` loop. Hint: `Object.keys`.",
+        "Do the same with a `for...in` loop.",
+        "Keep printing `try again` until the right number is entered. On a web page you can ask with `prompt`.",
+        "Write one small example of your own for `for`, `for...of`, `while` and `do...while`.",
       ],
     },
     { note: "Make sure the condition eventually becomes false. An endless loop is stopped here after a few seconds." },

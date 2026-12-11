@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "strings",
   title: "Strings",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "A string is a value that holds text: letters, digits, spaces and symbols in order." },
     "A string is text. Put it in quotes, or use backticks to insert values with `${...}`.",
@@ -21,6 +21,8 @@ const lesson = {
         ["`.method()`", "An action you can run on the string"],
       ],
     },
+
+    { cells: ["S", "c", "r", "i", "p", "t"], mark: [1, 2, 3], caption: "Indexes start at 0. slice(1, 4) takes the marked letters: cri" },
 
     { heading: "When to use strings" },
     {
@@ -59,6 +61,41 @@ console.log(parts.join("/"));`,
       output: `["2026","03","15"]\n2026/03/15`,
     },
 
+    "Strings cannot be changed in place. `concat` and `replace` give you a new string, and writing to one position does nothing. (In strict code, such as a module or a class, it throws an error.)",
+    {
+      code: `const first = "Muhammad";
+const full = first.concat(" ", "Abdullah");
+console.log(full);
+console.log(full.replace("Abdullah", "A."));
+console.log(full);
+
+let word = "cat";
+word[0] = "b";
+console.log(word);`,
+      output: "Muhammad Abdullah\nMuhammad A.\nMuhammad Abdullah\ncat",
+    },
+
+    { heading: "Escape characters" },
+    "A backslash gives the next character a special meaning. Use it to put a quote inside the same kind of quotes, or to start a new line.",
+    {
+      code: `console.log('It\\'s here');
+console.log("She said \\"hi\\"");
+console.log("Line one\\nLine two");
+console.log("ab\\"".length);`,
+      output: "It's here\nShe said \"hi\"\nLine one\nLine two\n3",
+    },
+    {
+      table: [
+        ["You write", "You get"],
+        ["`\\'`", "A single quote"],
+        ["`\\\"`", "A double quote"],
+        ["`\\n`", "A new line"],
+        ["`\\t`", "A tab"],
+        ["`\\r`", "A carriage return (back to the start of the line)"],
+        ["`\\\\`", "One backslash"],
+      ],
+    },
+
     { heading: "String properties and methods" },
     {
       table: [
@@ -84,6 +121,16 @@ console.log(parts.join("/"));`,
         "Using `${...}` inside normal quotes. It is printed as it is.",
         "Expecting `name.toUpperCase()` to change `name`. Save the result: `name = name.toUpperCase()`.",
         "Comparing text with different capital letters. `\"Yes\"` and `\"yes\"` are not equal.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "What does `console.log(\"sun\\\"\".length)` print? Decide first, then run it.",
+        "Try `includes`, `startsWith` and `endsWith` on a sentence.",
+        "Turn a given string into small letters.",
+        "Get only the number out of `\"The ticket costs Rs 750\"`.",
+        "Try to change the 4th character of a string. Did it work? Why not?",
       ],
     },
     { note: "To put a quote inside a string, use the other kind of quote, as in `\"It's fine\"`, or put a backslash before it." },

@@ -1,6 +1,8 @@
 import { Lightbulb } from "lucide-react";
 import CodeBlock from "@/modules/learn/components/CodeBlock";
+import Diagram from "@/modules/learn/components/Diagram";
 import Rich from "@/modules/learn/components/Rich";
+import { DIAGRAM_KINDS } from "@/modules/learn/lib/diagram";
 
 // The text of a lesson (the block kinds are described in content/index.js).
 export default function LessonBody({ courseId, blocks }) {
@@ -34,6 +36,9 @@ export default function LessonBody({ courseId, blocks }) {
           }
           if (block.syntax || block.code) {
             return <CodeBlock key={i} courseId={courseId} code={block.syntax ?? block.code} output={block.output} />;
+          }
+          if (DIAGRAM_KINDS.some((kind) => block[kind])) {
+            return <Diagram key={i} block={block} />;
           }
           if (block.list) {
             return (

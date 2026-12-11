@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "loops",
   title: "Loops",
-  minutes: 8,
+  minutes: 12,
   body: [
     { definition: "A loop runs the same lines again and again, so you write them only once." },
     "Python has two loops. A `for` loop goes through items one by one. A `while` loop keeps going as long as a condition is true.",
@@ -19,6 +19,8 @@ const lesson = {
         ["`block`", "The indented lines that repeat"],
       ],
     },
+
+    { flow: ["Is i < 5?", "Run the block", "Change i", "Check again"], caption: "A while loop ends when the answer is no" },
 
     { heading: "When to use each loop" },
     {
@@ -66,6 +68,43 @@ for position, fruit in enumerate(fruits, start=1):
       output: "1\n2\n4\n5",
     },
 
+    { heading: "A while loop over a list" },
+    {
+      code: `colours = ["red", "green", "blue"]
+i = 0
+
+while i < len(colours):
+    print(colours[i])
+    i += 1`,
+      output: "red\ngreen\nblue",
+    },
+
+    { heading: "else on a loop" },
+    "A loop may have an `else` part. It runs when the loop has finished normally. It is skipped when `break` stops the loop.",
+    {
+      code: `for item in [1, 7, 8]:
+    print(item)
+else:
+    print("Done")
+
+for item in [1, 7, 8]:
+    if item == 7:
+        break
+else:
+    print("This line is skipped")`,
+      output: "1\n7\n8\nDone",
+    },
+
+    { heading: "The pass statement" },
+    "`pass` means do nothing. Python needs at least one line inside a block, so use `pass` while the code is not written yet.",
+    {
+      code: `for item in [1, 7, 8]:
+    pass
+
+print("The loop did nothing")`,
+      output: "The loop did nothing",
+    },
+
     { heading: "Loop tools" },
     {
       table: [
@@ -89,6 +128,22 @@ for position, fruit in enumerate(fruits, start=1):
       ],
     },
     { note: "If you only need to repeat something and do not use the number, name it `_`, as in `for _ in range(3):`." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Print 1 to 50 with a `while` loop.",
+        "Print the multiplication table of a number with a `for` loop, then with a `while` loop.",
+        "Print the same table in reverse order.",
+        "From `[\"Ali\", \"Sara\", \"Salman\", \"Hina\"]`, greet each name that starts with `S`.",
+        "Check whether a number is prime.",
+        "Add the first `n` natural numbers with a `while` loop.",
+        "Work out the factorial of a number with a `for` loop.",
+        "Use `enumerate()` to print the third, fifth and seventh items of a list.",
+        "Print the three star patterns below for `n = 3`.",
+      ],
+    },
+    { syntax: "  *\n ***\n*****\n\n*\n**\n***\n\n***\n* *\n***" },
   ],
   code: `# The 3 times table.
 for number in range(1, 6):

@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "tuples",
   title: "Tuples",
-  minutes: 6,
+  minutes: 7,
   body: [
     { definition: "A tuple holds several values in order, like a list, but it cannot be changed after it is made." },
     "Use a tuple for values that belong together, such as a point on a map or a date made of day, month and year.",
@@ -84,6 +84,28 @@ print(others)`,
       ],
     },
 
+    {
+      code: `empty = ()
+one = (5,)
+a = (4, 1, 4, 2)
+
+print(empty, one)
+print(type((5)))
+print(a.count(4))
+print(a.index(4))`,
+      output: "() (5,)\n<class 'int'>\n2\n0",
+    },
+    "Trying to change an item shows that a tuple is immutable.",
+    {
+      code: `point = (3, 7)
+
+try:
+    point[0] = 10
+except TypeError:
+    print("A tuple cannot be changed.")`,
+      output: "A tuple cannot be changed.",
+    },
+
     { heading: "Common mistakes" },
     {
       list: [
@@ -93,6 +115,14 @@ print(others)`,
       ],
     },
     { note: "If you find that you need to change a tuple, you probably wanted a list. `list(t)` makes one from it." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Check for yourself that a tuple cannot be changed.",
+        "Count the zeros in `(0, 5, 0, 3, 0, 1)`.",
+      ],
+    },
   ],
   code: `book = ("The Quiet River", 2019, 240)
 title, year, pages = book

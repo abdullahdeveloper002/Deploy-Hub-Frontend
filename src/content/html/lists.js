@@ -56,6 +56,7 @@ const lesson = {
   <li>Bread</li>
 </ul>`,
     },
+    { tree: ["ul", ["li", ["ul", "li", "li"]], "li"], caption: "The inner list lives inside the first item." },
     "A description list pairs a term in `<dt>` with its description in `<dd>`. The description is shown indented.",
     {
       code: `<dl>

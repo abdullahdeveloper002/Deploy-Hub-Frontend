@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "variables",
   title: "Variables",
-  minutes: 7,
+  minutes: 8,
   body: [
     { definition: "A variable is a name that refers to a value, so you can use the value again later." },
     "In Python you create a variable by giving it a value. There is no special keyword. The same name can get a new value at any time.",
@@ -19,6 +19,8 @@ const lesson = {
         ["`first, second`", "Two names that get two values in one line"],
       ],
     },
+
+    { graph: { nodes: { age: [0, 0], "21": [2, 0], name: [0, 1], '"Abdullah"': [2, 1], price: [0, 2], "71.5": [2, 2] }, edges: [["age", "21"], ["name", '"Abdullah"'], ["price", "71.5"]], directed: true }, caption: "A variable is a name that points to a value." },
 
     { heading: "When to use variables" },
     {
@@ -73,6 +75,24 @@ print(left, right)`,
         "Write long names in snake case, like `first_name`.",
         "Capital names such as `MAX_SIZE` mean: please do not change this. Python does not enforce it.",
       ],
+    },
+
+    { heading: "Keywords and identifiers" },
+    {
+      table: [
+        ["Word", "Meaning", "Examples"],
+        ["Variable", "A name that holds on to a value", "`age = 21`"],
+        ["Keyword", "A word Python keeps for itself", "`if`, `for`, `class`, `True`"],
+        ["Identifier", "A name you choose for a variable, function or class", "`total`, `greet`, `Student`"],
+      ],
+    },
+    "`one8`, `seven_` and `_seven` are allowed names. `8one` and `my name` are not: a name cannot start with a digit or contain a space.",
+    {
+      code: `import keyword
+
+print(keyword.iskeyword("for"))
+print(keyword.iskeyword("price"))`,
+      output: "True\nFalse",
     },
 
     { heading: "Common mistakes" },

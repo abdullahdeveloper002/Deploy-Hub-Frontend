@@ -10,6 +10,8 @@ const lesson = {
     "The DOM is the page as JavaScript sees it: a tree of elements you can read and change.",
     "The browser builds this tree from your HTML. The `document` object is the starting point.",
 
+    { tree: ["document", ["html", ["head", "title"], ["body", "h1", "p"]]], mark: ["document"], caption: "The page as a tree of objects" },
+
     { heading: "Syntax" },
     { syntax: "const element = document.querySelector(\"selector\");\n\nelement.textContent = \"new text\";\nelement.classList.add(\"name\");\nelement.addEventListener(\"click\", handler);" },
     {

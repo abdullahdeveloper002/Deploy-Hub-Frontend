@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "attributes",
   title: "Attributes",
-  minutes: 6,
+  minutes: 7,
   body: [
     { definition: "An attribute is extra information about an element, written inside its opening tag." },
     "Most attributes are written as `name=\"value\"`. The name says what you are setting, and the value says what to set it to. One element can have several attributes, separated by spaces.",
@@ -20,6 +20,10 @@ const lesson = {
         ["`booleanname`", "A switch such as `disabled` or `required`. Its presence turns it on"],
       ],
     },
+
+    { cells: ["<a", "href", "=", "\"a.html\"", ">"], mark: [1, 3], under: ["tag", "name", "", "value", ""], caption: "An opening tag with one attribute." },
+    "You can write the value in double quotes or in single quotes. Double quotes are the most common. Single quotes help when the value itself has double quotes in it.",
+    { code: `<p title='The "best" cake'>Hover over me</p>` },
 
     { heading: "When to use attributes" },
     {

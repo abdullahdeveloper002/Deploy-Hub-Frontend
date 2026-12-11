@@ -3,10 +3,23 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "introduction",
   title: "Introduction to Python",
-  minutes: 6,
+  minutes: 8,
   body: [
     { definition: "Python is a programming language. You write instructions as text, and the computer carries them out one after another." },
     "Python is popular with beginners because its code is short and easy to read. People use it for websites, data work, science, automation and AI.",
+
+    { heading: "What is programming?" },
+    "People talk to each other in a language such as Urdu or English. To tell a computer what to do, we use a programming language. Programming means writing those instructions.",
+    { flow: ["You write code", "Python reads it", "Computer does it"], caption: "From your text to action" },
+    {
+      table: [
+        ["Feature", "What it means for you"],
+        ["Easy to read", "It looks close to plain English, so you build things sooner"],
+        ["Free and open source", "Anyone can use it and see how it is made"],
+        ["High level", "You do not manage the memory or the processor yourself"],
+        ["Portable", "The same code works on Windows, macOS and Linux"],
+      ],
+    },
 
     { heading: "Syntax" },
     "The first tool you need is `print()`. It shows a value on the screen.",

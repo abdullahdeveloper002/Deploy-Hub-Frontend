@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "sizing",
   title: "Width, height and overflow",
-  minutes: 6,
+  minutes: 7,
   body: [
     { definition: "Sizing sets how wide and tall a box is, and overflow decides what happens to content that does not fit." },
     "`width` and `height` set a box's size. `max-width` and `min-height` set limits that adapt better.",
@@ -35,6 +35,8 @@ const lesson = {
     "A long line stays on one line, and its end is replaced by three dots. All three declarations are needed.",
     { code: ".title {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}" },
 
+    "`min-height` is used when the content is shorter than that height. When there is more content, the box grows. `min-width`, `max-width` and `max-height` are limits in the same way.",
+    { code: ".card {\n  min-height: 200px;\n}" },
     { heading: "Properties and values" },
     { table: [
         ["Property", "Common values", "What it does"],

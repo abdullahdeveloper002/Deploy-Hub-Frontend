@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "colors-and-text",
   title: "Colours and text",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "CSS colour and text properties set the colour of things and how text is sized, spaced and lined up." },
     "Colours can be names (`tomato`), hex codes (`#c2410c`) or functions such as `rgb()` and `hsl()`.",
@@ -19,6 +19,8 @@ const lesson = {
         ["`alignment`", "`left`, `center`, `right` or `justify`"],
     ] },
 
+    "`color` sets the colour of the text inside an element. `background-color` sets the colour behind it. Both accept every kind of colour value.",
+    { code: "p {\n  color: red;\n}\n\n.brown {\n  background-color: brown;\n  color: white;\n}" },
     { heading: "Ways to write a colour" },
     { table: [
         ["Form", "Example", "How it works"],
@@ -30,6 +32,8 @@ const lesson = {
         ["HSL", "`hsl(25 10% 35%)`", "Hue (0 to 360), saturation and lightness"],
     ] },
     "You can also write `rgb()` and `hsl()` with commas, as in `hsl(25, 10%, 35%)`.",
+    "You may also see `rgba()` and `hsla()`. The `a` stands for alpha, which means how solid the colour is: `0` is invisible and `1` is solid. Today `rgb()` and `hsl()` accept the alpha value too, so `rgba(0, 0, 0, 0.5)` and `rgb(0 0 0 / 0.5)` are the same colour.",
+    { cells: ["#", "ff", "71", "80"], under: ["", "red", "green", "blue"], caption: "The hex code #ff7180 has two characters for each of red, green and blue." },
 
     { heading: "Examples" },
     "A centred, dark orange heading.",
@@ -39,6 +43,10 @@ const lesson = {
     "A link with no underline, which gets one when the mouse is over it.",
     { code: "a { text-decoration: none; }\na:hover { text-decoration: underline; }" },
 
+    "`text-decoration` draws a line over, under or through the text, and `none` removes it. `text-transform` changes the letter case without changing the HTML.",
+    { code: ".old-price { text-decoration: line-through; }\n.top      { text-decoration: overline; }\np.shout   { text-transform: uppercase; }\np.quiet   { text-transform: lowercase; }" },
+    "`line-height` sets the height of each line of text. A value below `1` squeezes the lines until they overlap. Around `1.5` is comfortable to read.",
+    { code: ".tight { line-height: 0.7; }\n.easy  { line-height: 1.5; }" },
     { heading: "Text properties" },
     { table: [
         ["Property", "What it does", "Common values"],
@@ -58,6 +66,12 @@ const lesson = {
         "Forgetting the `#` in a hex code.",
         "Using pale text on a pale background. Normal text should have a contrast of at least 4.5 to 1.",
         "Putting `text-align` on a `span` to centre it. Set it on the block that contains the text.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make a dark blue navigation bar (`darkblue`) with light coloured items.",
+        "Change the background of the main container of your page to dark red (`darkred`) and pick a text colour you can still read.",
+        "Write the same orange as a name, a hex code, `rgb()` and `hsl()`.",
     ] },
     { note: "Size text in `rem` so it follows the reader's own font-size setting. `1rem` is usually 16px." },
   ],

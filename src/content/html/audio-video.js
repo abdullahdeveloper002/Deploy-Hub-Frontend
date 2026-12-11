@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "audio-video",
   title: "Audio and video",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "The `<audio>` element plays sound and the `<video>` element plays video, right inside the page." },
     "Both work without extra tools. Add `controls` so the visitor gets buttons to play, pause and change the volume.",
@@ -26,6 +26,8 @@ const lesson = {
         ["The text inside", "A message for very old browsers"],
       ],
     },
+
+    { flow: ["Browser reads video", "Checks each source", "Plays the first it can"], caption: "How the browser picks a file." },
 
     { heading: "When to use audio and video" },
     {
@@ -54,6 +56,15 @@ const lesson = {
 </video>`,
     },
 
+    "`width` sets how wide the player is, and the height follows the shape of the video. This one starts by itself without sound and repeats.",
+    { code: `<video src="waves.mp4" width="320" autoplay muted loop></video>` },
+    "A YouTube video is not added with `<video>`. Use an `<iframe>`: press Share under the video, choose Embed and copy the code. It looks like this, with the video's own ID at the end of the address.",
+    {
+      code: `<iframe width="320" height="180"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="Name of the video" allowfullscreen></iframe>`,
+    },
+
     { heading: "Media attributes" },
     {
       table: [
@@ -76,6 +87,13 @@ const lesson = {
         "Using `autoplay` with sound. Browsers usually block it, and visitors dislike it.",
         "A wrong file path or `type`. The player appears but cannot play.",
         "Adding very large files. They are slow and use up mobile data.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a page with your own video on it, using `controls` and `width`.",
+        "Replace that video with a YouTube video in an `<iframe>`.",
       ],
     },
     { note: "Add captions to videos with speech. They help deaf visitors and people who watch with the sound off." },

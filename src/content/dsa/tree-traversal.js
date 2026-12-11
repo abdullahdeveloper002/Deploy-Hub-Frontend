@@ -19,6 +19,11 @@ const lesson = {
     },
     "In a binary search tree, in-order gives the values sorted.",
 
+    {
+      tree: [8, [3, 1, 6], 10],
+      caption: "Pre-order: 8 3 1 6 10. In-order: 1 3 6 8 10. Post-order: 1 6 3 10 8. Level order: 8 3 10 1 6.",
+    },
+
     { heading: "How it works" },
     {
       list: [

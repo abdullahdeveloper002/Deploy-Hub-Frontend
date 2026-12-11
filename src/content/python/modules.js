@@ -3,10 +3,11 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "modules",
   title: "Modules",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "A module is a file of Python code that you can load and use in another program." },
     "Python comes with many ready-made modules, called the standard library. You can also write your own: every `.py` file is a module.",
+    "Some examples here use lists, loops and functions, which are explained later. For now, look at the `import` lines.",
 
     { heading: "Syntax" },
     { syntax: "import module\nimport module as short_name\nfrom module import name" },
@@ -18,6 +19,19 @@ const lesson = {
         ["`from module import name`", "Loads one tool, so you can use `name` directly"],
       ],
     },
+
+    { heading: "Built-in and external modules" },
+    "Some modules come with Python. Others are written by other people, and you install them before you import them.",
+    { tree: ["Modules", ["Built-in", "math", "os"], ["External", "flask", "numpy"]], caption: "Two kinds of module" },
+    {
+      table: [
+        ["Kind", "How you get it", "Examples"],
+        ["Built-in", "Already installed with Python", "`os`, `math`, `random`, `abc`"],
+        ["External", "Install it with `pip`", "`flask`, `requests`, `numpy`, `tensorflow`"],
+      ],
+    },
+    "`pip` is Python's package manager: it downloads and installs modules. Type these in a terminal, not in Python.",
+    { syntax: "pip install flask\npip list\npip uninstall flask" },
 
     { heading: "When to use modules" },
     {
@@ -55,6 +69,22 @@ print(letters["a"])
 print(letters.most_common(1))`,
       output: "3\n[('a', 3)]",
     },
+
+    "The `os` module talks to the operating system. `os.listdir()` gives the names inside a folder. This example makes a small folder first, so you know what is in it.",
+    {
+      code: `import os
+
+os.makedirs("demo_folder", exist_ok=True)
+for name in ["notes.txt", "marks.txt"]:
+    with open(os.path.join("demo_folder", name), "w") as file:
+        file.write("hello")
+
+# List what is inside the folder.
+for item in sorted(os.listdir("demo_folder")):
+    print(item)`,
+      output: "marks.txt\nnotes.txt",
+    },
+    "On your own computer, `os.listdir(\".\")` lists the folder you are working in.",
 
     { heading: "Your own module" },
     "Suppose a file called `tools.py` holds a function `shout()`. A second file in the same folder can use it. This needs two files, so try it on your own computer.",
@@ -97,6 +127,15 @@ if __name__ == "__main__":
       ],
     },
     { note: "Extra packages made by other people are installed with a tool called `pip`. The playground here uses the standard library only." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Install an external module with `pip` and use it for something you like.",
+        "Write a program that prints the contents of a folder with the `os` module.",
+        "Add comments to that program that say what each part does.",
+      ],
+    },
   ],
   code: `import math
 import random

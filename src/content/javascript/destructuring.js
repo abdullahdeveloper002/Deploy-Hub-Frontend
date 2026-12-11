@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "destructuring",
   title: "Destructuring and spread",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "Destructuring is a short way to take values out of an array or object and put them into variables. The `...` syntax can copy values out of one array or object into another, or collect the rest of them." },
     "Destructuring takes values out of arrays and objects into variables.",
@@ -22,6 +22,8 @@ const lesson = {
         ["`...array` on the right", "Spreads the items into the new array"],
       ],
     },
+
+    { cells: [10, 80, 7, 11], under: ["skip", "x", "rest", "rest"], mark: [1], caption: "const [, x, ...rest] = [10, 80, 7, 11]" },
 
     { heading: "When to use destructuring and spread" },
     {
@@ -63,6 +65,24 @@ console.log(a, b);`,
       output: `{"theme":"light","size":18}\n2 1`,
     },
 
+    "Spread can also fill the arguments of a call, copy an array into an object (the indexes become keys) and split a string into letters. When a variable and a key have the same name, `{ a, b }` is enough.",
+    {
+      code: `const sum = (x, y, z) => x + y + z;
+const numbers = [1, 2, 7];
+console.log(sum(...numbers));
+
+console.log({ ...[1, 7, 11] });
+console.log([..."hi"]);
+
+const a = "yes";
+const b = "no";
+console.log({ a, b });`,
+      output: `10
+{"0":1,"1":7,"2":11}
+["h","i"]
+{"a":"yes","b":"no"}`,
+    },
+
     { heading: "Pattern reference" },
     {
       table: [
@@ -84,6 +104,13 @@ console.log(a, b);`,
         "Using names that are not keys. `const { username } = { name: \"Al\" }` gives `undefined`.",
         "Destructuring `null` or `undefined`. This throws a `TypeError`.",
         "Thinking spread makes a deep copy. Objects inside the copy are still shared with the original.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Find the average of the numbers in an array. Pass them to a function with spread syntax.",
+        "Destructure a list so that you skip the first item, name the second and collect the rest.",
       ],
     },
     { note: "A fallback is used only for `undefined`. If the value is `null`, you get `null`." },

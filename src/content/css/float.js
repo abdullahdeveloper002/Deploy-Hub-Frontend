@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "float",
   title: "Float",
-  minutes: 6,
+  minutes: 7,
   body: [
     { definition: "The `float` property moves an element to the left or right side of its container, so that the text after it flows around it." },
     "Think of a picture in a newspaper, with the words running beside it and then under it. That is the job of `float`. Older websites also used it to build columns, but today Flexbox and Grid do that much better.",
@@ -55,6 +55,12 @@ const lesson = {
         "Forgetting `clear`, so a footer or the next section moves up beside the float.",
         "Floating a Flexbox or Grid item. `float` has no effect there.",
         "Keeping a wide float on a small screen, which leaves a very thin column of text.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Build a layout of your choice with `float`, for example a picture beside text, or a sidebar beside content.",
+        "Add a footer and use `clear: both` so that it stays below the floated boxes.",
+        "Keep this layout. In the Flexbox lesson you will build it again.",
     ] },
     { note: "On narrow screens, turn the float off inside a media query with `float: none`, so the picture gets its own line." },
   ],

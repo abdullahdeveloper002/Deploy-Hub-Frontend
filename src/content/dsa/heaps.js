@@ -10,6 +10,9 @@ const lesson = {
     "Adding an item and removing the first item cost `O(log n)`. Heaps are used for priority queues, where the most important item leaves first.",
     "A heap is not fully sorted. Only each parent and its children are in order. JavaScript has no built-in heap, so you write one.",
 
+    { tree: [1, [4, 9, 8], 7], mark: ["1"], caption: "A min-heap: every parent is no larger than its children." },
+    { cells: [1, 4, 7, 9, 8], mark: [0], caption: "The same heap stored in an array, read level by level." },
+
     { heading: "How it works" },
     {
       list: [

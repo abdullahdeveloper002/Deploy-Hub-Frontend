@@ -20,6 +20,8 @@ const lesson = {
       ],
     },
 
+    { cells: [1, 7, 12, 11, 22], mark: [2, 3, 4], caption: "[n for n in numbers if n > 8] keeps the marked items" },
+
     { heading: "When to use a comprehension" },
     {
       list: [
@@ -82,6 +84,14 @@ print(lengths)`,
       ],
     },
     { note: "Use a comprehension to build something. If you only want to do an action, such as printing, use a `for` loop." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Use a list comprehension to build the multiplication table of a number that the user enters.",
+        "Save that table in a file called `Tables.txt`.",
+      ],
+    },
   ],
   code: `prices = [12, 5, 30, 8]
 

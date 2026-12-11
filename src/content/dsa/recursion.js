@@ -22,6 +22,8 @@ const lesson = {
       ],
     },
 
+    { cells: ["f(3)", "f(2)", "f(1)"], under: ["waits", "waits", "top"], mark: [2], caption: "The call stack at the deepest point of `factorial(3)`." },
+
     { heading: "Syntax" },
     { syntax: `function solve(problem) {
   if (isSmall(problem)) {

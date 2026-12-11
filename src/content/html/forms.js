@@ -3,12 +3,14 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "forms",
   title: "Forms",
-  minutes: 8,
+  minutes: 10,
   body: [
     { definition: "A form is a part of a page where visitors type or choose information and send it." },
     "Forms collect information, such as a sign-up or a search. The fields go inside a `<form>` element. An `<input>` is a field, and its `type` changes how it behaves: `text`, `email`, `password`, `number` and more.",
     "Give every field a `<label>`. Matching the label's `for` with the input's `id` lets people click the label to focus the field. Screen readers also read the label out.",
     "A field also needs a `name` if its value should be sent. The name travels with the value, so the server knows which is which.",
+
+    { flow: ["Visitor fills in", "Presses Send", "Data goes to server", "Server answers"], caption: "The life of a form." },
 
     { heading: "Syntax" },
     {
@@ -68,6 +70,8 @@ const lesson = {
   <option value="lima">Lima</option>
 </select>`,
     },
+    "`rows` and `cols` set the starting size of a `<textarea>`: the number of lines, and about how many letters wide.",
+    { code: `<textarea rows="3" cols="30"></textarea>` },
     "`<fieldset>` groups related fields and `<legend>` gives the group a title. The browser draws a box around them.",
     {
       code: `<fieldset>
@@ -101,6 +105,13 @@ const lesson = {
         "Using a `placeholder` instead of a label. It disappears when you start typing.",
         "Forgetting that a `<button>` in a form sends it. For other jobs, write `type=\"button\"`.",
         "Putting a form inside another form. HTML does not allow it.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a form with a text field, a checkbox, two radio buttons, a drop-down list and a send button.",
+        "Then try the holiday booking form in the Projects section.",
       ],
     },
     { note: "The practice form below does not send data anywhere. Its `onsubmit` code stops that and shows a message, so its fields have no `name`." },

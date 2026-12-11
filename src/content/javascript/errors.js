@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "errors",
   title: "Errors",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "An error is a problem that stops the normal flow of a program. JavaScript describes it with an object that has a `name` and a `message`." },
     "When something goes wrong, JavaScript throws an error. `try` and `catch` let the program carry on.",
@@ -21,6 +21,8 @@ const lesson = {
         ["`new Error(\"message\")`", "Creates an error object with your text"],
       ],
     },
+
+    { graph: { nodes: { try: [0, 0], catch: [1, 1], finally: [2, 0] }, edges: [["try", "finally"], ["try", "catch"], ["catch", "finally"]], directed: true }, caption: "Without an error: try, finally. With an error: try, catch, finally" },
 
     { heading: "When to handle errors" },
     {
@@ -62,7 +64,7 @@ try {
 }`,
       output: "RangeError\nAge cannot be negative",
     },
-    "Your own error class lets you tell your errors apart from other ones.",
+    "Your own error class lets you tell your errors apart from other ones. One line is enough here; classes are explained fully in their own lesson, under Objects and classes.",
     {
       code: `class FormError extends Error {}
 
@@ -76,6 +78,44 @@ try {
   }
 }`,
       output: "Fix the form: Name is missing",
+    },
+
+    "Every built-in error has a `name` and a `message`. Most engines also give a `stack`, a text that shows where the error happened.",
+    {
+      code: `try {
+  hey; // this name was never created
+} catch (error) {
+  console.log(error.name);
+  console.log(error.message);
+  console.log(typeof error.stack);
+}`,
+      output: "ReferenceError\nhey is not defined\nstring",
+    },
+    "If `try` has a `return`, the `finally` block still runs, just before the function hands back the value.",
+    {
+      code: `function test() {
+  try {
+    return "from try";
+  } finally {
+    console.log("finally runs first");
+  }
+}
+
+console.log(test());`,
+      output: "finally runs first\nfrom try",
+    },
+    "`try` only watches code that runs right now. A timer's function runs later, so put the `try` inside it.",
+    {
+      code: `setTimeout(() => {
+  try {
+    missing();
+  } catch (error) {
+    console.log("Caught inside:", error.name);
+  }
+}, 10);
+
+console.log("This line runs first");`,
+      output: "This line runs first\nCaught inside: ReferenceError",
     },
 
     { heading: "Common error types" },

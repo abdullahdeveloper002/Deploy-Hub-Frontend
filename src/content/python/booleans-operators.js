@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "booleans-operators",
   title: "Booleans and operators",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "A Boolean is a value that is either `True` or `False`. Comparisons give Booleans." },
     "Programs use Booleans to make choices. You can join several of them with `and`, `or` and `not`.",
@@ -18,6 +18,27 @@ const lesson = {
         ["`and`", "True only when both sides are true"],
         ["`not`", "Turns `True` into `False`, and `False` into `True`"],
       ],
+    },
+
+    { heading: "Four families of operators" },
+    "An operator is a sign or word that works on values.",
+    { tree: ["Operator", "Maths", "Assign", "Compare", "Logic"], caption: "Arithmetic, assignment, comparison and logical operators" },
+    {
+      table: [
+        ["Family", "Operators", "What they do"],
+        ["Arithmetic", "`+ - * / // % **`", "Calculate"],
+        ["Assignment", "`= += -= *= /=`", "Give or change a variable"],
+        ["Comparison (relational)", "`== != > < >= <=`", "Compare, giving `True` or `False`"],
+        ["Logical", "`and or not`", "Join or reverse conditions"],
+      ],
+    },
+    {
+      code: `points = 10      # assignment
+points += 5      # add 5
+points -= 3      # take 3 away
+points *= 2      # double
+print(points)`,
+      output: "24",
     },
 
     { heading: "When to use them" },
@@ -70,6 +91,17 @@ print(0 <= mark <= 100)`,
       ],
     },
 
+    { heading: "How and, or, not answer" },
+    {
+      table: [
+        ["`a`", "`b`", "`a and b`", "`a or b`", "`not a`"],
+        ["`True`", "`True`", "`True`", "`True`", "`False`"],
+        ["`True`", "`False`", "`False`", "`True`", "`False`"],
+        ["`False`", "`True`", "`False`", "`True`", "`True`"],
+        ["`False`", "`False`", "`False`", "`False`", "`True`"],
+      ],
+    },
+
     { heading: "Truthy and falsy values" },
     "Every value counts as true or false in a condition. These count as false: `False`, `None`, `0`, `0.0`, empty text, and empty lists, tuples, sets and dictionaries. Almost everything else counts as true.",
     {
@@ -89,6 +121,11 @@ print(bool("False"))`,
       ],
     },
     { note: "`not` is worked out first, then `and`, then `or`. Add brackets when you mix them, so nobody has to guess." },
+
+    { heading: "Practice" },
+    {
+      list: ["Set `a = 34` and `b = 80`. Use a comparison to find out whether `a` is greater than `b`."],
+    },
   ],
   code: `age = 16
 with_adult = True

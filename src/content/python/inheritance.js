@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "inheritance",
   title: "Inheritance",
-  minutes: 8,
+  minutes: 11,
   body: [
     { definition: "Inheritance lets one class receive the methods and attributes of another class." },
     "The class that gives is the parent. The class that receives is the child. The child can add new things and can replace things it does not want as they are.",
@@ -19,6 +19,20 @@ const lesson = {
         ["`self.extra`", "Something only the child has"],
       ],
     },
+
+    { heading: "Three shapes of inheritance" },
+    "The parent is also called the base class, and the child the derived class.",
+    {
+      table: [
+        ["Kind", "Meaning", "Written as"],
+        ["Single", "One child, one parent", "`class B(A):`"],
+        ["Multiple", "One child, two or more parents", "`class C(A, B):`"],
+        ["Multilevel", "A child is the parent of another child", "`B(A)`, then `C(B)`"],
+      ],
+    },
+    { tree: ["Employee", "Programmer"], caption: "Single inheritance" },
+    { graph: { nodes: { Camera: [0, 0], Phone: [2, 0], SmartPhone: [1, 1.2] }, edges: [["Camera", "SmartPhone"], ["Phone", "SmartPhone"]], directed: true }, caption: "Multiple inheritance: two parents, one child" },
+    { flow: ["Animal", "Pet", "Dog"], caption: "Multilevel inheritance: parent, child, grandchild" },
 
     { heading: "When to use inheritance" },
     {
@@ -96,6 +110,43 @@ except EmptyBasketError as error:
       output: "Add something first",
     },
 
+    "With multiple inheritance, the child gets the methods of both parents. If both have the same method, the parent written first wins.",
+    {
+      code: `class Camera:
+    def photo(self):
+        return "Click"
+
+class Phone:
+    def call(self):
+        return "Ring"
+
+class SmartPhone(Camera, Phone):
+    pass
+
+phone = SmartPhone()
+print(phone.photo())
+print(phone.call())`,
+      output: "Click\nRing",
+    },
+    "In multilevel inheritance, the last child has everything from the whole line.",
+    {
+      code: `class Animal:
+    def breathe(self):
+        return "breathing"
+
+class Pet(Animal):
+    def play(self):
+        return "playing"
+
+class Dog(Pet):
+    def bark(self):
+        return "woof"
+
+dog = Dog()
+print(dog.breathe(), dog.play(), dog.bark())`,
+      output: "breathing playing woof",
+    },
+
     { heading: "Inheritance tools" },
     {
       table: [
@@ -117,6 +168,14 @@ except EmptyBasketError as error:
       ],
     },
     { note: "Keep family trees shallow. One or two levels are easy to follow, five are not." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a 2D vector class, then use it to make a 3D vector class.",
+        "Make `Pet` from `Animal`, then `Dog` from `Pet`. Give `Dog` a `bark()` method.",
+      ],
+    },
   ],
   code: `class Vehicle:
     def __init__(self, name, speed):

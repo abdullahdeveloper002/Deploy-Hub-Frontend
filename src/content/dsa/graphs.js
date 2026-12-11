@@ -10,6 +10,14 @@ const lesson = {
     "A common way to store one is an adjacency list: for each node, the list of its neighbours.",
     "In an undirected graph an edge works both ways, like a friendship. In a directed graph it points one way, like following someone. In a weighted graph each edge has a number, such as a distance.",
 
+    {
+      graph: {
+        nodes: { A: [1, 0], B: [0, 1], C: [2, 1], D: [0, 2] },
+        edges: [["A", "B"], ["A", "C"], ["B", "D"]],
+      },
+      caption: "Four nodes and three edges. The neighbours of A are B and C.",
+    },
+
     { heading: "How to build an adjacency list" },
     {
       list: [

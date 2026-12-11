@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "async-await",
   title: "async and await",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "`async` and `await` are keywords for working with promises. An `async` function always returns a promise, and `await` waits for a promise and gives you its result." },
     "`await` pauses inside an `async` function until a promise is ready, so the code reads top to bottom. Only that function pauses. The rest of the program keeps running.",
@@ -76,6 +76,31 @@ main();`,
 }`,
     },
 
+    "Awaiting one task after another adds up their times. `Promise.all` lets them run side by side, so you only wait for the slowest one.",
+    { bars: [["One after another", 6], ["Promise.all", 3]], unit: "seconds", caption: "Waiting time for three tasks of 1, 2 and 3 seconds" },
+    {
+      code: `const task = (name, ms) =>
+  new Promise((resolve) =>
+    setTimeout(() => {
+      console.log(name + " done");
+      resolve(name);
+    }, ms),
+  );
+
+async function main() {
+  console.log("One by one:");
+  await task("A", 60);
+  await task("B", 40);
+  await task("C", 20);
+
+  console.log("Together:");
+  await Promise.all([task("A", 60), task("B", 40), task("C", 20)]);
+}
+
+main();`,
+      output: "One by one:\nA done\nB done\nC done\nTogether:\nC done\nB done\nA done",
+    },
+
     { heading: "Waiting for several promises" },
     {
       table: [
@@ -94,6 +119,16 @@ main();`,
         "Using `await` in a normal function. This is a `SyntaxError`.",
         "Waiting one by one for tasks that do not depend on each other. Start them together with `Promise.all`.",
         "Using `await` inside `forEach`. `forEach` does not wait. Use `for...of`.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Load a script file with a promise, and show an alert with `then` when it is ready.",
+        "Write the same program with `async` and `await`.",
+        "Make a promise that rejects after 3 seconds. Await it inside `try` and `catch`.",
+        "Await three promises with `Promise.all`, then one by one. Compare how long each way takes.",
+        "Write a function that takes `n` and resolves after `n` seconds. Call it from an IIFE with different values.",
       ],
     },
     { note: "In a JavaScript module you can also use `await` outside any function. This is called top-level await." },

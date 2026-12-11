@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "strings",
   title: "Strings",
-  minutes: 8,
+  minutes: 13,
   body: [
     { definition: "A string is a piece of text: a row of characters inside quotes." },
     "Each character has a position, called an index. The first index is `0`, not `1`. A string cannot be changed after it is made, so string tools give you a new string.",
@@ -19,6 +19,8 @@ const lesson = {
         ["`.method()`", "Runs a string tool, such as `.upper()`"],
       ],
     },
+
+    { cells: ["P", "y", "t", "h", "o", "n"], mark: [0, 1, 2], under: ["0 / -6", "1 / -5", "2 / -4", "3 / -3", "4 / -2", "5 / -1"], caption: "Each box has two indexes. The marked ones are word[0:3]." },
 
     { heading: "When to use string tools" },
     {
@@ -57,6 +59,74 @@ print(" and ".join(colours))`,
       output: "['red', 'green', 'blue']\nred and green and blue",
     },
 
+    { heading: "Three ways to write a string" },
+    "Single quotes, double quotes and triple quotes all make a string. Triple quotes can hold several lines.",
+    {
+      code: `first = 'Abdullah'
+second = "Abdullah"
+third = '''Abdullah
+Khan'''
+
+print(first == second)
+print(third)`,
+      output: "True\nAbdullah\nKhan",
+    },
+
+    { heading: "Slicing with a step" },
+    "A third number says how far to jump each time. You may leave out the start or the stop.",
+    { syntax: "text[start:stop:step]" },
+    {
+      table: [
+        ["Part", "If you leave it out"],
+        ["`start`", "The slice begins at the first character"],
+        ["`stop`", "The slice runs to the end"],
+        ["`step`", "It is `1`: every character"],
+      ],
+    },
+    {
+      code: `word = "wonderful"
+
+print(word[1:6:2])
+print(word[:6])
+print(word[6:])
+print(word[::-1])`,
+      output: "odr\nwonder\nful\nlufrednow",
+    },
+
+    { heading: "More string functions" },
+    {
+      code: `text = "i like tea. tea is hot."
+
+print(len(text))
+print(text.endswith("hot."))
+print(text.count("tea"))
+print(text.capitalize())
+print(text.find("tea"))
+print(text.replace("tea", "milk"))`,
+      output: "23\nTrue\n2\nI like tea. tea is hot.\n7\ni like milk. milk is hot.",
+    },
+    "`capitalize()` makes only the first letter of the whole string a capital. `find()` gives the index of the first match.",
+
+    { heading: "Escape sequences" },
+    "A backslash starts an escape sequence: two characters in your code that stand for one character in the string.",
+    {
+      table: [
+        ["You write", "You get"],
+        ["`\\n`", "A new line"],
+        ["`\\t`", "A tab space"],
+        ["`\\'`", "A single quote"],
+        ["`\\\"`", "A double quote"],
+        ["`\\\\`", "One backslash"],
+      ],
+    },
+    {
+      code: `print("Line one\\nLine two")
+print('It\\'s fine')
+print("C:\\\\notes")
+print("She said \\"hi\\"")`,
+      output: "Line one\nLine two\nIt's fine\nC:\\notes\nShe said \"hi\"",
+    },
+
     { heading: "Useful string tools" },
     {
       table: [
@@ -84,6 +154,17 @@ print(" and ".join(colours))`,
       ],
     },
     { note: "Use three quotes, `\"\"\"`, for text that goes over several lines. Inside a normal string, `\\n` starts a new line." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Read a name with `input()` and print it followed by `Good Afternoon`.",
+        "Take a letter that contains `<NAME>` and `<DATE>`, and fill them in with `replace()`.",
+        "Find out whether a string contains two spaces in a row.",
+        "Replace those double spaces with single spaces.",
+        "Print a short letter on several lines, using one string with `\\n` and `\\t`.",
+      ],
+    },
   ],
   code: `sentence = "learning python is fun"
 

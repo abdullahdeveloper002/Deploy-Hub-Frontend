@@ -3,11 +3,12 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "flexbox",
   title: "Flexbox",
-  minutes: 8,
+  minutes: 12,
   body: [
     { definition: "Flexbox is a layout method that places the children of a container in one direction, a row or a column, and shares the free space between them." },
     "Flexbox lays items out in one direction: a row or a column. Set `display: flex` on the parent.",
     "The parent is called the flex container and its children are flex items. The direction of the items is the main axis. The other direction is the cross axis.",
+    { graph: { nodes: { start: [0, 0], "main axis": [3, 0], "cross axis": [0, 2] }, edges: [["start", "main axis"], ["start", "cross axis"]], directed: true }, caption: "With flex-direction: row. With column, the main axis points down and the cross axis points across." },
 
     { heading: "Syntax" },
     { syntax: ".container {\n  display: flex;\n  flex-direction: direction;\n  justify-content: main-axis-value;\n  align-items: cross-axis-value;\n  gap: length;\n}\n\n.item {\n  flex: grow shrink basis;\n}" },
@@ -37,11 +38,13 @@ const lesson = {
     "Cards sit side by side and move to a new line when there is not enough room. Each is at least about 150px wide.",
     { code: ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.cards > div { flex: 1 1 150px; }" },
 
+    "`flex-direction` chooses which way the items are laid out. `row` is the default, and the `-reverse` values start from the other end.",
+    { code: ".row      { display: flex; flex-direction: row; }            /* 1 2 3 */\n.backward { display: flex; flex-direction: row-reverse; }    /* 3 2 1 */\n.column   { display: flex; flex-direction: column; }         /* 1 on top */\n.upward   { display: flex; flex-direction: column-reverse; } /* 3 on top */" },
     { heading: "Container properties" },
     { table: [
         ["Property", "Values", "What it does"],
         ["`flex-direction`", "`row`, `column`, `row-reverse`, `column-reverse`", "Sets the main axis"],
-        ["`flex-wrap`", "`nowrap`, `wrap`", "Allows more than one line. The default is `nowrap`"],
+        ["`flex-wrap`", "`nowrap`, `wrap`, `wrap-reverse`", "Allows more than one line. The default is `nowrap`"],
         ["`justify-content`", "`flex-start`, `center`, `flex-end`, `space-between`, `space-around`, `space-evenly`", "Shares space along the main axis"],
         ["`align-items`", "`stretch`, `flex-start`, `center`, `flex-end`, `baseline`", "Lines items up on the cross axis. They stretch by default"],
         ["`align-content`", "`center`, `space-between` and others", "Places the lines when items wrap"],
@@ -59,12 +62,25 @@ const lesson = {
         ["`order`", "`order: -1`", "Changes where the item appears"],
     ] },
 
+    { heading: "Growing and shrinking" },
+    "`flex-grow` says how big a share of the free space an item gets. In a 600px container, three items that start at 100px leave 300px free. With `flex-grow` values of 1, 1 and 2, the third item gets twice as much of it.",
+    { code: ".container { display: flex; width: 600px; }\n.a, .b { flex: 1 1 100px; }\n.c     { flex: 2 1 100px; }" },
+    { bars: [["a (grow 1)", 175], ["b (grow 1)", 175], ["c (grow 2)", 250]], unit: "px", caption: "The final widths of the three items." },
+    "`flex-shrink` is the opposite: it says how much an item gives up when there is not enough room, compared with the other items. `0` means the item never shrinks.",
+    "`align-self` changes the cross-axis position of one item, so it can differ from what `align-items` set for all of them.",
+    { code: ".container { display: flex; align-items: flex-start; height: 150px; }\n.special   { align-self: flex-end; }" },
     { heading: "Common mistakes" },
     { list: [
         "Putting `display: flex` on the items. It goes on their parent.",
         "Forgetting that with `flex-direction: column`, `justify-content` works up and down.",
         "Expecting to centre things down the box when the container has no extra height.",
         "A long word or wide table keeping an item from shrinking. Add `min-width: 0` to that item.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Build your `float` layout again, this time with Flexbox.",
+        "Make a navigation bar with a round logo and the links Home, About and Contact, with two boxes below it, one on the left and one on the right.",
+        "Make a page with a logo on the left of the bar and the links on the right, then a wide picture area, then a row of three profile cards.",
     ] },
     { note: "`order` changes only what you see. Keyboard and screen reader users still follow the order in the HTML." },
   ],

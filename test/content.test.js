@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import css from "@/content/css/index";
+import dsa from "@/content/dsa/index";
+import html from "@/content/html/index";
+import javascript from "@/content/javascript/index";
+import python from "@/content/python/index";
+import react from "@/content/react/index";
+import { DIAGRAM_KINDS, layoutGraph, layoutTree } from "@/modules/learn/lib/diagram";
+
+const KINDS = ["heading", "definition", "syntax", "code", "list", "note", "table", ...DIAGRAM_KINDS];
+
+const lessons = [html, css, javascript, react, python, dsa].flatMap((course) =>
+  course.sections.flatMap((section) => section.lessons.map((lesson) => ({ at: `${course.id}/${lesson.id}`, lesson }))),
+);
+
+test("every lesson has a unique id, code to try and a quiz with valid answers", () => {
+  const seen = new Set();
+  for (const { at, lesson } of lessons) {
+    assert.ok(!seen.has(at), `${at} is listed twice`);
+    seen.add(at);
+    assert.ok(lesson.title && lesson.minutes > 0 && lesson.body.length && lesson.code && lesson.quiz.length, at);
+    for (const { question, options, answer, why } of lesson.quiz) {
+      assert.ok(question && why && options.length > 1, `${at}: ${question}`);
+      assert.ok(Number.isInteger(answer) && answer >= 0 && answer < options.length, `${at}: ${question}`);
+    }
+  }
+});
+
+test("every block is a kind the lesson page can show", () => {
+  for (const { at, lesson } of lessons) {
+    for (const block of lesson.body) {
+      if (typeof block === "string") continue;
+      assert.equal(KINDS.filter((kind) => kind in block).length, 1, `${at}: ${JSON.stringify(block).slice(0, 80)}`);
+      if (block.list) assert.ok(block.list.length, at);
+      if (block.table) assert.ok(block.table.every((row) => row.length === block.table[0].length), `${at}: ragged table`);
+    }
+  }
+});
+
+test("every picture has the numbers it needs to be drawn", () => {
+  const finite = (value, at) => assert.ok(Number.isFinite(value), `${at}: bad picture`);
+  for (const { at, lesson } of lessons) {
+    for (const block of lesson.body) {
+      if (block.flow) assert.ok(block.flow.length > 1, at);
+      if (block.cells) assert.ok(block.cells.length, at);
+      if (block.layers) assert.ok(block.layers.length > 1, at);
+      if (block.bars) for (const [label, value] of block.bars) assert.ok(label && value >= 0, at);
+      if (block.tree) {
+        const { nodes, width, height } = layoutTree(block.tree);
+        [width, height, ...nodes.flatMap((n) => [n.x, n.y])].forEach((v) => finite(v, at));
+      }
+      if (block.graph) {
+        const { edges, width, height } = layoutGraph(block.graph);
+        [width, height, ...edges.flatMap((e) => [e.x1, e.y1, e.x2, e.y2])].forEach((v) => finite(v, at));
+      }
+      if (block.chart) {
+        const { x, series } = block.chart;
+        assert.ok(x.length > 1 && series.length >= 1 && series.length <= 5, at);
+        for (const [, values] of series) assert.ok(values.length === x.length && values.every((v) => v >= 0), at);
+        assert.ok(Math.max(...series.flatMap(([, values]) => values)) > 0, at);
+      }
+    }
+  }
+});

@@ -21,6 +21,8 @@ const lesson = {
       ],
     },
 
+    { flow: ["input() waits", "You type 25", "You get \"25\"", "int() gives 25"], caption: "Typed text must be changed into a number" },
+
     { heading: "When to use input" },
     {
       list: [
@@ -79,6 +81,15 @@ else:
         "Forgetting that the result is text. `\"5\" * 3` gives `555`, not `15`.",
         "Adding a number to the answer without `int()` or `float()`. This gives a `TypeError`.",
         "Trusting the person to type a number. `int(\"abc\")` gives a `ValueError`.",
+      ],
+    },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "On your computer, read a value with `input()` and print its `type()`.",
+        "Read two numbers and print their average.",
+        "Read a number and print its square.",
       ],
     },
   ],

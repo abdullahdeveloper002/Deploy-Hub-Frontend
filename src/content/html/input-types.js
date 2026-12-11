@@ -47,6 +47,13 @@ const lesson = {
 <label>Colour <input type="color" value="#2f6b4f"></label>`,
     },
 
+    "`file` lets the visitor pick a file. `button` makes a button that does nothing until JavaScript gives it a job, while `submit` sends the form.",
+    {
+      code: `<input type="file">
+<input type="button" value="Click me">
+<input type="submit" value="Send">`,
+    },
+
     { heading: "Input types" },
     {
       table: [
@@ -66,6 +73,7 @@ const lesson = {
         ["`color`", "A colour picker"],
         ["`file`", "Choosing a file to upload"],
         ["`hidden`", "A value sent with the form but not shown"],
+        ["`button`", "A plain button for JavaScript"],
         ["`submit`", "A button that sends the form"],
       ],
     },

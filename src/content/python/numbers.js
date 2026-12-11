@@ -82,6 +82,15 @@ print(math.ceil(4.1))`,
       ],
     },
     { note: "You can write `1_000_000` instead of `1000000`. The underscores only help you read it." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Add two numbers and print the result.",
+        "Find the remainder when a number is divided by 2. What does it tell you about the number?",
+        "Print the square of a number.",
+      ],
+    },
   ],
   code: `import math
 

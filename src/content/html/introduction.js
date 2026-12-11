@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "introduction",
   title: "Introduction to HTML",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "HTML (HyperText Markup Language) is the language that describes the content and structure of a web page." },
     "HTML says what is on a page: headings, paragraphs, links, pictures, buttons and so on. Almost every website you visit uses it.",
@@ -66,6 +66,26 @@ const lesson = {
         ["`<title>`", "The name shown on the browser tab"],
         ["`<body>`", "Holds everything you see: text, pictures, links and buttons"],
       ],
+    },
+
+    { heading: "HTML, CSS and JavaScript" },
+    "A web page is usually made with three languages. Think of a house: HTML is the walls and rooms, CSS is the paint and decoration, and JavaScript is the wiring that makes the lights and the doorbell work.",
+    {
+      table: [
+        ["Language", "Its job", "Example"],
+        ["HTML", "Content and structure", "There is a button"],
+        ["CSS", "Looks", "The button is green"],
+        ["JavaScript", "Behaviour", "A click shows a message"],
+      ],
+    },
+    { flow: ["HTML: structure", "CSS: style", "JavaScript: action"], caption: "The order you usually learn and build them in." },
+    "Here all three work together. HTML makes the button, CSS colours it and JavaScript answers the click.",
+    {
+      code: `<style>
+  button { background: seagreen; color: white; }
+</style>
+
+<button onclick="alert('Hello!')">Say hello</button>`,
     },
 
     { heading: "Common mistakes" },

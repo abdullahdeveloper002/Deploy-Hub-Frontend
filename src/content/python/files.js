@@ -3,10 +3,20 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "files",
   title: "Files",
-  minutes: 8,
+  minutes: 14,
   body: [
     { definition: "A file keeps data after a program ends. Python can create, read and change files with `open()`." },
     "Real files live on a computer, so to work with them you need Python on your own machine. The playground has only a temporary file system in the browser's memory. You can practise there, but the files are not saved on your disk and are gone when you reload the page.",
+
+    "While a program runs, its variables live in RAM, the computer's fast memory. They are gone when the program ends. A file is saved on a disk, so the data stays.",
+    { flow: ["Your program", "write()", "File on disk", "read()", "Your program"], caption: "A program saves data to a file and reads it back" },
+    {
+      table: [
+        ["Kind of file", "Holds", "Examples"],
+        ["Text", "Characters you can read", "`.txt`, `.py`, `.csv`"],
+        ["Binary", "Raw bytes", "`.jpg`, `.mp3`, `.dat`"],
+      ],
+    },
 
     { heading: "Syntax" },
     { syntax: "with open(path, mode, encoding=\"utf-8\") as file:\n    file.read()\n    file.write(text)" },
@@ -64,6 +74,68 @@ except FileNotFoundError:
       output: "No such file yet.",
     },
 
+    { heading: "Reading in parts" },
+    "`read(2)` reads two characters. `readline()` reads up to the end of the line. Each call carries on where the last one stopped.",
+    {
+      code: `with open("this.txt", "w", encoding="utf-8") as file:
+    file.write("Hello\\nWorld\\n")
+
+with open("this.txt", encoding="utf-8") as file:
+    print(file.read(2))
+    print(file.readline().strip())
+    print(file.readline().strip())`,
+      output: "He\nllo\nWorld",
+    },
+
+    { heading: "Without with" },
+    "You can also call `open()` and `close()` yourself. `open()` is a built-in function that takes the file name and the mode.",
+    {
+      code: `f = open("this.txt", "w", encoding="utf-8")
+f.write("This is nice")
+f.close()
+
+f = open("this.txt", "r", encoding="utf-8")
+print(f.read())
+f.close()`,
+      output: "This is nice",
+    },
+
+    { heading: "Copy, rename and delete" },
+    "Copy a text file by reading it and writing the text to a new one. The `os` module renames and deletes files.",
+    {
+      code: `import os
+
+with open("this.txt", "w", encoding="utf-8") as file:
+    file.write("Keep me")
+
+with open("this.txt", encoding="utf-8") as file:
+    text = file.read()
+with open("copy.txt", "w", encoding="utf-8") as file:
+    file.write(text)
+
+with open("copy.txt", encoding="utf-8") as file:
+    print("Same content:", file.read() == text)
+
+os.replace("copy.txt", "renamed_by_python.txt")
+print(os.path.exists("renamed_by_python.txt"))
+
+os.remove("renamed_by_python.txt")
+print(os.path.exists("renamed_by_python.txt"))`,
+      output: "Same content: True\nTrue\nFalse",
+    },
+    "Opening a file with `\"w\"` and writing nothing wipes out its contents.",
+
+    { heading: "More modes" },
+    {
+      table: [
+        ["Mode", "What it does"],
+        ["`\"r+\"`", "Read and write. The file must exist"],
+        ["`\"w+\"`", "Write and read. Empties the file first"],
+        ["`\"rt\"`", "Read as text. The same as `\"r\"`"],
+        ["`\"rb\"`", "Read as binary: you get bytes, and give no `encoding`"],
+      ],
+    },
+
     { heading: "A file in memory" },
     "`io.StringIO` is a text object that behaves like a file but lives in memory. It is handy for practice and tests.",
     {
@@ -101,6 +173,23 @@ for line in fake_file:
       ],
     },
     { note: "Always open files with `with`. Then they are closed properly, even if an error happens." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Read `poems.txt` and find out whether it contains the word `twinkle`.",
+        "A `game()` function returns a score. Keep the high score in `hiscore.txt`, which may be empty, and update it when it is beaten.",
+        "Write the multiplication tables from 2 to 20 into separate files in one folder.",
+        "Replace every `Donkey` in a file with `######`.",
+        "Do the same for a whole list of words to hide.",
+        "Search a log file for the word `python`.",
+        "Print the line numbers where `python` appears.",
+        "Make a copy of `this.txt`.",
+        "Check whether two files have the same content.",
+        "Wipe out the contents of a file.",
+        "Rename a file to `renamed_by_python.txt`.",
+      ],
+    },
   ],
   code: `# These files live in the browser's memory only.
 with open("scores.txt", "w", encoding="utf-8") as file:

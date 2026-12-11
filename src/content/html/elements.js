@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "elements",
   title: "HTML elements",
-  minutes: 6,
+  minutes: 8,
   body: [
     { definition: "An element is one piece of a page, such as a paragraph, a link or a picture. It usually has an opening tag, some content and a closing tag." },
     "Elements can sit inside other elements. This is called nesting. The browser reads the whole page as a tree: one element at the top, with other elements inside it.",
@@ -20,6 +20,13 @@ const lesson = {
         ["`</tagname>`", "The closing tag. Void elements do not have one"],
       ],
     },
+
+    "In short, an element is the start tag, the content and the end tag together.",
+    { cells: ["<p>", "Hello", "</p>"], mark: [1], under: ["start tag", "content", "end tag"], caption: "One element has three parts." },
+
+    { heading: "Capital letters" },
+    "HTML does not care about capital letters in tag names, so `<H1>` and `<h1>` mean the same. Write small letters anyway, because that is the usual style.",
+    "File names are different. On many servers `Photo.jpg` and `photo.jpg` are two files, and the values of `id` and `class` also care about capitals.",
 
     { heading: "When to use which element" },
     {
@@ -40,6 +47,7 @@ const lesson = {
   <p>Delivery is <strong>free</strong> today.</p>
 </div>`,
     },
+    { tree: ["div", "h2", ["p", "strong"]], caption: "The div is the parent. The h2 and the p are its children." },
     "Void elements stand alone. `<br>` starts a new line and `<hr>` draws a dividing line.",
     {
       code: `<p>Line one<br>Line two</p>

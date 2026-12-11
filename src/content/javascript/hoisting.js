@@ -21,6 +21,8 @@ const lesson = {
       ],
     },
 
+    { flow: ["JavaScript reads the scope", "It sets up the names", "It runs line by line"], caption: "Names are known before the first line runs" },
+
     { heading: "When hoisting matters" },
     {
       list: [
@@ -69,6 +71,7 @@ console.log(city);`,
         ["`class Name {}`", "Throws a `ReferenceError`"],
         ["`var name = function () {}`", "Calling it throws a `TypeError`, because it is still `undefined`"],
         ["`const name = () => {}`", "Throws a `ReferenceError`"],
+        ["`const Name = class {}`", "Throws a `ReferenceError`"],
       ],
     },
 

@@ -3,11 +3,28 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "stacks",
   title: "Stacks",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "A stack is a collection where the item added last is the first one removed. This rule is called LIFO: last in, first out." },
     "A stack is last in, first out, like a pile of plates. You push onto the top and pop from the top.",
     "Stacks power undo buttons, the browser's back button and function calls. In JavaScript an array works well as a stack.",
+
+    { cells: [1, 2, 3], under: ["bottom", "", "top"], mark: [2], caption: "Items go in and out at the top only. 3 came last, so it leaves first." },
+
+    { heading: "The operations of a stack" },
+    "A list of what a structure can do, without saying how it is built, is called an abstract data type (ADT).",
+    {
+      table: [
+        ["Operation", "What it does"],
+        ["`push(x)`", "Put `x` on the top"],
+        ["`pop()`", "Remove the top item and return it"],
+        ["`peek()`", "Return the top item without removing it"],
+        ["`peekAt(i)`", "Return the item at position `i`, counting from the top, which is 1"],
+        ["`isEmpty()`", "Is there nothing on the stack?"],
+        ["`isFull()`", "Is there no room left? Only for a stack with a fixed size"],
+      ],
+    },
+    "You can build a stack with an array or with a linked list.",
 
     { heading: "How it works" },
     {
@@ -89,6 +106,55 @@ console.log(text);`,
       output: "Hi there\nHi",
     },
 
+    "A stack with a fixed size, built on an array. `top` is the index of the newest item.",
+    {
+      code: `class Stack {
+  constructor(size) {
+    this.items = new Array(size);
+    this.top = -1;
+  }
+  isEmpty() { return this.top === -1; }
+  isFull() { return this.top === this.items.length - 1; }
+  push(x) {
+    if (this.isFull()) return false;
+    this.items[++this.top] = x;
+    return true;
+  }
+  pop() {
+    return this.isEmpty() ? undefined : this.items[this.top--];
+  }
+  peekAt(position) {
+    return this.items[this.top - position + 1];
+  }
+}
+
+const stack = new Stack(2);
+console.log(stack.push(10), stack.push(20), stack.push(30));
+console.log(stack.peekAt(1), stack.peekAt(2));
+console.log(stack.pop(), stack.pop(), stack.isEmpty());`,
+      output: "true true false\n20 10\n20 10 true",
+    },
+    "A stack built from a linked list. The head of the list is the top, so it never gets full.",
+    {
+      code: `let top = null;
+
+const push = (value) => { top = { value, next: top }; };
+const pop = () => {
+  if (!top) return undefined;
+  const value = top.value;
+  top = top.next;
+  return value;
+};
+
+push("a");
+push("b");
+
+console.log(pop());
+console.log(pop());
+console.log(pop() === undefined);`,
+      output: "b\na\ntrue",
+    },
+
     { heading: "Time and space complexity" },
     {
       table: [
@@ -108,6 +174,13 @@ console.log(text);`,
         "Expecting an error from an empty stack. `pop` just returns `undefined`.",
         "Reading `stack[stack.length]` for the top. The top is `stack[stack.length - 1]`.",
         "In bracket checking, forgetting to check at the end that nothing is left on the stack.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Add a `size()` method to the fixed size stack.",
+        "Reverse the numbers `[1, 2, 3, 4]` using only `push` and `pop`.",
       ],
     },
     { note: "When the newest thing must be handled first, think of a stack." },

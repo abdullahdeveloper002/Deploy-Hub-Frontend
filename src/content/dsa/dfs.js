@@ -9,6 +9,16 @@ const lesson = {
     "DFS follows one path as far as it can, then goes back and tries the next. It uses recursion or a stack.",
     "It is useful for finding whether a path exists and for exploring every possibility.",
 
+    {
+      graph: {
+        nodes: { A: [1, 0], B: [0, 1], C: [2, 1], D: [0, 2], E: [2, 2] },
+        edges: [["A", "B"], ["A", "C"], ["B", "D"], ["C", "E"]],
+        directed: true,
+        mark: ["A"],
+      },
+      caption: "Starting at A, DFS visits A, B and D first, then goes back for C and E.",
+    },
+
     { heading: "How it works" },
     {
       list: [

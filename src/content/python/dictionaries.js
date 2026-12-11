@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "dictionaries",
   title: "Dictionaries",
-  minutes: 8,
+  minutes: 10,
   body: [
     { definition: "A dictionary stores pairs of a key and a value. You use the key to find the value." },
     "It works like a phone book: you look up a name and get a number. Each key appears only once. Pairs stay in the order you added them.",
@@ -20,6 +20,8 @@ const lesson = {
         ["`name[key] = new_value`", "Changes the value, or adds a new pair"],
       ],
     },
+
+    { graph: { nodes: { name: [0, 0], Abdullah: [2, 0], city: [0, 1], Lahore: [2, 1], marks: [0, 2], "[92, 98]": [2, 2] }, edges: [["name", "Abdullah"], ["city", "Lahore"], ["marks", "[92, 98]"]], directed: true }, caption: "Each key points to its value." },
 
     { heading: "When to use a dictionary" },
     {
@@ -67,6 +69,26 @@ print(counts)`,
       output: "{'h': 1, 'e': 1, 'l': 2, 'o': 1}",
     },
 
+    { heading: "What to remember" },
+    {
+      list: [
+        "A dictionary can be changed: add, replace or remove pairs.",
+        "You look values up by key, not by position.",
+        "A key appears only once. Writing it again replaces the old value.",
+        "Pairs keep the order you added them in (Python 3.7 and later).",
+      ],
+    },
+    "`update()` adds or replaces several pairs at once.",
+    {
+      code: `student = {"name": "Muhammad Abdullah", "city": "Lahore", "marks": [92, 98]}
+student.update({"city": "Karachi", "friend": "Sara"})
+
+print(list(student.keys()))
+print(student["city"])
+print(student["marks"])`,
+      output: "['name', 'city', 'marks', 'friend']\nKarachi\n[92, 98]",
+    },
+
     { heading: "Dictionary tools" },
     {
       table: [
@@ -92,6 +114,16 @@ print(counts)`,
       ],
     },
     { note: "A dictionary can hold lists and other dictionaries as values, so you can describe quite complex data." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a dictionary of words in another language with their English meanings. Let the user look one up.",
+        "Start with an empty dictionary. Let four friends enter their favourite language, with their name as the key.",
+        "What happens if two friends have the same name?",
+        "What happens if two friends choose the same language?",
+      ],
+    },
   ],
   code: `phone_book = {"Abdullah": "555-0101", "Tom": "555-0147"}
 phone_book["Wei"] = "555-0199"

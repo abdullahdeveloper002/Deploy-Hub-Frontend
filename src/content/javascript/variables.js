@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "variables",
   title: "Variables",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "A variable is a named place that holds a value, so you can use the value again later by its name." },
     "A variable is like a named box. Use `const` when the name will not be reassigned and `let` when it will.",
@@ -19,6 +19,9 @@ const lesson = {
         ["`value`", "A number, text, list or any other value"],
       ],
     },
+
+    { cells: ["\"Sam\"", "7", "true"], under: ["user", "score", "isOn"], caption: "Each variable is a name attached to a value" },
+    "The rules for writing code correctly are called the syntax of the language. In `let score = 7;` the name `score` is the identifier, `=` is the assignment operator and `7` is a literal, which means a value written directly in the code. The whole line is a declaration.",
 
     { heading: "When to use variables" },
     {
@@ -59,6 +62,32 @@ console.log(\`Hello, \${user}!\`);`,
         ["`let`", "Yes", "Inside its block `{ }`", "When the value changes"],
         ["`var`", "Yes", "Inside its whole function", "Only in old code"],
       ],
+    },
+
+    {
+      table: [
+        ["Question", "`var`", "`let`", "`const`"],
+        ["Where does it live?", "Function", "Block", "Block"],
+        ["New value allowed?", "Yes", "Yes", "No"],
+        ["Declare it twice in one scope?", "Yes", "No", "No"],
+        ["Needs a value at once?", "No", "No", "Yes"],
+        ["Read before its line", "`undefined`", "Error", "Error"],
+      ],
+    },
+    "A `var` made outside every function is global. Inside a function it stays inside that function.",
+    "`const` locks the name, not the contents. You cannot give the name a new object, but you can still change or add properties of the object.",
+    {
+      code: `const item = { name: "LED bulb" };
+item.price = 150;
+console.log(item);
+
+try {
+  item = 5;
+} catch (error) {
+  console.log(error.name);
+}`,
+      output: `{"name":"LED bulb","price":150}
+TypeError`,
     },
 
     { heading: "Naming rules" },

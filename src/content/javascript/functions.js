@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "functions",
   title: "Functions",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "A function is a named block of code that does one job. You write it once and run it, or call it, whenever you need it." },
     "A function is a reusable piece of code. It takes parameters and can `return` a result.",
@@ -22,6 +22,9 @@ const lesson = {
         ["`=>`", "The arrow of an arrow function"],
       ],
     },
+
+    { flow: ["add(7, 8)", "a is 7, b is 8", "return a + b", "You get 15"], caption: "What happens when a function is called" },
+    "Calling a function is also named invoking it. Parameters, and variables declared inside the function, are local: they exist only inside it.",
 
     { heading: "When to use functions" },
     {
@@ -67,6 +70,37 @@ console.log(sum());`,
       output: "6\n0",
     },
 
+    {
+      code: `function add(a, b) {
+  const sum = a + b;
+  return sum;
+}
+
+console.log(add(7, 8));
+console.log(typeof sum); // sum does not exist outside`,
+      output: "15\nundefined",
+    },
+
+    { heading: "IIFE: run at once" },
+    "An IIFE (immediately invoked function expression) is a function that runs as soon as it is created. Wrap the function in brackets, then call it with `()`. Its variables stay inside, so they do not fill up the global scope.",
+    {
+      code: `(function () {
+  const secret = "only inside";
+  console.log("Runs at once");
+})();
+
+console.log(typeof secret);`,
+      output: "Runs at once\nundefined",
+    },
+    "It is also a handy way to use `await` where you are not already inside an `async` function.",
+    {
+      code: `(async () => {
+  const value = await Promise.resolve("done");
+  console.log(value);
+})();`,
+      output: "done",
+    },
+
     { heading: "Ways to write a function" },
     {
       table: [
@@ -86,6 +120,14 @@ console.log(sum());`,
         "Confusing `console.log` with `return`. Printing a value does not give it back to your code.",
         "Using `{ }` in an arrow function and forgetting `return`.",
         "Putting the value on the line after `return`. The function then returns `undefined`.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Write a function that returns the mean (average) of five numbers.",
+        "Write a simple interest calculator: `principal * rate * years / 100`.",
+        "Write both again as arrow functions.",
       ],
     },
     { note: "Give a function a name that says what it does, such as `getTotal` or `showMessage`." },

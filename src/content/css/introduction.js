@@ -3,12 +3,17 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "introduction",
   title: "Introduction to CSS",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "CSS (Cascading Style Sheets) is the language that describes how the content of a web page looks." },
     "CSS stands for Cascading Style Sheets. HTML says what is on a page, and CSS says how it looks: colours, fonts, spacing and layout.",
     "The same HTML can look completely different with different CSS. You can change the look of a whole website by editing one CSS file.",
 
+    { heading: "HTML first, then CSS" },
+    "HTML is a set of tags that builds the skeleton of a page: headings, paragraphs, pictures and links. CSS adds the design. A page works without CSS, but it looks very plain.",
+    { flow: ["HTML: structure", "CSS: design", "Styled page"], caption: "HTML builds the page and CSS makes it look good." },
+    "You should know a little HTML before you start. If tags such as `<h1>`, `<p>` and `<div>` are new to you, read the first lessons of the HTML course.",
+    "CSS is one of the main skills of web development. When you know it, you can make a website look exactly the way you want, on a phone and on a large screen.",
     { heading: "Syntax" },
     "CSS is a list of rules. Each rule picks some elements and says how they should look.",
     { syntax: "selector {\n  property: value;\n  property: value;\n}" },
@@ -47,6 +52,16 @@ const lesson = {
     "A separate file is connected with this line inside `<head>`:",
     { code: "<link rel=\"stylesheet\" href=\"style.css\">" },
 
+    { heading: "Your first line of CSS" },
+    "You can practise right here with the editor below. To work on your own computer, use a code editor such as Visual Studio Code. It is free, powerful and easy to change to your liking.",
+    { list: [
+        "Install Visual Studio Code and open a new, empty folder in it.",
+        "Create a file named `index.html` and a file named `style.css` in that folder.",
+        "Link the CSS file inside the `<head>` of the HTML file.",
+        "Write the rule below in `style.css`, save both files and open `index.html` in your browser.",
+    ] },
+    { code: "/* style.css */\nbody {\n  background-color: red;\n}" },
+    "The whole page now has a red background. If it does not, check that both files are saved and that the name in `href` is spelled correctly.",
     { heading: "Why is it called cascading?" },
     "Sometimes two rules style the same element, and the browser has to choose. The more exact selector wins. If both are equally exact, the rule written later wins. This way of choosing is called the cascade.",
     "Some properties, such as `color` and `font-family`, are also passed down from an element to the elements inside it. This is called inheritance.",
@@ -71,6 +86,12 @@ const lesson = {
         "Forgetting the closing `}`, which can stop the rules after it from working.",
         "Adding a space between a number and its unit. Write `20px`, not `20 px`.",
         "Writing `colour`. CSS uses the American spelling `color`.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make `index.html` and `style.css`, link them and give the page a red background.",
+        "Change the background to another colour name, such as `lightblue` or `beige`.",
+        "Open the CSS reference on MDN (the Mozilla developer website), pick three properties and try a few values for each.",
     ] },
     { note: "Below, change `darkorange` to `blue` and press Run." },
   ],

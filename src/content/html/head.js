@@ -45,6 +45,8 @@ const lesson = {
   <meta name="description" content="Simple bread recipes for beginners.">
 </head>`,
     },
+    "The author of a page is named with another `<meta>` tag. The SEO lesson shows more of these.",
+    { code: `<meta name="author" content="Muhammad Abdullah">` },
     "`<link>` connects a style sheet and a small icon for the tab.",
     {
       code: `<link rel="stylesheet" href="style.css">
@@ -61,6 +63,7 @@ const lesson = {
         ["`<meta charset=\"utf-8\">`", "Letters and symbols display correctly"],
         ["`<meta name=\"viewport\">`", "Correct size on phones"],
         ["`<meta name=\"description\">`", "Summary that search engines may show"],
+        ["`<meta name=\"author\">`", "Who wrote the page"],
         ["`<link>`", "Connects a stylesheet or icon"],
         ["`<style>`", "CSS written inside the page"],
         ["`<script>`", "Adds JavaScript"],

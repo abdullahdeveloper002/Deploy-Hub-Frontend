@@ -3,11 +3,11 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "formatting",
   title: "Text formatting",
-  minutes: 6,
+  minutes: 8,
   body: [
     { definition: "Formatting elements mark a few words, or a block of text, as something special. The browser usually shows them in a different style." },
     "Many of these tags give words a meaning, not only a look. A screen reader or a search engine can use that meaning.",
-    "`<b>` and `<i>` also exist. `<b>` draws the eye to words without saying they are more important, such as a product name. `<i>` marks words in a different voice, such as a foreign phrase.",
+    "`<b>`, `<i>` and `<u>` also exist. `<b>` draws the eye to words without saying they are more important, such as a product name. `<i>` marks words in a different voice, such as a foreign phrase. `<u>` underlines words for another reason, such as showing a spelling mistake.",
 
     { heading: "Syntax" },
     { syntax: "<tagname>words to mark</tagname>" },
@@ -31,10 +31,22 @@ const lesson = {
     },
 
     { heading: "Examples" },
+    "Bold, italic and underlined words, in that order.",
+    { code: `<p><b>This is bold</b>, <i>this is italic</i> and <u>this is underlined</u>.</p>` },
     "The old price is shown crossed out and the new price underlined.",
     { code: `<p>Ticket: <del>$12</del> <ins>$9</ins></p>` },
     "`<sup>` raises text and `<sub>` lowers it. The browser shows 5 m² and CO₂.",
     { code: `<p>The room is 5 m<sup>2</sup>. Plants take in CO<sub>2</sub>.</p>` },
+    "A chemical equation needs `<sub>`. `&rarr;` draws the arrow.",
+    { code: `<p>C + O<sub>2</sub> &rarr; CO<sub>2</sub></p>` },
+    "A browser joins extra spaces and new lines into one space. Inside `<pre>` they are shown exactly as you typed them.",
+    {
+      code: `<pre>
+Shopping list
+  - milk
+  - bread       2 loaves
+</pre>`,
+    },
     "`<blockquote>` holds a long quote and `<code>` marks computer code. The quote is shown indented.",
     {
       code: `<blockquote>
@@ -51,6 +63,7 @@ const lesson = {
         ["`<em>`", "Stressed", "Italic"],
         ["`<b>`", "Draws attention", "Bold"],
         ["`<i>`", "A different voice", "Italic"],
+        ["`<u>`", "Marked for another reason", "Underlined"],
         ["`<mark>`", "Highlighted", "Yellow background"],
         ["`<small>`", "Fine print", "Smaller text"],
         ["`<del>`", "Removed text", "Crossed out"],
@@ -71,6 +84,16 @@ const lesson = {
         "Typing quote marks inside `<q>`. The browser already adds them.",
         "Thinking tags are ignored inside `<pre>`. They still work, so write `&lt;` to show a `<` sign.",
         "Using `<del>` to hide private text. Anyone can still read it.",
+        "Using `<u>` to stress words. Readers think underlined text is a link.",
+        "Using `<big>`. It was removed from HTML. Use the CSS `font-size` property to make text larger. `<small>` is still fine.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Write C + O\u2082 \u2192 CO\u2082 yourself, without copying the example.",
+        "Write one sentence that uses `<b>`, `<i>` and `<mark>`.",
+        "Show a short poem inside `<pre>` and see what happens to the spaces.",
       ],
     },
     { note: "Pick the tag for its meaning. If you only want a different look, use CSS." },

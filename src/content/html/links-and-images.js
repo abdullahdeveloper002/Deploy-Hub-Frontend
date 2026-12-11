@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "links-and-images",
   title: "Links and images",
-  minutes: 8,
+  minutes: 11,
   body: [
     { definition: "A link takes the visitor to another page or place. An image element puts a picture on the page." },
     "A link is an `<a>` element, and its `href` attribute says where it goes. An image is an `<img>` element, and its `src` attribute says which picture file to show. `<img>` has no closing tag.",
@@ -21,6 +21,8 @@ const lesson = {
         ["`width`, `height`", "The size in pixels. They let the browser keep space while the image loads"],
       ],
     },
+
+    { flow: ["Visitor clicks the link", "Browser reads href", "New page opens"], caption: "What happens when a link is used." },
 
     { heading: "When to use links and images" },
     {
@@ -49,6 +51,22 @@ const lesson = {
   <img src="logo.png" alt="Home page" width="120" height="40">
 </a>`,
     },
+
+    "A normal link opens in the same tab. With `target=\"_blank\"` it opens in a new tab.",
+    {
+      code: `<a href="/contact">Contact us</a>
+<a href="/contact" target="_blank">Contact us in a new tab</a>`,
+    },
+    "A link can hold more than text, for example a heading, a paragraph or a picture. Do not put another link or a button inside it.",
+    {
+      code: `<a href="/about">
+  <h2>About us</h2>
+  <p>Read our story.</p>
+</a>`,
+    },
+    "A `src` such as `cat.jpg` is a relative address: the browser looks for the file near your page. If you set only `width`, the browser keeps the shape and works out the height.",
+    { code: `<img src="cat.jpg" alt="A grey cat" width="120">` },
+    "If the page or the picture is inside another folder, the path must say so. The File paths lesson shows how.",
 
     { heading: "Link and image attributes" },
     {
@@ -84,6 +102,14 @@ const lesson = {
         "Link text such as \"click here\". Say where the link goes, such as \"View the price list\".",
         "Leaving out `alt`. A screen reader may then read the file name aloud.",
         "Using a very large photo and shrinking it with `width`. The visitor still downloads the whole file.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a page with 5 wallpaper pictures. Use pictures you are free to use, keep them in an `images` folder and give each one `alt` and `width`.",
+        "Make a picture that opens Google when someone clicks it.",
+        "Then try the bookmarks project in the Projects section.",
       ],
     },
     { note: "The practice window below does not open new tabs, so the `target=\"_blank\"` link may do nothing there. On a normal page it opens a new tab." },

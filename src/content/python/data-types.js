@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "data-types",
   title: "Data types",
-  minutes: 7,
+  minutes: 8,
   body: [
     { definition: "A data type tells Python what kind of value something is, and so what you can do with it." },
     "You can add two numbers, and you can join two pieces of text, but you cannot add a number to text. Python knows the type of every value without you writing it.",
@@ -19,6 +19,8 @@ const lesson = {
         ["`value`", "The value you are asking about or changing"],
       ],
     },
+
+    { tree: ["value", ["number", "int", "float"], "str", "bool", "None"], caption: "The basic kinds of value" },
 
     { heading: "When to check or change types" },
     {
@@ -50,6 +52,19 @@ print("2" + "3")`,
 total = int(boxes) * 6
 print("Total eggs: " + str(total))`,
       output: "Total eggs: 24",
+    },
+
+    { heading: "Typecasting" },
+    "Changing a value from one type to another is called typecasting. A value written straight into the code is a literal: `31` is a number literal and `\"31\"` is a string literal.",
+    {
+      code: `a = str(31)
+b = int("32")
+c = float(32)
+
+print(a, type(a))
+print(b, type(b))
+print(c, type(c))`,
+      output: "31 <class 'str'>\n32 <class 'int'>\n32.0 <class 'float'>",
     },
 
     { heading: "The main types" },

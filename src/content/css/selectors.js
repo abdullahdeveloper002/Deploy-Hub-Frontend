@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "selectors",
   title: "Selectors",
-  minutes: 8,
+  minutes: 11,
   body: [
     { definition: "A selector is the part of a CSS rule that says which elements the rule applies to." },
     "You can pick elements in several ways: by tag name, by class, by id, by an attribute, or by where the element sits in the page.",
@@ -33,6 +33,14 @@ const lesson = {
     "An attribute selector uses square brackets. This styles only email fields.",
     { code: "input[type=\"email\"] {\n  border: 2px solid #2f6b4f;\n}" },
 
+    "The three selectors you will meet first are the element, id and class selectors. An element selector uses the tag name, an id selector starts with `#`, and a class selector starts with a dot.",
+    { code: "h2 {\n  color: blue;\n}\n\n#first {\n  color: white;\n  background: black;\n}\n\n.red {\n  background: red;\n}" },
+    "A comma groups selectors, so you write the declarations only once. Here all three headings and every `div` get blue text.",
+    { code: "h1, h2, h3, div {\n  color: blue;\n}" },
+    "An element and a class written together, with no space, pick only that element with that class. This styles `<p class=\"red\">` but not `<div class=\"red\">`.",
+    { code: "p.red {\n  color: red;\n}" },
+    "The universal selector `*` picks every element. Many sites use it first to remove the browser's default spacing.",
+    { code: "* {\n  margin: 0;\n  padding: 0;\n}" },
     { heading: "Selector reference" },
     { table: [
         ["Selector", "Picks"],
@@ -58,6 +66,13 @@ const lesson = {
         "Adding or removing a space. `p.note` and `p .note` pick different elements.",
         "Writing the dot in HTML. Use `class=\"card\"`, not `class=\".card\"`.",
         "Making one mistake in a comma list. The browser usually throws away the whole rule.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make a `div` with the class `red` that has a red background and white text.",
+        "Give an element the id `first` and style it with `#first`.",
+        "Use one grouped rule to colour `h1`, `h2` and `p` blue.",
+        "Add the class `red` to a `p` and to a `div`, then change `.red` into `p.red`. What stops matching?",
     ] },
     { note: "Prefer classes. They are easy to reuse, and they are easy to override later." },
   ],

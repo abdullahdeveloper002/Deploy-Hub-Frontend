@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "borders-shadows",
   title: "Borders and shadows",
-  minutes: 6,
+  minutes: 8,
   body: [
     { definition: "A border is a line around an element's box, and a box shadow is a soft or sharp copy of the box drawn behind or inside it." },
     "`border` draws a line around a box: width, style and colour. `border-radius` rounds the corners.",
@@ -21,6 +21,11 @@ const lesson = {
         ["`spread`", "Makes the shadow bigger or smaller. Optional"],
     ] },
 
+    "A border has three parts. You can set them one at a time, or all together with the `border` shorthand. Both rules below draw the same border.",
+    { code: ".long {\n  border-width: 2px;\n  border-style: solid;\n  border-color: red;\n}\n\n.short {\n  border: 2px solid red;\n}" },
+    { cells: ["2px", "solid", "red"], under: ["width", "style", "colour"], caption: "The three parts of border: 2px solid red." },
+    "`border-radius` rounds the corners. A bigger value gives a rounder corner.",
+    { code: ".box {\n  border: 2px solid red;\n  border-radius: 7px;\n}" },
     { heading: "When to use borders and shadows" },
     { list: [
         "To separate a card or a field from the background.",
@@ -56,6 +61,11 @@ const lesson = {
         "Putting commas between the parts of one shadow. Commas separate different shadows.",
         "Using a very dark shadow. A shadow with some transparency looks more natural.",
         "Forgetting that a border adds to the size of the box, unless you use `box-sizing: border-box`. A shadow adds nothing.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Draw a 2px solid red border using three separate properties, then again with the shorthand.",
+        "Round the corners of a box with `border-radius`, then try a value of `50%`.",
     ] },
     { note: "A radius of `999px` gives a button fully round ends, whatever its height." },
   ],

@@ -13,6 +13,15 @@ import react from "@/content/react";
 // shape), { code, output } (an example; `output` is optional), { list: [...] },
 // { note: "..." } and { table: [head, ...rows] } do what they say. Quiz text takes `backticks` too.
 //
+// Pictures (modules/learn/components/Diagram.js), each with an optional `caption`:
+//   { flow: ["HTML", "CSS"] }            boxes joined by arrows
+//   { cells: [5, 8], mark: [0], under }  a row of boxes (array, stack, queue)
+//   { layers: ["margin", "border"] }     boxes inside boxes, outside one first
+//   { bars: [["Linear", 100]], unit }    bars to compare numbers
+//   { tree: ["ul", "li", "li"], mark }   [value, ...children]; null = empty place
+//   { graph: { nodes: { A: [0, 0] }, edges: [["A", "B", 4]], directed, mark } }
+//   { chart: { x, series: [["O(n)", values]], xLabel, yLabel } }  up to 5 lines
+//
 // A lesson reads: definition, short explanation, syntax with its parts, usage,
 // examples, reference table, common mistakes, tip.
 const courses = [html, css, javascript, react, python, dsa];

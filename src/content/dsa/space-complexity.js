@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "space-complexity",
   title: "Space complexity",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "Space complexity describes how much extra memory an algorithm needs as its input gets bigger." },
     "Space complexity is the extra memory an algorithm needs as the input grows. It is written with Big-O, just like time.",
@@ -91,6 +91,35 @@ console.log(sumTo(100));`,
       output: "5050",
     },
 
+    { heading: "Seeing the difference" },
+    {
+      bars: [
+        ["Reverse in place", 2],
+        ["Reversed copy", 1000],
+        ["Grid of n × n", 1000000],
+      ],
+      unit: "slots",
+      caption: "Extra memory slots needed when the list has 1,000 items.",
+    },
+    "For recursion, what counts is how deep the calls go, which means how many are waiting at once. Calls that finish before the next one starts do not pile up.",
+    "A loop and a recursion can give the same answer with different memory.",
+    {
+      code: `function withLoop(n) {
+  let result = 1;
+  for (let i = 2; i <= n; i++) result *= i;
+  return result;
+}
+
+function withRecursion(n) {
+  if (n <= 1) return 1;
+  return n * withRecursion(n - 1);
+}
+
+console.log(withLoop(5), withRecursion(5));`,
+      output: "120 120",
+    },
+    { cells: ["f(5)", "f(4)", "f(3)", "f(2)", "f(1)"], under: ["", "", "", "", "top"], mark: [4], caption: "The recursion keeps 5 calls waiting at once." },
+
     { heading: "Time and space complexity" },
     {
       table: [
@@ -112,6 +141,14 @@ console.log(sumTo(100));`,
         "Changing the input in place to save memory when the caller still needs the original.",
       ],
     },
+    { heading: "Practice" },
+    {
+      list: [
+        "What is the space complexity of a recursive function that calculates the factorial of `n`?",
+        "What is it when a loop does the same job?",
+      ],
+    },
+    "Answers: `O(n)` for the recursion, because `n` calls wait on the stack, and `O(1)` for the loop.",
     { note: "Often you can trade memory for speed: store results to avoid doing work twice." },
   ],
   code: `// O(1) space: only one extra variable

@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "units",
   title: "Units",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "A CSS unit says what a number measures, such as pixels, font sizes or parts of the screen." },
     "CSS sizes need a unit. Some are fixed, others depend on something else. The number `0` is the usual exception: a zero length needs no unit.",
@@ -17,6 +17,10 @@ const lesson = {
         ["`calc()`", "Does a sum, and can mix different units"],
     ] },
 
+    { heading: "Why not only pixels?" },
+    "A CSS pixel does not change with the size of the box around it or with the reader's font setting. A layout built only in `px` can be too wide on a phone and too small for someone who needs big text. Relative units depend on something else, so they adapt.",
+    "The common relative units are `em`, `rem`, `%`, `vw` and `vh`. For text, `rem` follows the root element, while `em` follows the parent:",
+    { bars: [["font-size: 2rem", 32], ["font-size: 2em", 40]], unit: "px", caption: "The text size when html uses 16px and the parent uses 20px." },
     { heading: "Which unit to use" },
     { list: [
         "`rem` for text size and most spacing.",
@@ -57,6 +61,12 @@ const lesson = {
         "Using `height: 50%` when the parent has no set height. It then does nothing.",
         "Using `width: 100vw`. With a visible scrollbar it can be wider than the page and cause sideways scrolling.",
         "Nesting elements that use `em` for text. The sizes multiply at each level.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Build a navigation bar that adapts to the screen: use `rem` for text and spacing, and `%` or `vw` for widths.",
+        "Set the text of a parent to `20px`, then compare `font-size: 2em` and `font-size: 2rem` on its child.",
+        "Make a section that is `100vh` high and a box that is `50vw` wide, then resize the window.",
     ] },
     { note: "Use `rem` for text, so it grows when someone makes their font bigger." },
   ],

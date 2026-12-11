@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "functions",
   title: "Functions",
-  minutes: 8,
+  minutes: 10,
   body: [
     { definition: "A function is a named block of code that you can run whenever you need it." },
     "You define it once with `def`, then call it by its name. It can take values in, and it can give a result back with `return`.",
@@ -21,6 +21,8 @@ const lesson = {
         ["`argument`", "The real value you pass in when you call it"],
       ],
     },
+
+    { flow: ["Call area(4, 5)", "width=4, height=5", "Body runs", "Returns 20"], caption: "What happens in one call" },
 
     { heading: "When to write a function" },
     {
@@ -61,6 +63,22 @@ print(total(1, 2, 3, 4))`,
       output: "15\n10",
     },
 
+    { heading: "Built-in and your own" },
+    {
+      table: [
+        ["Kind", "Who wrote it", "Examples"],
+        ["Built-in", "Comes with Python", "`len()`, `print()`, `range()`"],
+        ["User-defined", "You", "`area()`, `greet()`"],
+      ],
+    },
+    "The `def` block is the function definition: it holds the instructions. Writing `greet()` later is the function call: it runs them.",
+    "`print()` starts a new line after it. Give `end` to change that.",
+    {
+      code: `print("Hello", end=" ")
+print("world")`,
+      output: "Hello world",
+    },
+
     { heading: "Kinds of parameters" },
     {
       table: [
@@ -82,6 +100,20 @@ print(total(1, 2, 3, 4))`,
       ],
     },
     { note: "A short text in triple quotes on the first line of a function is called a docstring. Use it to say what the function does." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Write a function that greets the user with `Good day`.",
+        "Write a function that returns the greatest of three numbers.",
+        "Write a function that changes Celsius to Fahrenheit.",
+        "How do you stop `print()` from adding a new line at the end?",
+        "Write a function that changes inches to centimetres (1 inch is 2.54 cm).",
+        "Write a function that removes a given word from a list and strips the spaces from the other words.",
+        "Write a function that prints the multiplication table of a number.",
+        "Write a function that prints `***`, `**`, `*` for `n = 3`.",
+      ],
+    },
   ],
   code: `def to_fahrenheit(celsius):
     """Change a temperature from Celsius to Fahrenheit."""

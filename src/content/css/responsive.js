@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "responsive",
   title: "Responsive design",
-  minutes: 8,
+  minutes: 10,
   body: [
     { definition: "Responsive design means building one page that adjusts its layout to fit different screen sizes and user settings." },
     "A responsive page works on phones and large screens. A media query applies rules only when the screen matches a condition.",
@@ -36,6 +36,11 @@ const lesson = {
     "You can often avoid a query. `clamp()` takes a smallest size, a preferred size and a largest size, so this heading grows with the window.",
     { code: "h1 {\n  font-size: clamp(1.5rem, 1rem + 3vw, 3rem);\n}" },
 
+    "You will often see `only screen` in front of the condition. `screen` means the rules are not used for printing, and `only` was added for very old browsers. This turns the page red on windows up to 800px wide.",
+    { code: "@media only screen and (max-width: 800px) {\n  body {\n    background: red;\n  }\n}" },
+    "A page can have several breakpoints. Start with the phone layout and add wider ones in order, so that later rules win.",
+    { code: ".products { display: grid; gap: 16px; }\n\n@media (min-width: 600px) {\n  .products { grid-template-columns: repeat(2, 1fr); }\n}\n\n@media (min-width: 900px) {\n  .products { grid-template-columns: repeat(3, 1fr); }\n}" },
+    { flow: ["Phone: 1 column", "600px up: 2 columns", "900px up: 3 columns"], caption: "The layout gains columns as the window gets wider." },
     { heading: "Common conditions" },
     { table: [
         ["Condition", "True when"],
@@ -55,6 +60,12 @@ const lesson = {
         "Writing the media query above the normal rule. The later normal rule then wins.",
         "Writing `and(` with no space. The query does not work.",
         "Using large fixed widths that force sideways scrolling on phones.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make a page that is green on large screens, red on medium screens and yellow on small screens.",
+        "Take one of your Flexbox or Grid layouts and make it a single column on a phone.",
+        "Then try the shop project in the Projects section.",
     ] },
     { note: "Change `480px` below to see when the layout switches." },
   ],

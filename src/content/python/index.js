@@ -1,30 +1,39 @@
 import introductionLesson from "@/content/python/introduction";
+import firstProgramLesson from "@/content/python/first-program";
+import modulesLesson from "@/content/python/modules";
 import variablesLesson from "@/content/python/variables";
 import dataTypesLesson from "@/content/python/data-types";
 import numbersLesson from "@/content/python/numbers";
+import booleansOperatorsLesson from "@/content/python/booleans-operators";
+import userInputLesson from "@/content/python/user-input";
 import stringsLesson from "@/content/python/strings";
 import stringFormattingLesson from "@/content/python/string-formatting";
-import userInputLesson from "@/content/python/user-input";
-import booleansOperatorsLesson from "@/content/python/booleans-operators";
+import listsLesson from "@/content/python/lists";
+import tuplesLesson from "@/content/python/tuples";
+import dictionariesLesson from "@/content/python/dictionaries";
+import setsLesson from "@/content/python/sets";
 import conditionsLesson from "@/content/python/conditions";
 import loopsLesson from "@/content/python/loops";
 import functionsLesson from "@/content/python/functions";
-import listsLesson from "@/content/python/lists";
-import tuplesLesson from "@/content/python/tuples";
-import setsLesson from "@/content/python/sets";
-import dictionariesLesson from "@/content/python/dictionaries";
-import comprehensionsLesson from "@/content/python/comprehensions";
-import scopeLesson from "@/content/python/scope";
-import lambdaSortingLesson from "@/content/python/lambda-sorting";
-import modulesLesson from "@/content/python/modules";
-import errorsLesson from "@/content/python/errors";
+import recursionLesson from "@/content/python/recursion";
+import filesLesson from "@/content/python/files";
 import classesLesson from "@/content/python/classes";
+import classAttributesLesson from "@/content/python/class-attributes";
 import inheritanceLesson from "@/content/python/inheritance";
+import propertiesOperatorsLesson from "@/content/python/properties-operators";
 import iteratorsGeneratorsLesson from "@/content/python/iterators-generators";
+import errorsLesson from "@/content/python/errors";
+import scopeLesson from "@/content/python/scope";
+import comprehensionsLesson from "@/content/python/comprehensions";
+import lambdaSortingLesson from "@/content/python/lambda-sorting";
+import mapFilterReduceLesson from "@/content/python/map-filter-reduce";
+import virtualEnvironmentsLesson from "@/content/python/virtual-environments";
 import datesLesson from "@/content/python/dates";
 import jsonLesson from "@/content/python/json";
 import regularExpressionsLesson from "@/content/python/regular-expressions";
-import filesLesson from "@/content/python/files";
+import snakeWaterGunLesson from "@/content/python/snake-water-gun";
+import perfectGuessLesson from "@/content/python/perfect-guess";
+import studentLibraryLesson from "@/content/python/student-library";
 
 // The Python course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -35,24 +44,40 @@ const course = {
   description: "From your first line to data, functions, classes and files.",
   sections: [
     {
+      title: "Getting started",
+      lessons: [introductionLesson, firstProgramLesson, modulesLesson],
+    },
+    {
       title: "Basics",
-      lessons: [introductionLesson, variablesLesson, dataTypesLesson, numbersLesson, stringsLesson, stringFormattingLesson, userInputLesson, booleansOperatorsLesson, conditionsLesson, loopsLesson, functionsLesson],
+      lessons: [variablesLesson, dataTypesLesson, numbersLesson, booleansOperatorsLesson, userInputLesson, stringsLesson, stringFormattingLesson],
     },
     {
       title: "Collections",
-      lessons: [listsLesson, tuplesLesson, setsLesson, dictionariesLesson, comprehensionsLesson],
+      lessons: [listsLesson, tuplesLesson, dictionariesLesson, setsLesson],
     },
     {
-      title: "Going deeper",
-      lessons: [scopeLesson, lambdaSortingLesson, modulesLesson, errorsLesson],
+      title: "Choices, loops and functions",
+      lessons: [conditionsLesson, loopsLesson, functionsLesson, recursionLesson],
+    },
+    {
+      title: "Files",
+      lessons: [filesLesson],
     },
     {
       title: "Objects",
-      lessons: [classesLesson, inheritanceLesson, iteratorsGeneratorsLesson],
+      lessons: [classesLesson, classAttributesLesson, inheritanceLesson, propertiesOperatorsLesson, iteratorsGeneratorsLesson],
+    },
+    {
+      title: "Going deeper",
+      lessons: [errorsLesson, scopeLesson, comprehensionsLesson, lambdaSortingLesson, mapFilterReduceLesson, virtualEnvironmentsLesson],
     },
     {
       title: "Working with data",
-      lessons: [datesLesson, jsonLesson, regularExpressionsLesson, filesLesson],
+      lessons: [datesLesson, jsonLesson, regularExpressionsLesson],
+    },
+    {
+      title: "Projects",
+      lessons: [snakeWaterGunLesson, perfectGuessLesson, studentLibraryLesson],
     },
   ],
 };

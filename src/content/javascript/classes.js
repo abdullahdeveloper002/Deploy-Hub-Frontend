@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "classes",
   title: "Classes",
-  minutes: 7,
+  minutes: 11,
   body: [
     { definition: "A class is a plan for making objects that have the same kind of data and methods. Each object made from it is called an instance." },
     "A class is a template for objects. `constructor` sets up each new one, and `extends` builds on another class.",
@@ -22,6 +22,8 @@ const lesson = {
         ["`new Name()`", "Makes an instance"],
       ],
     },
+
+    { tree: ["Animal", "Dog", "Monkey"], caption: "Dog and Monkey both extend Animal" },
 
     { heading: "When to use classes" },
     {
@@ -100,6 +102,69 @@ console.log(Square.unit().describe());`,
       output: "A square with side 4\nA square with side 1",
     },
 
+    "A child class can write its own version of a parent method. This is called method overriding. Inside it, `super.method()` still runs the parent's version.",
+    {
+      code: `class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+  run() {
+    console.log(this.name + " runs");
+  }
+}
+
+class Monkey extends Animal {
+  hide() {
+    console.log(this.name + " hides");
+  }
+  run() {
+    super.run();
+    this.hide();
+  }
+}
+
+new Monkey("Momo").run();`,
+      output: "Momo runs\nMomo hides",
+    },
+    "If a child class has no `constructor`, JavaScript adds one for you that passes every argument to the parent: `constructor(...args) { super(...args); }`. If you write your own, call `super()` before you use `this`.",
+    {
+      code: `class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Monkey extends Animal {}
+
+const momo = new Monkey("Momo");
+console.log(momo.name);
+console.log(momo instanceof Monkey, momo instanceof Animal);`,
+      output: "Momo\ntrue true",
+    },
+    "A getter runs when you read a property, and a setter runs when you give it a value, so the setter can check it. Store the real value under another name, such as `_name`.",
+    {
+      code: `class Person {
+  constructor(name) {
+    this.name = name; // this calls the setter
+  }
+  get name() {
+    return this._name;
+  }
+  set name(value) {
+    if (value.trim() === "") {
+      console.log("A name cannot be empty");
+      return;
+    }
+    this._name = value;
+  }
+}
+
+const person = new Person("Muhammad Abdullah");
+person.name = "   ";
+console.log(person.name);`,
+      output: "A name cannot be empty\nMuhammad Abdullah",
+    },
+
     { heading: "Class keyword reference" },
     {
       table: [
@@ -123,6 +188,18 @@ console.log(Square.unit().describe());`,
         "Using `this` in a child constructor before calling `super()`.",
         "Putting commas between methods. A class body does not use them.",
         "Using a class before the line that declares it.",
+        "Giving a getter and the stored property the same name, such as `return this.name` inside `get name()`. It calls itself until the program stops.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a `User` class with a constructor and a few methods.",
+        "Make a `Complex` class for complex numbers. The constructor sets the real and the imaginary part.",
+        "Add a method that adds two complex numbers.",
+        "Use getters and setters for the two parts.",
+        "Make a `Student` class from a `Human` class and override one method.",
+        "Use `instanceof` to check whether a student is also a `Human`.",
       ],
     },
     { note: "If you only need one object, a plain object with `{ }` is simpler than a class." },

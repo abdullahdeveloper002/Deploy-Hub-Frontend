@@ -3,11 +3,12 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "grid",
   title: "Grid",
-  minutes: 8,
+  minutes: 12,
   body: [
     { definition: "CSS Grid is a layout method that places the children of a container into rows and columns." },
     "Grid lays items out in rows and columns at the same time. `grid-template-columns` describes the columns.",
     "`repeat(3, 1fr)` makes three equal columns. The `fr` unit means one share of the free space.",
+    "Only the direct children of a grid container become grid items. Elements deeper inside are not placed by the grid.",
 
     { heading: "Syntax" },
     { syntax: ".container {\n  display: grid;\n  grid-template-columns: sizes;\n  grid-template-rows: sizes;\n  gap: length;\n}\n\n.item {\n  grid-column: start / end;\n  grid-row: start / end;\n}" },
@@ -20,6 +21,15 @@ const lesson = {
     ] },
     "A grid with three columns has four column lines. `grid-column: 1 / 3` covers the first two columns, and `span 2` means two columns wide.",
 
+    { heading: "Columns, rows and gaps" },
+    "`grid-template-columns` gives the width of each column, and `grid-template-rows` the height of each row. Here there are three columns, and `auto` takes the width that is left.",
+    { code: ".container {\n  display: grid;\n  grid-template-columns: 80px 120px auto;\n  grid-template-rows: 70px 150px;\n}" },
+    "`row-gap` sets the space between rows and `column-gap` the space between columns. `gap` sets both: with two values the first is for rows and the second for columns.",
+    { code: ".container {\n  display: grid;\n  gap: 40px 100px; /* rows 40px, columns 100px */\n}" },
+    "Older code uses `grid-row-gap`, `grid-column-gap` and `grid-gap`. They still work, but write the shorter names today.",
+    "`justify-content` and `align-content` move the whole grid inside its container, across and down. You see the effect when the columns or rows are smaller than the container.",
+    { code: ".container {\n  display: grid;\n  height: 400px;\n  grid-template-columns: 80px 80px;\n  justify-content: center;\n  align-content: center;\n}" },
+    { bars: [["First column: 1fr", 100], ["Second column: 2fr", 200], ["Third column: 1fr", 100]], unit: "px", caption: "grid-template-columns: 1fr 2fr 1fr in a 400px container with no gap." },
     { heading: "When to use Grid" },
     { list: [
         "Galleries and lists of cards in equal columns.",
@@ -36,6 +46,9 @@ const lesson = {
     "Named areas draw the layout as text. The header stretches over both columns.",
     { code: ".page {\n  display: grid;\n  grid-template-columns: 200px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"nav    main\";\n}\nheader { grid-area: header; }\nnav    { grid-area: nav; }\nmain   { grid-area: main; }" },
 
+    "An item can cover several columns with `grid-column`, and several rows with `grid-row`. Give a start line and an end line, or a start line and `span` with a count.",
+    { code: ".item { grid-column: 1 / 5; }       /* from line 1 to line 5: four columns */\n.item { grid-column: 1 / span 3; }  /* start at line 1, cover 3 columns */\n.item { grid-row: 1 / span 2; }     /* cover 2 rows */" },
+    { cells: ["A", "A", "A", "B"], mark: [0, 1, 2], under: ["col 1", "col 2", "col 3", "col 4"], caption: "Item A has grid-column: 1 / span 3 in a grid of four columns." },
     { heading: "Properties and values" },
     { table: [
         ["Property", "Example value", "What it does"],
@@ -57,6 +70,12 @@ const lesson = {
         "Counting columns instead of lines. The end line of a third column is 4.",
         "Expecting `1fr` columns to stay equal when one holds very wide content. Use `minmax(0, 1fr)`.",
         "Forgetting the quotes around each row in `grid-template-areas`.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Use Grid to make a header that spans the whole width, with the content below it.",
+        "Build the layouts from the Flexbox practice again with Grid.",
+        "In a four-column grid, make one item cover three columns and another cover two rows.",
     ] },
     { note: "In the playground, the first item uses `span 2`, so the first row holds only items 1 and 2." },
   ],

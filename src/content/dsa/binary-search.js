@@ -9,6 +9,10 @@ const lesson = {
     "Binary search finds a value in a sorted array by looking in the middle and throwing away half each time.",
     "A million items need at most 20 looks. A linear search, which checks one item after another, may need a million.",
 
+    { heading: "A search for 42" },
+    { cells: [4, 10, 15, 23, 42, 57], mark: [2], under: ["low", "", "mid", "", "", "high"], caption: "Look 1: 15 is smaller than 42, so drop the left half." },
+    { cells: [4, 10, 15, 23, 42, 57], mark: [4], under: ["", "", "", "low", "mid", "high"], caption: "Look 2: the middle of what is left is 42. Found." },
+
     { heading: "How it works" },
     {
       list: [
@@ -118,6 +122,14 @@ console.log(squareRoot(81));`,
       ],
     },
     "Sorting first costs `O(n log n)`. For a single search of unsorted data, a linear search is cheaper.",
+    {
+      bars: [
+        ["Linear search", 1000000],
+        ["Binary search", 20],
+      ],
+      unit: "looks",
+      caption: "Most looks needed in a list of 1,000,000 items.",
+    },
 
     { heading: "Common mistakes" },
     {

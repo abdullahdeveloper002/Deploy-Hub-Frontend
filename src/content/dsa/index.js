@@ -1,11 +1,21 @@
+import whatIsDsaLesson from "@/content/dsa/what-is-dsa";
+import memoryLayoutLesson from "@/content/dsa/memory-layout";
 import bigOLesson from "@/content/dsa/big-o";
+import asymptoticNotationsLesson from "@/content/dsa/asymptotic-notations";
+import bestWorstAverageLesson from "@/content/dsa/best-worst-average";
 import spaceComplexityLesson from "@/content/dsa/space-complexity";
+import complexityPracticeLesson from "@/content/dsa/complexity-practice";
+import arrayOperationsLesson from "@/content/dsa/array-operations";
 import twoPointersLesson from "@/content/dsa/two-pointers";
 import slidingWindowLesson from "@/content/dsa/sliding-window";
 import prefixSumsLesson from "@/content/dsa/prefix-sums";
 import stacksLesson from "@/content/dsa/stacks";
 import queuesLesson from "@/content/dsa/queues";
 import linkedListsLesson from "@/content/dsa/linked-lists";
+import linkedListOperationsLesson from "@/content/dsa/linked-list-operations";
+import circularLinkedListsLesson from "@/content/dsa/circular-linked-lists";
+import doublyLinkedListsLesson from "@/content/dsa/doubly-linked-lists";
+import stackApplicationsLesson from "@/content/dsa/stack-applications";
 import hashMapsLesson from "@/content/dsa/hash-maps";
 import heapsLesson from "@/content/dsa/heaps";
 import graphsLesson from "@/content/dsa/graphs";
@@ -38,15 +48,19 @@ const course = {
   sections: [
     {
       title: "Foundations",
-      lessons: [bigOLesson, spaceComplexityLesson],
+      lessons: [
+        whatIsDsaLesson,
+        memoryLayoutLesson,
+        bigOLesson,
+        asymptoticNotationsLesson,
+        bestWorstAverageLesson,
+        spaceComplexityLesson,
+        complexityPracticeLesson,
+      ],
     },
     {
       title: "Arrays and strings",
-      lessons: [twoPointersLesson, slidingWindowLesson, prefixSumsLesson],
-    },
-    {
-      title: "Data structures",
-      lessons: [stacksLesson, queuesLesson, linkedListsLesson, hashMapsLesson, heapsLesson, graphsLesson],
+      lessons: [arrayOperationsLesson, twoPointersLesson, slidingWindowLesson, prefixSumsLesson],
     },
     {
       title: "Searching and sorting",
@@ -59,6 +73,21 @@ const course = {
         mergeSortLesson,
         quickSortLesson,
         countingSortLesson,
+      ],
+    },
+    {
+      title: "Data structures",
+      lessons: [
+        linkedListsLesson,
+        linkedListOperationsLesson,
+        circularLinkedListsLesson,
+        doublyLinkedListsLesson,
+        stacksLesson,
+        stackApplicationsLesson,
+        queuesLesson,
+        hashMapsLesson,
+        heapsLesson,
+        graphsLesson,
       ],
     },
     {

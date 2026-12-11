@@ -76,6 +76,12 @@
   --code-name: #245f94;
   --code-string: #985014;
   --code-number: #7b3fa0;
+  /* Line colours in charts, in this order (checked for colour blindness). */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
   /* Control corners and heights. `.dash` makes the heights denser below. */
   --radius-control: 0.5rem;
   --h-sm: 2rem;
@@ -119,6 +125,11 @@
   --code-name: #8cc0ea;
   --code-string: #e5b98a;
   --code-number: #cbaaec;
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
   color-scheme: dark;
 }
 

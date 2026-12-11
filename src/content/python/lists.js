@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "lists",
   title: "Lists",
-  minutes: 8,
+  minutes: 10,
   body: [
     { definition: "A list holds many values in order, under one name. You can change it after you make it." },
     "Lists are written with square brackets. Like strings, they count positions from `0`.",
@@ -19,6 +19,17 @@ const lesson = {
         ["`.method(value)`", "Runs a list tool, such as `.append()`"],
       ],
     },
+
+    "A list can hold values of different types at once. You read it by index, and slice it, just like a string.",
+    {
+      code: `items = [7, 9.5, "Abdullah", True]
+
+print(items[0])
+print(items[2])
+print(items[1:3])`,
+      output: "7\nAbdullah\n[9.5, 'Abdullah']",
+    },
+    { cells: ["7", "9.5", "Abdullah", "True"], mark: [1, 2], caption: "items[1:3] takes positions 1 and 2" },
 
     { heading: "When to use a list" },
     {
@@ -87,6 +98,8 @@ print(c)`,
       output: "[1, 2, 3]\n[1, 2]",
     },
 
+    { graph: { nodes: { a: [0, 0], b: [0, 1], "[1, 2, 3]": [2, 0.5], c: [0, 2], "[1, 2]": [2, 2] }, edges: [["a", "[1, 2, 3]"], ["b", "[1, 2, 3]"], ["c", "[1, 2]"]], directed: true }, caption: "a and b share one list. c has its own copy." },
+
     { heading: "Common mistakes" },
     {
       list: [
@@ -96,6 +109,15 @@ print(c)`,
       ],
     },
     { note: "`items[-1]` is a quick way to get the last item." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Read seven fruit names with `input()` and store them in a list.",
+        "Read the marks of six students and print them in sorted order.",
+        "Add up a list of four numbers.",
+      ],
+    },
   ],
   code: `basket = ["bread", "milk"]
 

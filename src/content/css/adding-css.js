@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "adding-css",
   title: "Adding CSS",
-  minutes: 6,
+  minutes: 8,
   body: [
     { definition: "Adding CSS means connecting style rules to an HTML page, so the browser knows how to show it." },
     "A CSS rule has a selector and declarations: `p { color: green; }`.",
@@ -19,6 +19,10 @@ const lesson = {
     ] },
     "In the `<link>` tag, `rel=\"stylesheet\"` says what the file is, and `href` says where to find it.",
 
+    { heading: "Which one wins" },
+    "An inline style is the strongest of the three. It overrides rules from an external file and from a `<style>` block, unless a rule is marked `!important`.",
+    "Between a file and a `<style>` block neither is stronger. If two rules with the same selector set the same property, the one the browser reads later wins.",
+    { flow: ["Browser default", "File or <style>", "style attribute"], caption: "Each step overrides the one before it." },
     { heading: "When to use each way" },
     { list: [
         "Use an external file for almost every real website. You edit one file and all pages change.",
@@ -47,6 +51,13 @@ const lesson = {
         "Putting `<style>` tags inside a `.css` file.",
         "Using `// text` as a comment. CSS does not support it, and it can break the rule that follows.",
         "Using inline styles everywhere. They are hard to change and they override your style rules.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make an element with `id=\"head\"` and give it a background colour with an inline style.",
+        "Remove the inline style and set the colour for `#head` in a `<style>` block.",
+        "Move the same rule into a `.css` file and link it. Check that all three ways work.",
+        "Use all three at once with three different colours. Which colour do you see, and why?",
     ] },
     { note: "When two rules are equally strong, the one written last wins." },
   ],

@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "lists-and-tables",
   title: "Styling lists and tables",
-  minutes: 9,
+  minutes: 10,
   body: [
     { definition: "CSS can change the markers of a list, and the borders, spacing and colours of a table." },
     "Lists and tables already have a basic style from the browser. Lists have bullets or numbers and a space on the left. Tables have no lines and little room inside the cells. A few rules make both much easier to read.",
@@ -35,6 +35,14 @@ const lesson = {
     "A wide table gets a wrapper that scrolls sideways. In the HTML, give the wrapper `tabindex=\"0\"` so the keyboard can scroll it.",
     { code: ".table-wrap {\n  overflow-x: auto;\n}" },
 
+    "`list-style` is a shorthand for the type, position and image of the marker. In this rule the picture replaces the square. The square is the backup if the picture cannot load.",
+    { code: "ul {\n  list-style: square inside url(\"star.png\");\n}" },
+    { table: [
+        ["Part of the shorthand", "Same as"],
+        ["`square`", "`list-style-type`"],
+        ["`inside`", "`list-style-position`"],
+        ["`url(\"star.png\")`", "`list-style-image`"],
+    ] },
     { heading: "List and table properties" },
     { table: [
         ["Property", "Values", "What it does"],
@@ -56,6 +64,11 @@ const lesson = {
         "Using `margin` on a cell. It has no effect, so use `padding` or `border-spacing`.",
         "Using a table to lay out a page. Tables are for data in rows and columns.",
         "Removing bullets and expecting nothing else to change. Safari may stop telling screen reader users it is a list. Add `role=\"list\"` in the HTML if that matters.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Use a `ul` to try `list-style` with different types, then with `inside` and `outside`.",
+        "Turn a list of links into a menu with no bullets.",
     ] },
     { note: "Line up columns of numbers to the right. The digits are then much easier to compare." },
   ],

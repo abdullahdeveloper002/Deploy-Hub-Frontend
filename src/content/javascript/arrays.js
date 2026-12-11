@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "arrays",
   title: "Arrays",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "An array is a value that holds many values in order. Each value is called an item or element, and each has a numbered position called an index." },
     "An array is an ordered list. Positions start at 0.",
@@ -21,6 +21,9 @@ const lesson = {
         ["`list.length`", "How many items there are"],
       ],
     },
+
+    { cells: [1, 7, 9, 21], mark: [0], caption: "The first item is at index 0. The length here is 4" },
+    "An array may mix types, as in `[7, \"Sam\", false]`. Arrays are mutable, which means their items can be changed. An array is a special kind of object, so `typeof` says `\"object\"`.",
 
     { heading: "When to use arrays" },
     {
@@ -61,6 +64,41 @@ console.log(days.slice(0, 2));`,
       output: `["Mon","Tue","Wed","Thu"]\n["Mon","Tue"]`,
     },
 
+    "`toString` and `join` turn an array into text. `concat` makes a new, longer array and leaves the old ones alone.",
+    {
+      code: `const n = [7, 9, 13];
+console.log(typeof n);
+console.log(n.toString());
+console.log(n.join("-"));
+console.log(n.concat([1, 2], [3]));
+console.log(n);`,
+      output: "object\n7,9,13\n7-9-13\n[7,9,13,1,2,3]\n[7,9,13]",
+    },
+    "The `delete` operator removes an item but leaves an empty place, so the length stays the same. To remove an item properly, use `splice`.",
+    {
+      code: `const d = [7, 8, 9, 10];
+delete d[1];
+console.log(d.length, d[1]);
+
+d.splice(1, 1); // takes out the empty place
+console.log(d);`,
+      output: "4 undefined\n[7,9,10]",
+    },
+
+    { heading: "What each method gives back" },
+    {
+      table: [
+        ["Method", "Gives back", "Changes the array"],
+        ["`push`, `unshift`", "The new length", "Yes"],
+        ["`pop`, `shift`", "The removed item", "Yes"],
+        ["`splice`", "An array of the removed items", "Yes"],
+        ["`sort`, `reverse`", "The same array", "Yes"],
+        ["`slice`, `concat`", "A new array", "No"],
+        ["`join`, `toString`", "A string", "No"],
+      ],
+    },
+    "`splice(start, count, item1, item2)` starts at `start`, removes `count` items and puts the new items there.",
+
     { heading: "Array method reference" },
     {
       table: [
@@ -86,6 +124,13 @@ console.log(days.slice(0, 2));`,
         "Reading `list[list.length]`. It is always `undefined`.",
         "Writing `const copy = list`. Both names point to the same array. Copy with `[...list]`.",
         "Comparing arrays with `===`. It checks whether they are the same array, not whether the items match.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Make an array of numbers, and add numbers that the user types. On a web page you can ask with `prompt`.",
+        "Keep adding numbers until the user types `0`.",
       ],
     },
     { note: "A `const` array can still be changed with `push` and other methods. You only cannot give the name a different array." },

@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "transitions",
   title: "Transitions",
-  minutes: 6,
+  minutes: 9,
   body: [
     { definition: "A CSS transition makes a property change smoothly over a period of time instead of at once." },
     "A transition needs a change to happen, for example when the mouse moves over an element or a script adds a class. It then draws the steps in between for you.",
@@ -19,6 +19,11 @@ const lesson = {
         ["`delay`", "How long to wait before starting. Optional"],
     ] },
 
+    "The shorthand takes up to four parts. When there are two time values, the first is the duration and the second is the delay.",
+    { code: ".box {\n  transition: width 3s ease-in 2s;\n}" },
+    { cells: ["width", "3s", "ease-in", "2s"], under: ["property", "duration", "timing", "delay"], caption: "Wait 2 seconds, then change the width over 3 seconds, starting slowly." },
+    "Separate several properties with commas. Each one has its own times, and the delay can be left out.",
+    { code: ".panel {\n  transition: opacity 1s ease-out 1s, transform 2s ease-in;\n}" },
     { heading: "When to use transitions" },
     { list: [
         "To soften colour changes on buttons and links.",
@@ -46,12 +51,19 @@ const lesson = {
     ] },
     "`ease-in` starts slowly, `ease-out` ends slowly, and `linear` keeps the same speed.",
 
+    { chart: { x: ["0%", "25%", "50%", "75%", "100%"], series: [["linear", [0, 25, 50, 75, 100]], ["ease-in", [0, 9, 32, 62, 100]], ["ease-out", [0, 38, 68, 91, 100]], ["ease-in-out", [0, 13, 50, 87, 100]]], xLabel: "Time passed", yLabel: "Percent of the change done" }, caption: "How far each timing function has moved at each moment." },
     { heading: "Common mistakes" },
     { list: [
         "Writing the transition only in the `:hover` rule. The change back then happens at once.",
         "Leaving out the unit. Write `0.3s`, not `0.3`.",
         "Expecting a change to or from `height: auto` to be smooth. In many browsers it jumps.",
         "Expecting `display` or `font-family` to fade. They have no steps in between.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make a thin progress bar that grows from 0% to 100% width with a transition when you hover its track.",
+        "Change two properties at once, giving one of them a delay.",
+        "Try each timing function on the same box and watch the difference.",
     ] },
     { note: "Short transitions, around 0.2s to 0.4s, feel quick. `transform` and `opacity` are the smoothest to animate." },
   ],

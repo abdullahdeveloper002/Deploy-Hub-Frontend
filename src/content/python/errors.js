@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "errors",
   title: "Errors and exceptions",
-  minutes: 8,
+  minutes: 10,
   body: [
     { definition: "An exception is an error that happens while a program is running. If nothing handles it, the program stops." },
     "You can catch an exception with `try` and `except`, so your program can respond and carry on. A `SyntaxError` is different: it is found before the program starts.",
@@ -20,6 +20,8 @@ const lesson = {
         ["`finally`", "Optional. Runs in every case, for cleaning up"],
       ],
     },
+
+    { flow: ["Run try", "except or else", "finally", "Carry on"], caption: "except runs after an error, else when there was none" },
 
     { heading: "When to catch errors" },
     {
@@ -71,6 +73,24 @@ except ValueError as error:
       output: "Age cannot be negative",
     },
 
+    "Give each kind of error its own `except`. Python uses the first one that matches, so put `except Exception` last: it catches the rest.",
+    {
+      code: `def divide(a, b):
+    try:
+        print(a / b)
+    except ZeroDivisionError:
+        print("Cannot divide by zero")
+    except TypeError:
+        print("Numbers only")
+    except Exception as error:
+        print("Something else:", error)
+
+divide(8, 2)
+divide(8, 0)
+divide(8, "2")`,
+      output: "4.0\nCannot divide by zero\nNumbers only",
+    },
+
     { heading: "Common exceptions" },
     {
       table: [
@@ -104,6 +124,14 @@ except ValueError as error:
       ],
     },
     { note: "To catch two kinds of error in one place, use brackets: `except (ValueError, TypeError):`." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Open `1.txt`, `2.txt` and `3.txt`. For a missing file, print a message and carry on.",
+        "Print `a / b` for two whole numbers. When `b` is 0, print `Infinite` by handling `ZeroDivisionError`.",
+      ],
+    },
   ],
   code: `values = ["10", "5", "apple", "0"]
 

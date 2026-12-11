@@ -10,6 +10,9 @@ const lesson = {
     "JavaScript has a built-in `sort` method. You tell it the order with a compare function.",
     "A sort is stable when items that count as equal stay in their original order. The built-in `sort` is stable.",
 
+    { cells: [12, 7, 18, 1, 8], caption: "Before sorting." },
+    { cells: [1, 7, 8, 12, 18], caption: "After sorting, smallest to largest." },
+
     { heading: "How bubble sort works" },
     {
       list: [
@@ -100,6 +103,16 @@ console.log(list, passes);`,
       ],
     },
     "The language does not fix how the built-in `sort` works inside. In modern engines you can expect about `O(n log n)`.",
+    {
+      bars: [
+        ["Bubble sort", 499500],
+        ["Selection sort", 499500],
+        ["Insertion sort", 499500],
+        ["Merge sort", 8977],
+      ],
+      unit: "comparisons",
+      caption: "Most comparisons needed to sort 1,000 items.",
+    },
 
     { heading: "Common mistakes" },
     {

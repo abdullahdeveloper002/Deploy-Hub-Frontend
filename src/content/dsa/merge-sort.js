@@ -10,6 +10,11 @@ const lesson = {
     "It always costs `O(n log n)` and needs `O(n)` extra space.",
     "This style is called divide and conquer: break a problem into smaller ones, solve them and combine the answers. A list with one item is already sorted, so the splitting stops there.",
 
+    {
+      tree: ["4 2 3 1", ["4 2", "4", "2"], ["3 1", "3", "1"]],
+      caption: "Split until each piece has one item. Merging then goes back up the same tree.",
+    },
+
     { heading: "How it works" },
     {
       list: [

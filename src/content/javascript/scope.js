@@ -21,6 +21,8 @@ const lesson = {
       ],
     },
 
+    { layers: ["Global scope: the whole script", "Function scope: inside a function", "Block scope: inside { }"], caption: "Inner code can look outwards, never inwards" },
+
     { heading: "When scope matters" },
     {
       list: [

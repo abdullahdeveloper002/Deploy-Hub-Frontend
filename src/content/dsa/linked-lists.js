@@ -3,12 +3,52 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "linked-lists",
   title: "Linked lists",
-  minutes: 8,
+  minutes: 10,
   body: [
     { definition: "A linked list is a sequence of nodes, where each node holds a value and a link to the node after it." },
     "A linked list is a chain of nodes. Each node holds a value and a pointer to the next node.",
     "Adding at the front is `O(1)`, but finding the item at position `k` means walking `k` nodes.",
     "The first node is called the head. The last node's `next` is `null`, which marks the end. JavaScript has no built-in linked list, so you build one from objects.",
+
+    {
+      graph: {
+        nodes: { head: [0, 0], 7: [1, 0], 10: [2, 0], 11: [3, 0], null: [4, 0] },
+        edges: [["head", "7"], ["7", "10"], ["10", "11"], ["11", "null"]],
+        directed: true,
+      },
+      caption: "Each arrow is a link. The last one points to `null`.",
+    },
+
+    { heading: "Array or linked list?" },
+    "An array keeps its items side by side in memory, so it can jump to any position. The nodes of a linked list can be anywhere in memory. Each one remembers where the next one is.",
+    { cells: [7, 10, 11], caption: "An array: the items sit next to each other." },
+    "In C that link is a pointer, which is a memory address. In JavaScript it is a reference to the next object.",
+    {
+      table: [
+        ["Point", "Array", "Linked list"],
+        ["In memory", "Side by side", "Anywhere"],
+        ["Size", "Fixed in C. A JavaScript array grows by itself", "Grows one node at a time"],
+        ["Jump to position `k`", "Yes", "No, you walk there"],
+        ["Extra memory", "Little", "One link for every node"],
+      ],
+    },
+    "A node can be described as a class that refers to another node of the same class.",
+    {
+      code: `class Node {
+  constructor(value, next = null) {
+    this.value = value;
+    this.next = next;
+  }
+}
+
+const third = new Node(11);
+const second = new Node(10, third);
+const first = new Node(7, second);
+
+console.log(first.value, first.next.value, first.next.next.value);
+console.log(third.next);`,
+      output: "7 10 11\nnull",
+    },
 
     { heading: "How it works" },
     {
@@ -115,6 +155,13 @@ console.log(remove(list, 1));`,
         "Forgetting the special case where the node to change is the head.",
         "Reading `node.next` when `node` is `null`, which throws a `TypeError`.",
         "Walking with `head` itself, so the start of the list is lost. Use a separate variable.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Write a function that counts the nodes of a list.",
+        "Write a function that returns `true` if a value is in the list.",
       ],
     },
     { note: "Draw the nodes and arrows on paper before you change any links." },

@@ -9,6 +9,16 @@ const lesson = {
     "BFS visits a graph level by level: first all neighbours, then their neighbours. It uses a queue.",
     "In a graph without weights, it finds the shortest path, meaning the path with the fewest edges.",
 
+    {
+      graph: {
+        nodes: { A: [0, 1], B: [1, 0], C: [1, 2], D: [2, 1], E: [3, 1] },
+        edges: [["A", "B"], ["A", "C"], ["B", "D"], ["C", "D"], ["D", "E"]],
+        directed: true,
+        mark: ["A"],
+      },
+      caption: "Starting at A, BFS visits A, then B and C, then D, then E.",
+    },
+
     { heading: "How it works" },
     {
       list: [

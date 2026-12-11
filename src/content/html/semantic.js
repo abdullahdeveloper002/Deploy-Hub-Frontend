@@ -3,10 +3,10 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "semantic",
   title: "Semantic layout",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "A semantic element is a tag whose name says what its content is for, such as `<nav>` for navigation." },
-    "Semantic tags say what a part of the page is for. They help search engines and screen readers, and make your code easier to read.",
+    "Semantic tags say what a part of the page is for. They help search engines and screen readers, make your code easier to read and give visitors a better page.",
     "A `<div>` can hold the same content, but it says nothing about it. Most semantic tags look just like a `<div>` until you add CSS.",
 
     { heading: "Syntax" },
@@ -30,6 +30,9 @@ const lesson = {
         ["`<footer>`", "Contact details, copyright and similar"],
       ],
     },
+
+    "A common plan is `<header>`, `<main>` and `<footer>`. The menu in `<nav>` often sits inside the header. Inside `<main>` go sections, articles and asides.",
+    { tree: ["body", ["header", "nav"], ["main", ["section", "article"], "aside"], "footer"], caption: "A common plan for a page." },
 
     { heading: "When to use semantic tags" },
     {
@@ -67,6 +70,25 @@ const lesson = {
 </figure>`,
     },
 
+    "A whole page built from the common plan. An `<aside>` holds things beside the main subject, such as tips or adverts.",
+    {
+      code: `<header>
+  <nav><a href="/">Home</a> <a href="/books">Books</a></nav>
+</header>
+<main>
+  <section>
+    <h1>New books</h1>
+    <article>
+      <h2>A guide to birds</h2>
+      <p>It arrived this week.</p>
+    </article>
+  </section>
+  <aside>Members borrow for free.</aside>
+</main>
+<footer>City Library</footer>`,
+    },
+    "A page can work without these tags, but with them it is easier to read and to understand.",
+
     { heading: "Semantic elements" },
     {
       table: [
@@ -91,6 +113,13 @@ const lesson = {
         "Confusing `<header>` with `<head>`. `<header>` is visible content, `<head>` is information about the page.",
         "Using `<section>` only as a box for styling. Use `<div>` for that.",
         "Wrapping every small group of links in `<nav>`. Keep it for important navigation.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Build a page with a `<header>` that holds a `<nav>`, a `<main>` with a section, an article and an aside, and a `<footer>`.",
+        "Replace every `<div>` in one of your old pages with a semantic tag, where one fits.",
       ],
     },
     { note: "Ask what the content is. If a tag name answers that question, use it." },

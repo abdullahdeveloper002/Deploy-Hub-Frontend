@@ -40,6 +40,7 @@ const lesson = {
   pages/
     about.html`,
     },
+    { tree: ["website", "index.html", ["images", "cat.jpg"], ["pages", "about.html"]], caption: "The same folders drawn as a tree." },
     "In `index.html`, the picture is inside the `images` folder next to the page.",
     { code: `<img src="images/cat.jpg" alt="A cat">` },
     "In `pages/about.html`, you must first go up one folder with `../` and then into `images`.",
@@ -47,6 +48,9 @@ const lesson = {
       code: `<img src="../images/cat.jpg" alt="A cat">
 <a href="../index.html">Back to the home page</a>`,
     },
+
+    "Links and pictures follow the same rules. From `index.html`, this link reaches the page in the `pages` folder.",
+    { code: `<a href="pages/about.html">About us</a>` },
 
     { heading: "Path types" },
     {

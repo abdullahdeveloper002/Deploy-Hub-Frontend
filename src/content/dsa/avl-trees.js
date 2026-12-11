@@ -11,6 +11,9 @@ const lesson = {
     "A balance factor of `-1`, `0` or `1` is fine. At `2` or `-2` the node is repaired with a rotation. A rotation moves a child up and the parent down, and the values stay in sorted order.",
     "The name AVL comes from its inventors, Adelson-Velsky and Landis.",
 
+    { tree: [1, null, [2, null, 3]], caption: "Unbalanced: inserting 1, 2, 3 into a plain tree makes a chain." },
+    { tree: [2, 1, 3], caption: "After one left rotation, 2 is on top and the tree is balanced." },
+
     { heading: "How insertion works" },
     {
       list: [

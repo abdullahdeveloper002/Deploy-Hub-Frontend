@@ -3,10 +3,11 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "position",
   title: "Position",
-  minutes: 8,
+  minutes: 11,
   body: [
     { definition: "The `position` property decides how an element is placed on the page, and what the `top`, `right`, `bottom` and `left` values are measured from." },
     "By default, boxes follow the normal flow: one after another. `position` lets you move a box from its usual place. With `absolute` and `fixed`, the box leaves the flow, and the others close the gap.",
+    { layers: ["page", "card: position relative", "badge: position absolute"], caption: "The badge is measured from the card, its nearest positioned ancestor." },
 
     { heading: "Syntax" },
     { syntax: "selector {\n  position: value;\n  top: length;\n  right: length;\n  bottom: length;\n  left: length;\n  z-index: number;\n}" },
@@ -46,6 +47,11 @@ const lesson = {
     ] },
     "A positioned element is one whose `position` is not `static`. If an `absolute` box has no positioned ancestor, it is placed against the start of the page and scrolls with it.",
 
+    { heading: "Stacking with z-index" },
+    "A screen has a width (the x axis) and a height (the y axis). When boxes overlap, there is also a third direction, the z axis, which points out of the screen towards you. `z-index` sets the order along it: the higher number is on top.",
+    "`z-index` works on positioned elements, and on Flexbox and Grid items. On other `static` elements it does nothing.",
+    { code: ".back, .front {\n  position: absolute;\n  width: 100px;\n  height: 100px;\n}\n.back {\n  background: gold;\n  z-index: 1;\n}\n.front {\n  top: 30px;\n  left: 30px;\n  background: teal;\n  z-index: 2;\n}" },
+    { flow: ["z-index 1: back", "z-index 2: middle", "z-index 3: front"], caption: "A higher z-index is closer to you." },
     { heading: "Common mistakes" },
     { list: [
         "Forgetting `position: relative` on the parent of an `absolute` box, so the box jumps to a corner of the page.",
@@ -53,6 +59,12 @@ const lesson = {
         "Putting a sticky element inside a parent with `overflow: hidden`, which stops it working as expected.",
         "Setting `z-index` on a `static` element outside Flexbox or Grid. It has no effect.",
         "Putting a `fixed` box inside an element that has a `transform`. It is then placed against that element, not the window.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make a navigation bar that stays at the top while you scroll, with `position: sticky`.",
+        "Overlap two boxes and swap which one is on top with `z-index`.",
+        "Put a badge in the top right corner of a card with `relative` and `absolute`.",
     ] },
     { note: "A very big `z-index` does not always win. An element is stacked only within its stacking context, which a positioned parent with a `z-index` creates." },
   ],

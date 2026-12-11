@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "tables",
   title: "Tables",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "A table shows data in rows and columns." },
     "A `<table>` is built row by row. `<tr>` is a row, `<th>` a header cell and `<td>` a data cell.",
@@ -61,6 +61,7 @@ const lesson = {
   </tbody>
 </table>`,
     },
+    { tree: ["table", "caption", ["thead", "tr"], ["tbody", "tr", "tr"]], caption: "A table with a title, a head and a body." },
     "`colspan=\"2\"` makes one cell as wide as two columns.",
     {
       code: `<table>
@@ -93,7 +94,16 @@ const lesson = {
         "Rows with different numbers of cells. Count a cell with `colspan=\"2\"` as two.",
         "Putting `<td>` straight into `<table>` without a `<tr>`.",
         "Using `<th>` only to make text bold.",
+        "Putting `<caption>` inside `<thead>`. It goes straight inside `<table>`, before the other parts.",
         "Forgetting that wide tables can stick out on a phone. Wrap the table in a box that scrolls.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a table of your class timetable with a caption and header cells.",
+        "Add a row at the top that spans all the columns with `colspan`.",
+        "Then try the cricket scoreboard project in the Projects section.",
       ],
     },
     { note: "Use tables for data, not to lay out a page. Layout is a job for CSS." },

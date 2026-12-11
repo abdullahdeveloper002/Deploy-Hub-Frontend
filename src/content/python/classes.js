@@ -3,10 +3,29 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "classes",
   title: "Classes and objects",
-  minutes: 9,
+  minutes: 12,
   body: [
     { definition: "A class is a plan for making objects. An object holds its own data and has functions that work with that data." },
     "From one class you can make many objects. A function inside a class is called a method. A value stored on an object is called an attribute.",
+
+    { heading: "Object-oriented programming" },
+    "Solving a problem by making objects is called object-oriented programming, or OOP. You write the code once in a class and reuse it. This follows the DRY rule: do not repeat yourself.",
+    {
+      table: [
+        ["Idea", "Meaning"],
+        ["Abstraction", "You use a method without knowing how it works inside"],
+        ["Encapsulation", "Data and the methods that use it are kept together in one object"],
+      ],
+    },
+    "To design a class, look at the words in the problem.",
+    {
+      table: [
+        ["In the problem", "In the code", "Example"],
+        ["Noun", "Class", "`Employee`"],
+        ["Describing word or detail", "Attribute", "`name`, `age`, `salary`"],
+        ["Verb", "Method", "`get_salary()`, `give_raise()`"],
+      ],
+    },
 
     { heading: "Syntax" },
     { syntax: "class Name:\n    def __init__(self, value):\n        self.value = value\n\n    def method(self):\n        return self.value\n\nthing = Name(value)" },
@@ -20,6 +39,8 @@ const lesson = {
         ["`Name(value)`", "Makes a new object. You do not pass `self`"],
       ],
     },
+
+    { tree: ["Student", "Abdullah", "Sara", "Max"], caption: "One Student class, three objects. Each object has its own data." },
 
     { heading: "When to use a class" },
     {
@@ -113,6 +134,15 @@ print(b.school, "-", b.name)`,
       ],
     },
     { note: "An attribute whose name starts with `_` is meant for use inside the class only. Python does not block access, it is an agreement." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a `Programmer` class that stores details of programmers at one company.",
+        "Make a `Calculator` class that gives the square, cube and square root of a number.",
+        "Make a `Train` class with methods to book a ticket, show the free seats and show the fare.",
+      ],
+    },
   ],
   code: `class Player:
     def __init__(self, name):

@@ -10,6 +10,12 @@ const lesson = {
     "A node with no children is a leaf. The height of a tree is the number of levels from the root down to the deepest leaf. Each node together with everything below it is a subtree.",
     "Visiting left, then the node, then right (in-order) gives the values sorted. Equal values need a rule. The code in the editor sends them to the right.",
 
+    {
+      tree: [50, [30, 20, 40], [70, 60, null]],
+      mark: ["50"],
+      caption: "50 is the root. Smaller values are on its left and larger values on its right.",
+    },
+
     { heading: "How searching works" },
     {
       list: [

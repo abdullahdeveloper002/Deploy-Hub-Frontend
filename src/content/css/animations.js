@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "animations",
   title: "Animations",
-  minutes: 7,
+  minutes: 11,
   body: [
     { definition: "A CSS animation changes properties through a series of steps over time, and can start and repeat by itself." },
     "An animation runs by itself. Describe the steps with `@keyframes`, then apply them with `animation`.",
@@ -36,6 +36,23 @@ const lesson = {
     "`alternate` runs forwards, then backwards, so the dot moves smoothly from side to side.",
     { code: "@keyframes slide {\n  to { transform: translateX(120px); }\n}\n\n.dot { animation: slide 1s ease-in-out infinite alternate; }" },
 
+    { heading: "Steps in percentages" },
+    "`from` and `to` are the start and the end. Percentages let you add steps in between: `50%` is what the element looks like when half of the time has passed. A step can change several properties.",
+    { code: "@keyframes grow {\n  0%   { width: 20px; }\n  50%  { width: 80px; }\n  100% { width: 200px; }\n}\n\n.bar {\n  height: 8px;\n  background: #2f6b4f;\n  animation: grow 4s linear forwards;\n}" },
+    { chart: { x: ["0%", "25%", "50%", "75%", "100%"], series: [["width", [20, 50, 80, 140, 200]]], xLabel: "Time passed", yLabel: "Width in px" }, caption: "The width during the grow animation above, with linear timing." },
+
+    { heading: "The animation shorthand" },
+    "The shorthand can hold all the settings at once. The first time value is the duration and the second is the delay.",
+    { code: ".box {\n  animation: grow 6s linear 1s infinite reverse;\n}" },
+    { table: [
+        ["Part", "Property it sets"],
+        ["`grow`", "`animation-name`"],
+        ["`6s`", "`animation-duration`"],
+        ["`linear`", "`animation-timing-function`"],
+        ["`1s`", "`animation-delay`"],
+        ["`infinite`", "`animation-iteration-count`"],
+        ["`reverse`", "`animation-direction`"],
+    ] },
     { heading: "Animation properties" },
     { table: [
         ["Property", "Values", "What it does"],
@@ -56,6 +73,13 @@ const lesson = {
         "Spelling the name differently in `@keyframes` and `animation`.",
         "Expecting the last step to stay. Add `forwards` to keep it.",
         "Making things flash quickly. More than three flashes a second can cause seizures in some people.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make a thin progress bar at the top of a page that fills up with `@keyframes`.",
+        "Compare it with the progress bar from the transitions lesson. Which one starts by itself?",
+        "Make a picture or a coloured square rotate without stopping.",
+        "Make a slider with 3 pictures using only CSS: put them side by side in a strip, hide the overflow and move the strip with `@keyframes`.",
     ] },
     { note: "Respect people who prefer less movement with `prefers-reduced-motion`." },
   ],

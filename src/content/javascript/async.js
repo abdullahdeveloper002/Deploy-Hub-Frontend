@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "async",
   title: "Async code and promises",
-  minutes: 8,
+  minutes: 12,
   body: [
     { definition: "Asynchronous code starts a task and lets the rest of the program continue before the task is finished. A promise is an object that stands for the result of such a task." },
     "Some work takes time, such as loading data. JavaScript does not stop and wait; it carries on and comes back later.",
@@ -21,6 +21,9 @@ const lesson = {
         ["`finally`", "Runs in both cases"],
       ],
     },
+
+    { graph: { nodes: { pending: [0, 0.5], fulfilled: [2, 0], rejected: [2, 1] }, edges: [["pending", "fulfilled"], ["pending", "rejected"]], directed: true, mark: ["pending"] }, caption: "A promise settles once: resolve leads to fulfilled, reject leads to rejected" },
+    "The function that you give to `new Promise` is called the executor, and it runs at once. A promise keeps its state (pending, fulfilled or rejected) and its result inside. You cannot read them directly: use `then`, `catch` or `await`.",
 
     { heading: "When you meet async code" },
     {
@@ -60,6 +63,96 @@ order
   .catch((error) => console.log(error.message))
   .finally(() => console.log("Closed"));`,
       output: "Sold out\nClosed",
+    },
+
+    "`then` can take two functions: one for success and one for failure. `catch(f)` is the short form of `then(null, f)`.",
+    {
+      code: `const promise = new Promise((resolve) => {
+  setTimeout(() => resolve("done"), 10);
+});
+
+promise.then(
+  (result) => console.log("Success:", result),
+  (error) => console.log("Failed:", error.message),
+);`,
+      output: "Success: done",
+    },
+
+    { heading: "Chaining and several handlers" },
+    "Every `then` returns a new promise. If your function returns a promise, the next step waits for it.",
+    {
+      code: `const later = (value) => new Promise((resolve) => setTimeout(() => resolve(value), 10));
+
+later(1)
+  .then((n) => {
+    console.log(n);
+    return later(n + 1); // the chain waits for this
+  })
+  .then((n) => {
+    console.log(n);
+    return n + 1;
+  })
+  .then((n) => console.log(n));`,
+      output: "1\n2\n3",
+    },
+    "Calling `then` several times on the same promise is not a chain. Each handler gets the same result and works on its own.",
+    {
+      code: `const p = Promise.resolve(5);
+
+p.then((n) => console.log("first", n + 1));
+p.then((n) => console.log("second", n + 2));
+p.then((n) => console.log("third", n + 3));`,
+      output: "first 6\nsecond 7\nthird 8",
+    },
+
+    { heading: "The Promise API" },
+    "These six methods belong to `Promise` itself.",
+    {
+      table: [
+        ["Method", "What you get"],
+        ["`Promise.all(list)`", "All values in an array. Fails as soon as one fails"],
+        ["`Promise.allSettled(list)`", "One object per promise, with `status` and `value` or `reason`"],
+        ["`Promise.race(list)`", "The first one to settle, success or failure"],
+        ["`Promise.any(list)`", "The first success. An `AggregateError` if all fail"],
+        ["`Promise.resolve(value)`", "A promise that is already fulfilled"],
+        ["`Promise.reject(error)`", "A promise that is already rejected"],
+      ],
+    },
+    {
+      code: `const ok = (value, ms) => new Promise((resolve) => setTimeout(() => resolve(value), ms));
+const bad = (text, ms) => new Promise((_, reject) => setTimeout(() => reject(new Error(text)), ms));
+
+async function main() {
+  console.log(await Promise.all([ok("A", 30), ok("B", 10)]));
+  console.log(await Promise.race([ok("slow", 40), ok("fast", 10)]));
+  console.log(await Promise.any([bad("no", 10), ok("yes", 20)]));
+
+  const results = await Promise.allSettled([ok(1, 10), bad("broken", 10)]);
+  for (const r of results) {
+    console.log(r.status, r.value ?? r.reason.message);
+  }
+}
+
+main();`,
+      output: `["A","B"]
+fast
+yes
+fulfilled 1
+rejected broken`,
+    },
+    "Here is the `loadScript` function from the Callbacks lesson, rewritten with a promise. It needs a real web page.",
+    {
+      code: `function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = () => resolve(script);
+    script.onerror = () => reject(new Error("Could not load " + src));
+    document.head.append(script);
+  });
+}
+
+// loadScript("app.js").then(() => alert("Loaded"));`,
     },
 
     { heading: "Async tools" },

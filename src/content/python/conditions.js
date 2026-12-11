@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "conditions",
   title: "Conditions",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "A condition lets your program run some lines only when something is true." },
     "Python uses `if`, `elif` (short for else if) and `else`. The lines that belong to each one are indented, usually by four spaces.",
@@ -20,6 +20,8 @@ const lesson = {
         ["Indentation", "Shows which lines are inside the block"],
       ],
     },
+
+    { tree: ["mark >= 90?", "Excellent", ["mark >= 60?", "Pass", "Try again"]], caption: "Left means yes, right means no" },
 
     { heading: "When to use conditions" },
     {
@@ -60,6 +62,19 @@ print(ticket)`,
       output: "child",
     },
 
+    "A test often uses a comparison such as `>=`, and `and`, `or` or `not` to join tests.",
+    {
+      code: `age = 20
+has_card = True
+
+if age >= 18 and has_card:
+    print("Welcome")
+else:
+    print("Sorry")`,
+      output: "Welcome",
+    },
+    "You can write as many `elif` parts as you like. The chain stops at the first true test. `else` runs only when the `if` and every `elif` were false.",
+
     { heading: "The match statement" },
     "When you compare one value with many exact choices, `match` can be clearer. It needs Python 3.10 or later. `_` matches anything that was not matched above.",
     {
@@ -97,6 +112,20 @@ match day:
       ],
     },
     { note: "Use four spaces for each level of indentation, and do not mix tabs with spaces." },
+
+    { heading: "Practice" },
+    {
+      list: [
+        "Read an age and print `yes` when it is 18 or more.",
+        "Find the greatest of four numbers.",
+        "A student passes with 40% in total and at least 33% in each of three subjects. Read the marks and print pass or fail.",
+        "Mark a comment as spam when it contains `buy now`, `click this`, `subscribe this` or `make a lot of money`.",
+        "Check whether a username has fewer than 10 characters.",
+        "Check whether a name is in a list.",
+        "Print a grade: 90 to 100 `Ex`, 80 to 89 `A`, 70 to 79 `B`, 60 to 69 `C`, 50 to 59 `D`, below 50 `F`.",
+        "Check whether a post mentions a certain name.",
+      ],
+    },
   ],
   code: `temperature = 31
 

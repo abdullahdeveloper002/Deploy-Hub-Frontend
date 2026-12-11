@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "conditions",
   title: "Conditions",
-  minutes: 7,
+  minutes: 9,
   body: [
     { definition: "A condition is a test that is true or false. A conditional statement runs some code only when its condition is true." },
     "`if`, `else if` and `else` run code only when something is true. JavaScript checks the tests from top to bottom and runs only the first block that matches.",
@@ -68,6 +68,21 @@ console.log(items + (items === 1 ? " item" : " items"));`,
       output: "1 item",
     },
 
+    "In an `else if` chain the order matters. A very wide test placed first catches everything, and the tests below it never get a chance.",
+    { tree: ["age < 0?", "Not valid", ["age < 18?", "Child", "Adult"]], caption: "Left branch means yes, right branch means no" },
+    {
+      code: `const age = 12;
+
+if (age < 0) {
+  console.log("Not a valid age");
+} else if (age < 18) {
+  console.log("Child");
+} else {
+  console.log("Adult");
+}`,
+      output: "Child",
+    },
+
     { heading: "Ways to make a decision" },
     {
       table: [
@@ -88,6 +103,17 @@ console.log(items + (items === 1 ? " item" : " items"));`,
         "Writing `;` right after `if (...)`. The block then runs every time.",
         "Forgetting `break` in a `switch`, so the next case runs too.",
         "Writing `if (x === 1 || 2)`. Write `x === 1 || x === 2`.",
+        "Putting a wide test such as `age > 0` before a narrow one such as `age > 18`. The narrow block then never runs.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Use logical operators to check whether an age is between 10 and 20.",
+        "Write a `switch` that prints the day name for a number from 1 to 7.",
+        "Check whether a number can be divided by 2 and by 3.",
+        "Check whether a number can be divided by 2 or by 3.",
+        "With a ternary, print `You can drive` for an age of 18 or more, and `You cannot drive` otherwise.",
       ],
     },
     { note: "A condition does not have to be a comparison. `if (name)` is true when `name` is not empty, because an empty string counts as false." },

@@ -3,11 +3,14 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "data-types",
   title: "Data types",
-  minutes: 6,
+  minutes: 8,
   body: [
     { definition: "A data type is the kind of a value, such as text or a number. The type decides what you can do with the value." },
     "The main types are `string`, `number`, `boolean`, `undefined`, `null` and `object` (arrays are objects too). Two more, `bigint` and `symbol`, are less common. `typeof` tells you the type.",
     "All types except `object` are called primitives. A primitive is a single simple value.",
+
+    { tree: ["value", ["primitive", "\"hi\"", "42"], ["object", "[1, 2]", "{ }"]], caption: "Every value is either a primitive or an object" },
+    "There are seven primitive types: `string`, `number`, `boolean`, `undefined`, `null`, `bigint` and `symbol`.",
 
     { heading: "Syntax" },
     { syntax: "typeof value\n\nNumber(value)\nString(value)\nBoolean(value)" },
@@ -56,6 +59,20 @@ console.log(winner);`,
       output: "undefined\nnull",
     },
 
+    "An object holds several values under names called keys. A primitive is copied as a value, but a variable for an object only points to it, so two names can share one object.",
+    {
+      code: `let a = 5;
+let b = a;
+b = 9;
+console.log(a, b);
+
+const student = { name: "Muhammad Abdullah", marks: 82 };
+const same = student;
+same.marks = 90;
+console.log(student.marks);`,
+      output: "5 9\n90",
+    },
+
     { heading: "Types and typeof results" },
     {
       table: [
@@ -82,6 +99,17 @@ console.log(winner);`,
         "Using `typeof` to find arrays. It says `\"object\"`, so use `Array.isArray(value)`.",
         "Adding a number to text by accident: `\"5\" + 1` gives `\"51\"`.",
         "Checking for `null` with `typeof`. Write `value === null` instead.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a text variable and add a number to it. What do you get?",
+        "Use `typeof` on that result.",
+        "Make a `const` object. Can you later give the same name a number?",
+        "Add a new key to that object. Does it work?",
+        "Make a small dictionary: an object with five words and their meanings.",
+        "Store the name, phone number and marks of a student in an object.",
       ],
     },
     { note: "Use `===` to compare. It checks the value and the type, while `==` converts types and can surprise you." },

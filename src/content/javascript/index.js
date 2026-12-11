@@ -31,6 +31,22 @@ import hoistingLesson from "@/content/javascript/hoisting";
 import localStorageLesson from "@/content/javascript/local-storage";
 import debuggingLesson from "@/content/javascript/debugging";
 import generatorsLesson from "@/content/javascript/generators";
+import browserLesson from "@/content/javascript/browser";
+import domWalkingLesson from "@/content/javascript/dom-walking";
+import domSearchLesson from "@/content/javascript/dom-search";
+import domPropertiesLesson from "@/content/javascript/dom-properties";
+import timersLesson from "@/content/javascript/timers";
+import callbacksLesson from "@/content/javascript/callbacks";
+import fetchLesson from "@/content/javascript/fetch";
+import prototypesLesson from "@/content/javascript/prototypes";
+import guessNumberProject from "@/content/javascript/project-guess-number";
+import snakeWaterGunProject from "@/content/javascript/project-snake-water-gun";
+import jokeProject from "@/content/javascript/project-joke";
+import clockProject from "@/content/javascript/project-clock";
+import hackermanProject from "@/content/javascript/project-hackerman";
+import todoProject from "@/content/javascript/project-todo";
+import passwordProject from "@/content/javascript/project-password";
+import alarmProject from "@/content/javascript/project-alarm";
 
 // The JavaScript course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -38,7 +54,7 @@ const course = {
   id: "javascript",
   name: "JavaScript",
   tagline: "Make web pages do things",
-  description: "From first variables to functions, data, the DOM and async code.",
+  description: "From first variables to functions, data, the DOM, async code and projects.",
   sections: [
     {
       title: "Basics",
@@ -49,16 +65,24 @@ const course = {
       lessons: [stringsLesson, numbersMathLesson, arraysLesson, arrayMethodsLesson, objectsLesson, destructuringLesson, jsonLesson, datesLesson, mapsSetsLesson, regularExpressionsLesson],
     },
     {
-      title: "Going deeper",
-      lessons: [scopeLesson, hoistingLesson, closuresLesson, thisLesson, classesLesson, generatorsLesson, errorsLesson, debuggingLesson, modulesLesson],
-    },
-    {
       title: "In the browser",
-      lessons: [domLesson, eventsLesson, formsJsLesson, localStorageLesson],
+      lessons: [browserLesson, domLesson, domWalkingLesson, domSearchLesson, domPropertiesLesson, timersLesson, eventsLesson, formsJsLesson, localStorageLesson],
     },
     {
       title: "Async",
-      lessons: [asyncLesson, asyncAwaitLesson],
+      lessons: [callbacksLesson, asyncLesson, asyncAwaitLesson, errorsLesson, fetchLesson],
+    },
+    {
+      title: "Objects and classes",
+      lessons: [prototypesLesson, thisLesson, classesLesson],
+    },
+    {
+      title: "Going deeper",
+      lessons: [scopeLesson, hoistingLesson, closuresLesson, generatorsLesson, debuggingLesson, modulesLesson],
+    },
+    {
+      title: "Projects",
+      lessons: [guessNumberProject, snakeWaterGunProject, jokeProject, clockProject, hackermanProject, todoProject, passwordProject, alarmProject],
     },
   ],
 };

@@ -3,11 +3,12 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "box-model",
   title: "The box model",
-  minutes: 7,
+  minutes: 11,
   body: [
     { definition: "The box model is the way CSS treats every element as a rectangle made of content, padding, border and margin." },
     "Every element is a box made of four layers, from the inside out: content, `padding`, `border` and `margin`.",
     "`padding` is space inside the border. `margin` is space outside it. With `box-sizing: border-box`, the width you set includes padding and border, which is almost always what you want.",
+    { layers: ["margin", "border", "padding", "content"], caption: "The four layers of every box, from the outside to the middle." },
 
     { heading: "Syntax" },
     { syntax: "selector {\n  width: length;\n  padding: top right bottom left;\n  border: width style colour;\n  margin: top right bottom left;\n}" },
@@ -19,6 +20,11 @@ const lesson = {
         ["`margin`", "Space between this box and others", "No"],
     ] },
 
+    { heading: "Width, height and total size" },
+    "`width` and `height` set the size of a box. By default they measure only the content, so padding and border are added around it.",
+    { code: "#box {\n  width: 70px;\n  height: 70px;\n}" },
+    "The space a box takes from top to bottom is: height + top and bottom padding + top and bottom border + top and bottom margin. The width works the same way with left and right.",
+    "For example, a `height` of 70px with 10px of padding, a 2px border and a 5px margin takes 70 + 20 + 4 + 10 = 104px.",
     { heading: "Writing padding and margin" },
     "You can give one to four values. With four values they go clockwise: top, right, bottom, left.",
     { table: [
@@ -30,6 +36,9 @@ const lesson = {
         ["`margin-top: 10px;`", "One side only. The same works for `padding`"],
     ] },
 
+    "Each side also has its own property. The same names work for `padding`.",
+    { code: ".box {\n  margin-top: 70px;\n  margin-right: 9px;\n  margin-bottom: 3px;\n  margin-left: 8px;\n}" },
+    "One value sets all four sides, so `margin: 3px; padding: 4px;` gives 3px of space outside and 4px inside on every side.",
     { heading: "When to use padding or margin" },
     { list: [
         "Use `padding` to give content room inside its own box, for example in a button or card.",
@@ -45,9 +54,12 @@ const lesson = {
     "Automatic left and right margins share the free space, so this column sits in the middle of the page.",
     { code: ".column {\n  max-width: 600px;\n  margin: 0 auto;\n}" },
 
+    { bars: [["content-box: on screen", 250], ["border-box: on screen", 200], ["border-box: content area", 150]], unit: "px", caption: "The widths of the .box above: width 200px, padding 20px, border 5px." },
     { heading: "When margins join" },
     "When one block is above another, their top and bottom margins join into one. The gap is the larger margin, not the sum. This is called margin collapsing.",
     "In the playground each box has a 30px margin, but the space between the two boxes is 30px, not 60px. Margins do not collapse between Flexbox or Grid items.",
+    "With unequal margins the bigger one wins. Here the top box has a bottom margin of 3px and the box under it has a top margin of 7px.",
+    { bars: [["Top box margin", 3], ["Bottom box margin", 7], ["Gap you see", 7]], unit: "px", caption: "The two margins overlap, so the gap is 7px, not 10px." },
 
     { heading: "Common mistakes" },
     { list: [
@@ -55,6 +67,13 @@ const lesson = {
         "Expecting two vertical margins to add up.",
         "Giving `padding` a negative value. Only `margin` can be negative.",
         "Setting `width` or a top margin on an inline element such as `span`. They have no effect.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Build a simple page layout with a header box, a content box and a footer box.",
+        "Give the three boxes borders and margins.",
+        "Do the margins of the content box and the footer join into one? Measure the gap.",
+        "Add `box-sizing: border-box` to a content box that has a width and padding. What changes?",
     ] },
     { note: "Many sites start with `* { box-sizing: border-box; }`, so that all boxes are measured the same way." },
   ],

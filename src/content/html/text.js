@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "text",
   title: "Headings and text",
-  minutes: 6,
+  minutes: 8,
   body: [
     { definition: "Headings are the titles of a page and its parts. Paragraphs are blocks of ordinary text." },
     "Headings run from `<h1>` (the most important) to `<h6>`. Use one `<h1>` for the title of the page, then `<h2>` for its sections and `<h3>` for parts inside a section.",
@@ -37,6 +37,20 @@ const lesson = {
 <h3>Eggs</h3>
 <p>Eggs are quick to cook.</p>`,
     },
+    "All six levels, one after another. Each one is smaller than the one before.",
+    {
+      code: `<h1>Heading 1</h1>
+<h2>Heading 2</h2>
+<h3>Heading 3</h3>
+<h4>Heading 4</h4>
+<h5>Heading 5</h5>
+<h6>Heading 6</h6>`,
+    },
+    {
+      bars: [["h1", 32], ["h2", 24], ["h3", 18.72], ["h4", 16], ["h5", 13.28], ["h6", 10.72]],
+      unit: "px",
+      caption: "The usual default text size of each heading. CSS can change it.",
+    },
     "`<br>` starts a new line inside one paragraph, which is useful for an address or a poem.",
     { code: `<p>12 Green Street<br>Springfield</p>` },
     "`<strong>` marks important words and `<em>` stresses a word. The browser shows them bold and italic.",
@@ -58,11 +72,18 @@ const lesson = {
     { heading: "Common mistakes" },
     {
       list: [
-        "Using a heading only to make text big. Use CSS to change the size.",
+        "Using a heading only to make text big or bold. Use CSS for the look.",
         "Jumping from `<h1>` straight to `<h4>`. Go down one level at a time.",
         "Adding many `<br>` tags to make space. Use CSS margins instead.",
         "Pressing Enter in your file and expecting a new line on the page.",
         "Putting a heading inside a paragraph. The browser ends the paragraph before the heading.",
+      ],
+    },
+    { heading: "Practice" },
+    {
+      list: [
+        "Make a page with a tab title, a main heading and a sub-heading. Which tags did you use?",
+        "Write a short poem. Use `<br>` for each new line and `<hr>` between two verses.",
       ],
     },
     { note: "Read only the headings of your page. They should give a clear summary of it." },

@@ -20,6 +20,8 @@ const lesson = {
       ],
     },
 
+    { layers: ["div: takes the full width", "p: a block inside it", "span: a few words"], caption: "A big box, a paragraph inside it and a few words inside that." },
+
     { heading: "When to use div and span" },
     {
       list: [

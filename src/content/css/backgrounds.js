@@ -3,7 +3,7 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "backgrounds",
   title: "Backgrounds",
-  minutes: 7,
+  minutes: 10,
   body: [
     { definition: "A background is the colour or picture painted behind an element's content and padding." },
     "`background-color` fills a box. `background-image` puts a picture behind the content.",
@@ -35,6 +35,26 @@ const lesson = {
     "A gradient is a picture made by CSS. This box blends from dark green at the top to light green at the bottom.",
     { code: ".fade {\n  height: 120px;\n  background-image: linear-gradient(#2f6b4f, #e8f1ec);\n}" },
 
+    "A picture repeats across and down until the box is full. `background-repeat` can limit that to one direction.",
+    { code: "body {\n  background-image: url(\"star.png\");\n  background-repeat: repeat-x; /* one row. repeat-y makes one column */\n}" },
+    "`background-position` sets where the picture starts, and `background-attachment: fixed` stops it from moving when the page scrolls. Some phone browsers ignore `fixed`.",
+    { code: ".hero {\n  height: 300px;\n  background-image: url(\"hills.jpg\");\n  background-repeat: no-repeat;\n  background-position: left top;\n  background-attachment: fixed;\n}" },
+
+    { heading: "Size of the picture" },
+    { table: [
+        ["Written", "Result"],
+        ["`background-size: auto;`", "The picture keeps its own size (the default)"],
+        ["`background-size: cover;`", "Fills the whole box. Parts of the picture may be cut off"],
+        ["`background-size: contain;`", "The whole picture shows. Some of the box may stay empty"],
+        ["`background-size: 200px;`", "200px wide. The height is worked out to keep the shape"],
+        ["`background-size: 200px 100px;`", "Exactly this width and height"],
+    ] },
+
+    { heading: "The shorthand, part by part" },
+    "`background` can set the colour, picture, repeat, attachment and position in one line.",
+    { code: ".box {\n  background: red url(\"star.png\") no-repeat fixed right top;\n}" },
+    { flow: ["colour: red", "image: url()", "repeat: no-repeat", "attachment: fixed", "position: right top"], caption: "The five parts of the shorthand above." },
+    "You can leave parts out, and they go back to their default values. The parts may come in almost any order. The one rule is that a size must follow the position with a `/`, as in `center / cover`.",
     { heading: "Properties and values" },
     { table: [
         ["Property", "Common values", "What it does"],
@@ -54,6 +74,13 @@ const lesson = {
         "Writing a wrong path. In a `.css` file, the path starts from the folder of that file.",
         "Using the `background` shorthand after `background-size`. The shorthand resets it.",
         "Putting text on a busy photo, where it is hard to read.",
+    ] },
+    { heading: "Practice" },
+    { list: [
+        "Make a `div` with a set width and height and give it a background picture.",
+        "Make a tall box with a background that stays still while the page scrolls.",
+        "Write the `background` shorthand with some parts left out and check that it still works.",
+        "Try `cover` and `contain` on the same box and compare them.",
     ] },
     { note: "To make text readable on a photo, add a see-through dark layer: `linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.5)), url(\"hills.jpg\")`." },
   ],
