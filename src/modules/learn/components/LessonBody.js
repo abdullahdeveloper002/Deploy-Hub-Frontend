@@ -3,6 +3,7 @@ import CodeBlock from "@/modules/learn/components/CodeBlock";
 import Diagram from "@/modules/learn/components/Diagram";
 import Rich from "@/modules/learn/components/Rich";
 import { DIAGRAM_KINDS } from "@/modules/learn/lib/diagram";
+import { INSET, TEXT } from "@/modules/learn/lib/inset";
 
 // The text of a lesson (the block kinds are described in content/index.js).
 export default function LessonBody({ courseId, blocks }) {
@@ -12,21 +13,21 @@ export default function LessonBody({ courseId, blocks }) {
         {blocks.map((block, i) => {
           if (typeof block === "string") {
             return (
-              <p key={i} className="text-pretty">
+              <p key={i} className={`text-pretty ${TEXT}`}>
                 <Rich text={block} />
               </p>
             );
           }
           if (block.heading) {
             return (
-              <h2 key={i} className="mt-3 text-lg font-semibold text-foreground">
+              <h2 key={i} className={`mt-3 text-lg font-semibold text-foreground ${TEXT}`}>
                 {block.heading}
               </h2>
             );
           }
           if (block.definition) {
             return (
-              <div key={i} className="rounded-lg border border-border bg-surface px-4 py-3">
+              <div key={i} className={`rounded-lg border border-border bg-surface py-3 ${INSET}`}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-fg">Definition</p>
                 <p className="mt-1 text-pretty text-foreground">
                   <Rich text={block.definition} />
@@ -42,7 +43,7 @@ export default function LessonBody({ courseId, blocks }) {
           }
           if (block.list) {
             return (
-              <ul key={i} className="flex list-disc flex-col gap-2 pl-5 marker:text-brand">
+              <ul key={i} className="mx-4 flex list-disc flex-col gap-2 pl-5 marker:text-brand sm:mx-6">
                 {block.list.map((item, n) => (
                   <li key={n}>
                     <Rich text={item} />
@@ -53,7 +54,7 @@ export default function LessonBody({ courseId, blocks }) {
           }
           if (block.note) {
             return (
-              <div key={i} className="flex gap-3 rounded-lg border border-brand/20 bg-brand-soft px-4 py-3 text-sm leading-6">
+              <div key={i} className={`flex gap-3 rounded-lg border border-brand/20 bg-brand-soft py-3 text-sm leading-6 ${INSET}`}>
                 <Lightbulb className="mt-1 shrink-0 text-brand-fg" />
                 <p className="min-w-0 text-foreground">
                   <span className="block font-semibold text-brand-fg">Tip</span>
@@ -69,7 +70,7 @@ export default function LessonBody({ courseId, blocks }) {
                 <thead className="bg-muted/60 text-foreground">
                   <tr>
                     {head.map((cell, n) => (
-                      <th key={n} scope="col" className="px-4 py-2 font-medium">
+                      <th key={n} scope="col" className="px-4 py-2 font-medium sm:first:pl-6 sm:last:pr-6">
                         {cell}
                       </th>
                     ))}
@@ -79,7 +80,7 @@ export default function LessonBody({ courseId, blocks }) {
                   {rows.map((row, r) => (
                     <tr key={r}>
                       {row.map((cell, n) => (
-                        <td key={n} className="px-4 py-2">
+                        <td key={n} className="px-4 py-2 sm:first:pl-6 sm:last:pr-6">
                           <Rich text={cell} />
                         </td>
                       ))}

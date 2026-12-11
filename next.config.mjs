@@ -4,6 +4,10 @@ const nextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // The browser must ask for the service worker afresh, so a fix to it arrives.
+  async headers() {
+    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] }];
+  },
   // Tailwind is compiled through PostCSS (postcss.config.mjs), which works with
   // both Turbopack (`npm run dev`) and webpack (`npm run dev:wasm`).
 };

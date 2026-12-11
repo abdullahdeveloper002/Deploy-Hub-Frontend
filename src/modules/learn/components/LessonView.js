@@ -10,6 +10,7 @@ import { lessonHref, lessonKey } from "@/modules/learn/data/paths";
 import { setLessonDone, useProgress, visitLesson } from "@/modules/learn/lib/progress";
 import Badge from "@/shared/components/ui/badge";
 import { Button, ButtonLink } from "@/shared/components/ui/button";
+import { TEXT } from "@/modules/learn/lib/inset";
 
 // One topic (inside CourseShell), read from top to bottom: the explanation,
 // the code to try, then the quiz. The page (a server component) looks the lesson
@@ -46,7 +47,7 @@ export default function LessonView({
 
   return (
     <article className="flex min-w-0 flex-col gap-8">
-      <header className="border-b border-border pb-5">
+      <header className={`border-b border-border pb-5 ${TEXT}`}>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-subtle">
           <span>
             <span className="hidden sm:inline">{section} · </span>
@@ -75,7 +76,7 @@ export default function LessonView({
 
       <Quiz key={`quiz-${key}`} questions={questions} />
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+      <div className={`flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5 ${TEXT}`}>
         {previous ? (
           <Link
             href={lessonHref(courseId, previous.id)}

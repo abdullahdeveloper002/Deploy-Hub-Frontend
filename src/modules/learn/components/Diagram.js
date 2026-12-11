@@ -179,7 +179,7 @@ function Picture({ block }) {
 
 export default function Diagram({ block }) {
   return (
-    <figure className="min-w-0 rounded-lg border border-border bg-surface p-4">
+    <figure className="min-w-0 rounded-lg border border-border bg-surface p-4 sm:px-6">
       <Picture block={block} />
       {block.caption && (
         <figcaption className="mt-3 text-center text-sm leading-6 text-fg-subtle">

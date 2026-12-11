@@ -128,7 +128,7 @@ export default function CodeEditor({
 
   return (
     <Card className="@container" aria-label={title}>
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
         <div className="min-w-0">
           <h2 className="truncate text-[0.9375rem] font-semibold text-foreground">{title}</h2>
           <p className="hidden truncate text-xs text-fg-subtle @md:block">Ctrl + Enter runs your code</p>
@@ -185,7 +185,7 @@ export default function CodeEditor({
             <div
               role="log"
               aria-label="Console output"
-              className="h-0 min-h-0 flex-1 overflow-auto px-4 py-3 font-mono text-[0.8125rem] leading-6"
+              className="h-0 min-h-0 flex-1 overflow-auto px-4 py-3 font-mono sm:px-6 text-[0.8125rem] leading-6"
             >
               {output.map((line, i) => (
                 <p key={i} className={`whitespace-pre-wrap break-words ${LEVELS[line.level]}`}>
@@ -233,5 +233,5 @@ export default function CodeEditor({
 
 // The small bar naming each half of the editor.
 function PaneTitle({ children }) {
-  return <p className="border-b border-border bg-muted/50 px-4 py-1.5 text-xs font-medium text-fg-muted">{children}</p>;
+  return <p className="border-b border-border bg-muted/50 px-4 py-1.5 sm:px-6 text-xs font-medium text-fg-muted">{children}</p>;
 }

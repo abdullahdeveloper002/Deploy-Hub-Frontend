@@ -12,7 +12,7 @@ const COLOURS = {
   number: "text-code-number",
 };
 
-const CODE = "overflow-x-auto px-4 py-3 font-mono text-[0.8125rem] leading-6 text-foreground";
+const CODE = "overflow-x-auto px-4 py-3 sm:px-6 font-mono text-[0.8125rem] leading-6 text-foreground";
 
 // Code in a lesson: the language and a copy button on top, the coloured code
 // under it, and what it prints (when there is something to print) at the bottom.
@@ -21,7 +21,7 @@ export default function CodeBlock({ courseId, code, output }) {
 
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-surface">
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/60 py-1 pl-4 pr-1.5">
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/60 py-1 pl-4 pr-1.5 sm:pl-6">
         <span className="text-xs font-medium text-fg-muted">{NAMES[language]}</span>
         <CopyButton value={code} label="Copy code" />
       </div>
@@ -38,7 +38,7 @@ export default function CodeBlock({ courseId, code, output }) {
       </pre>
       {output && (
         <div className="border-t border-border bg-muted/60">
-          <p className="px-4 pt-2 text-xs font-medium text-fg-muted">Output</p>
+          <p className="px-4 pt-2 text-xs font-medium text-fg-muted sm:px-6">Output</p>
           <pre className={`${CODE} pt-1`}>{output}</pre>
         </div>
       )}

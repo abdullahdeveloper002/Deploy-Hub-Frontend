@@ -14,6 +14,7 @@ export default function SettingsLoading() {
           <div className="grid gap-6">
             <Skeleton className="h-60 rounded-lg" />
             <Skeleton className="h-20 rounded-lg" />
+            <Skeleton className="h-20 rounded-lg" />
           </div>
         </div>
       </Container>

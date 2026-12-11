@@ -47,7 +47,13 @@ const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 export async function reactDocument(code) {
   // Babel is large, so it is only downloaded when someone opens a React editor.
-  const { transform } = await import("@babel/standalone");
+  let transform;
+  try {
+    ({ transform } = await import("@babel/standalone"));
+  } catch {
+    // It comes over the internet, like React itself.
+    return `${HEAD}<pre id="preview-error">React code needs internet. Connect, then reload the page.</pre>`;
+  }
   let script;
   try {
     script = transform(code, { filename: "App.jsx", presets: [["react", { runtime: "automatic" }]] }).code;

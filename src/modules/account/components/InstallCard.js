@@ -5,7 +5,7 @@ import { installApp, useInstallState } from "@/modules/install/lib/install";
 import { Button } from "@/shared/components/ui/button";
 
 const HELP = {
-  ready: "Opens in its own window, like an app. It still needs the internet.",
+  ready: "Opens in its own window, like an app.",
   ios: "In Safari, tap the Share button, then “Add to Home Screen”.",
   menu: "Open your browser’s menu and choose “Install app” or “Add to Home screen”.",
   installed: "Installed. Open it from your home screen or your list of apps.",

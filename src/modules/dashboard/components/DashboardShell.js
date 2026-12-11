@@ -8,7 +8,7 @@ import NotificationBell from "@/modules/dashboard/components/NotificationBell";
 import Sidebar from "@/modules/dashboard/components/Sidebar";
 import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
-import { courseHref, parseCoursePath } from "@/modules/learn/data/paths";
+import { courseHref, lessonHref, parseCoursePath } from "@/modules/learn/data/paths";
 import ThemeToggle from "@/modules/theme/components/ThemeToggle";
 import { IconButton } from "@/shared/components/ui/button";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
@@ -24,11 +24,12 @@ const HOME = { href: "/dashboard", title: "Dashboard" };
 function pageFor(pathname, courses) {
   if (PAGES[pathname]) return { title: PAGES[pathname], parents: [] };
   const { course, lessonId } = parseCoursePath(pathname, courses);
-  if (!course) return { title: "Dashboard", parents: [] };
-  const lesson = course.lessons.find((item) => item.id === lessonId);
-  return lesson
+  // The course's own address, which forwards to its first lesson.
+  if (pathname === courseHref(course?.id)) return { title: course.name, parents: [HOME] };
+  const lesson = course?.lessons.find((item) => item.id === lessonId);
+  return lesson && pathname === lessonHref(course.id, lesson.id)
     ? { title: lesson.title, parents: [HOME, { href: courseHref(course.id), title: course.name }] }
-    : { title: course.name, parents: [HOME] };
+    : { title: "Page not found", parents: [HOME] };
 }
 
 // The frame around every dashboard page: sidebar on the left (a slide-out

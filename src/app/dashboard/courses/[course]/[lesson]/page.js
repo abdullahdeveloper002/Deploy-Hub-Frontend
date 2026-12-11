@@ -7,7 +7,7 @@ const findLesson = (courseId, lessonId) => findCourse(courseId)?.lessons.find((l
 
 export async function generateMetadata({ params }) {
   const { course, lesson } = await params;
-  return { title: findLesson(course, lesson)?.title ?? "Lesson" };
+  return { title: findLesson(course, lesson)?.title ?? "Page not found" };
 }
 
 export default async function LessonPage({ params }) {

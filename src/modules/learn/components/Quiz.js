@@ -5,6 +5,7 @@ import { useState } from "react";
 import Rich from "@/modules/learn/components/Rich";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardHeader } from "@/shared/components/ui/card";
+import { INSET } from "@/modules/learn/lib/inset";
 
 // A few questions at the end of a lesson. Picking an option shows right or
 // wrong at once, with a line of why.
@@ -16,6 +17,7 @@ export default function Quiz({ questions }) {
   return (
     <Card aria-label="Quiz">
       <CardHeader
+        className="max-sm:px-4"
         title="Check yourself"
         description={
           answered === questions.length
@@ -37,7 +39,7 @@ export default function Quiz({ questions }) {
           const done = choice !== undefined;
 
           return (
-            <li key={q.question} className="px-6 py-5">
+            <li key={q.question} className={`py-5 ${INSET}`}>
               <p id={`question-${i}`} className="text-sm font-medium text-foreground">
                 {i + 1}. <Rich text={q.question} />
               </p>

@@ -1,5 +1,6 @@
 import AppearanceCard from "@/modules/account/components/AppearanceCard";
 import InstallCard from "@/modules/account/components/InstallCard";
+import OfflineCard from "@/modules/account/components/OfflineCard";
 import ProgressCard from "@/modules/account/components/ProgressCard";
 import { Container, PageHeader } from "@/shared/components/ui/layout";
 
@@ -18,6 +19,7 @@ export default function SettingsView() {
           <div className="grid min-w-0 gap-6">
             <AppearanceCard />
             <InstallCard />
+            <OfflineCard />
           </div>
         </div>
       </Container>

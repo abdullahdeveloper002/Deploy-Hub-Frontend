@@ -1,5 +1,6 @@
 // Grey placeholders in the shape of each page, shown while it loads.
 import { Skeleton } from "@/shared/components/ui/layout";
+import { TEXT } from "@/modules/learn/lib/inset";
 
 const BOX = "rounded-lg border border-border bg-surface";
 
@@ -30,11 +31,11 @@ export function EditorSkeleton({ sideBySide = false }) {
 export function LessonSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading the lesson" className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-      <div className="flex flex-col gap-3 border-b border-border pb-5">
+      <div className={`flex flex-col gap-3 border-b border-border pb-5 ${TEXT}`}>
         <Skeleton className="h-4 w-48 max-w-full" />
         <Skeleton className="h-8 w-72 max-w-full" />
       </div>
-      <div className="flex flex-col gap-3">
+      <div className={`flex flex-col gap-3 ${TEXT}`}>
         {["w-full", "w-11/12", "w-4/5", "w-full", "w-2/3"].map((width, i) => (
           <Skeleton key={i} className={`h-4 ${width}`} />
         ))}
