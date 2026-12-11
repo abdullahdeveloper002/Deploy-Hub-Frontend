@@ -213,10 +213,9 @@
      the middle. Sizes are in rem, so everything scales together. It stops at
      1.5x, and it never grows faster than the window's height allows (1.9vh),
      so a wide but short window doesn't end up with content cut off. */
+  /* No `scrollbar-gutter: stable`: on short pages the empty space it keeps
+     showed as a gap at the right end of the header. */
   html {
-    /* Keep the scrollbar's space even on short pages, so nothing jumps
-       sideways when a page grows. */
-    scrollbar-gutter: stable;
     font-size: clamp(100%, min(0.8333vw, 1.9vh), 150%);
   }
 
@@ -410,4 +409,44 @@ html:has(dialog[open]) {
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong) transparent;
   }
+}
+
+/* The hue slider of the color picker (Settings). The rainbow is the thing being
+   picked from. Chrome, Edge and Safari name the parts one way, Firefox another,
+   and the two can't share a rule. */
+.hue-slider {
+  appearance: none;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+.hue-slider::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.hue-slider::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.hue-slider::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.25rem;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: var(--hue);
+  box-shadow: 0 0 3px rgb(0 0 0 / 60%);
+}
+.hue-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: var(--hue);
+  box-shadow: 0 0 3px rgb(0 0 0 / 60%);
 }

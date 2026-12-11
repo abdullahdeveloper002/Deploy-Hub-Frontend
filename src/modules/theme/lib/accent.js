@@ -4,7 +4,7 @@
 // hand-picked shades are in globals.css.
 //
 // The pick is saved with the CSS made from it, so the script in <head>
-// (theme-script.js) can apply it before the page paints.
+// (theme-script.js) can apply it before the next page paints.
 import { useSyncExternalStore } from "react";
 import { ACCENT_KEY } from "@/modules/theme/lib/theme-script";
 import { readStored, writeStored } from "@/shared/lib/storage";
@@ -107,16 +107,35 @@ function readAccent() {
   }
 }
 
+// Puts the CSS on the page, or takes it off (null). The same <style> the head
+// script makes on load.
+function showAccent(css) {
+  let style = document.getElementById(ACCENT_KEY);
+  if (!css) return style?.remove();
+  if (!style) {
+    style = document.createElement("style");
+    style.id = ACCENT_KEY;
+    document.head.appendChild(style);
+  }
+  style.textContent = css;
+}
+
+const listeners = new Set();
+
 export function setAccent(color) {
-  writeStored(ACCENT_KEY, color === DEFAULT_ACCENT ? null : JSON.stringify({ color, css: accentCss(color) }));
-  // "storage" only fires in other tabs by itself. Sending it here too lets the
-  // head script and useAccent() react the same way in this one.
-  window.dispatchEvent(new StorageEvent("storage", { key: ACCENT_KEY }));
+  const css = color === DEFAULT_ACCENT ? null : accentCss(color);
+  writeStored(ACCENT_KEY, css && JSON.stringify({ color, css }));
+  showAccent(css);
+  listeners.forEach((listener) => listener());
 }
 
 function subscribe(listener) {
-  window.addEventListener("storage", listener);
-  return () => window.removeEventListener("storage", listener);
+  listeners.add(listener);
+  window.addEventListener("storage", listener); // picked in another tab
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
 }
 
 export function useAccent() {

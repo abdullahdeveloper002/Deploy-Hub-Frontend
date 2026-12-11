@@ -60,7 +60,7 @@ export default function LearnHome({ initialLayout = "cards" }) {
             label="Day streak"
             value={value(days)}
             // A week fills the bar.
-            bar={<ProgressBar percent={(Math.min(days, 7) / 7) * 100} label={`${days} days in a row`} fill="bg-success" />}
+            bar={<ProgressBar percent={(Math.min(days, 7) / 7) * 100} label={`${days} days in a row`} />}
             hint={days ? "Come back tomorrow to keep it" : "Open a lesson to start one"}
           />
         </StatGrid>
