@@ -47,7 +47,7 @@ function SectionIntro({ eyebrow, title, text }) {
   );
 }
 
-export function Courses({ signedIn }) {
+export function Courses() {
   return (
     <section id="courses" className="scroll-mt-20 border-y border-border bg-surface/60">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
@@ -60,7 +60,7 @@ export function Courses({ signedIn }) {
           {COURSES.map((course, i) => (
             <li key={course.id} className="reveal" style={{ "--reveal-i": i }}>
               <Link
-                href={signedIn ? courseHref(course.id) : "/signup"}
+                href={courseHref(course.id)}
                 className="group flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-brand"
               >
                 <span className="flex size-11 items-center justify-center rounded-lg bg-brand-soft text-brand-fg ring-1 ring-inset ring-brand/15">
@@ -146,7 +146,7 @@ export function Features() {
   );
 }
 
-export function FinalCta({ signedIn }) {
+export function FinalCta() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
       {/* Plain card in the page's own colours (white in light, dark surface in dark), with the brand colour only on the button */}
@@ -160,28 +160,19 @@ export function FinalCta({ signedIn }) {
           {/* Two lines, like the hero: the action first, the promise softer. */}
           <h2 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance text-foreground sm:text-5xl">
             Your first lesson{" "}
-            <span className="block text-fg-muted">takes four minutes</span>
+            <span className="block text-fg-muted">takes a few minutes</span>
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-fg-muted">
-            Make an account, open a lesson and run your first line of code.
+            Open a lesson and run your first line of code. No account needed.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            {signedIn ? (
-              <ButtonLink href="/dashboard" variant="primary" size="xl" className="group">
-                Go to dashboard
-                <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
-              </ButtonLink>
-            ) : (
-              <>
-                <ButtonLink href="/signup" variant="primary" size="xl" className="group">
-                  Start learning
-                  <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
-                </ButtonLink>
-                <ButtonLink href="/login" size="xl">
-                  Log in
-                </ButtonLink>
-              </>
-            )}
+            <ButtonLink href="/dashboard" variant="primary" size="xl" className="group">
+              Start learning
+              <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+            </ButtonLink>
+            <ButtonLink href="/dashboard/playground" size="xl">
+              Open playground
+            </ButtonLink>
           </div>
         </div>
       </div>
@@ -191,7 +182,7 @@ export function FinalCta({ signedIn }) {
 
 const FOOTER_LINKS = [
   ...SECTIONS.map((section) => ({ href: `#${section.id}`, label: section.label })),
-  { href: "/login", label: "Log in" },
+  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export function LandingFooter() {

@@ -1,30 +1,43 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { COURSES, lessonHref, lessonKey } from "@/modules/learn/data/courses";
 
-// What a learner has done. It is kept in this browser (localStorage), one
-// record per account: { done: { "html/lists": "2026-12-10" }, days: [...], last }.
-
-// The signed-in user's id. DashboardShell provides it.
-export const LearnerContext = createContext("guest");
-export const useLearnerId = () => useContext(LearnerContext);
+// What the learner has done. It is kept in this browser (localStorage):
+// { done: { "html/lists": "2026-12-10" }, days: [...], last }.
 
 const EMPTY = { done: {}, days: [], last: null };
-const storageKey = (userId) => `learn-progress:${userId}`;
+const STORAGE_KEY = "learn-progress";
 
 const listeners = new Set();
-const cache = new Map(); // userId -> { raw, value }, so an unchanged record keeps its identity
+let cache = null; // { raw, value }, so an unchanged record keeps its identity
 
-function read(userId) {
+// Work saved while the app still had accounts had the account id in its name
+// ("learn-progress:<id>"). Take it over, so nothing a learner did is lost.
+function adoptAccountWork() {
+  try {
+    const old = Object.keys(localStorage)
+      .filter((key) => /^learn-(progress|seen|playground):/.test(key))
+      // The fullest record wins if there was more than one account.
+      .sort((a, b) => localStorage.getItem(b).length - localStorage.getItem(a).length);
+    for (const key of old) {
+      const [name, , ...rest] = key.split(":");
+      const plain = [name, ...rest].join(":");
+      if (localStorage.getItem(plain) === null) localStorage.setItem(plain, localStorage.getItem(key));
+      localStorage.removeItem(key);
+    }
+  } catch {}
+}
+if (typeof window !== "undefined") adoptAccountWork();
+
+function read() {
   let raw = null;
   try {
-    raw = localStorage.getItem(storageKey(userId));
+    raw = localStorage.getItem(STORAGE_KEY);
   } catch {
     // Storage can be blocked: the app still works, nothing is remembered.
   }
-  const hit = cache.get(userId);
-  if (hit && hit.raw === raw) return hit.value;
+  if (cache && cache.raw === raw) return cache.value;
 
   let value = EMPTY;
   try {
@@ -32,14 +45,14 @@ function read(userId) {
   } catch {
     // A damaged record is treated as empty.
   }
-  cache.set(userId, { raw, value });
+  cache = { raw, value };
   return value;
 }
 
-function write(userId, value) {
+function write(value) {
   try {
-    if (value) localStorage.setItem(storageKey(userId), JSON.stringify(value));
-    else localStorage.removeItem(storageKey(userId));
+    if (value) localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    else localStorage.removeItem(STORAGE_KEY);
   } catch {}
   listeners.forEach((listener) => listener());
 }
@@ -63,32 +76,27 @@ function day(offset = 0) {
 const withToday = (days) => (days.includes(day()) ? days : [...days, day()]);
 
 // Opening a lesson: it becomes the one to continue from.
-export function visitLesson(userId, key) {
-  const progress = read(userId);
+export function visitLesson(key) {
+  const progress = read();
   if (progress.last === key && progress.days.includes(day())) return;
-  write(userId, { ...progress, last: key, days: withToday(progress.days) });
+  write({ ...progress, last: key, days: withToday(progress.days) });
 }
 
-export function setLessonDone(userId, key, done) {
-  const progress = read(userId);
+export function setLessonDone(key, done) {
+  const progress = read();
   const next = { ...progress.done };
   if (done) next[key] = day();
   else delete next[key];
-  write(userId, { ...progress, done: next, days: withToday(progress.days) });
+  write({ ...progress, done: next, days: withToday(progress.days) });
 }
 
-export function resetProgress(userId) {
-  write(userId, null);
+export function resetProgress() {
+  write(null);
 }
 
 // `ready` is false on the server and for the first paint, when nothing is known yet.
 export function useProgress() {
-  const userId = useLearnerId();
-  const progress = useSyncExternalStore(
-    subscribe,
-    () => read(userId),
-    () => null,
-  );
+  const progress = useSyncExternalStore(subscribe, read, () => null);
   return { ready: progress !== null, ...(progress ?? EMPTY) };
 }
 

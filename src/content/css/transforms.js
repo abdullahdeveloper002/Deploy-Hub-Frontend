@@ -3,15 +3,56 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "transforms",
   title: "Transforms",
-  minutes: 4,
+  minutes: 6,
   body: [
-    "`transform` moves, turns or resizes a box without moving its neighbours.",
-    { list: [
-        "`translate(20px, 0)` move",
-        "`rotate(10deg)` turn",
-        "`scale(1.2)` grow",
-        "`skew(10deg)` slant",
+    { definition: "The `transform` property moves, turns, resizes or slants an element's box visually." },
+    "`transform` moves, turns or resizes a box without moving its neighbours. The space the box had in the layout stays the same.",
+
+    { heading: "Syntax" },
+    { syntax: "selector {\n  transform: function(value) function(value);\n  transform-origin: x y;\n}" },
+    { table: [
+        ["Part", "What it means"],
+        ["`function(value)`", "One change, such as `rotate(10deg)`. Separate several with spaces"],
+        ["`transform-origin`", "The point the box turns or grows around. The default is the centre"],
     ] },
+
+    { heading: "When to use transforms" },
+    { list: [
+        "To lift or enlarge a card on hover.",
+        "To turn an arrow icon when a menu opens.",
+        "To centre or nudge a positioned element.",
+        "To animate movement, because transforms are smooth and do not shift the layout.",
+    ] },
+
+    { heading: "Examples" },
+    "The picture grows by 5% on hover. The transition makes it smooth.",
+    { code: ".photo { transition: transform 0.2s; }\n.photo:hover { transform: scale(1.05); }" },
+    "The arrow points right, and turns to point down when its parent has the class `open`.",
+    { code: ".arrow { display: inline-block; }\n.open .arrow { transform: rotate(90deg); }" },
+    "This centres a box in its parent. `translate` uses percentages of the box's own size. The parent needs `position: relative`.",
+    { code: ".popup {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}" },
+
+    { heading: "Transform functions" },
+    { table: [
+        ["Function", "What it does"],
+        ["`translate(x, y)`", "Moves right by `x` and down by `y`"],
+        ["`translateX()` / `translateY()`", "Moves in one direction"],
+        ["`rotate(45deg)`", "Turns clockwise. A negative angle turns the other way"],
+        ["`scale(2)`", "Twice the size. Below 1 it shrinks"],
+        ["`scaleX(-1)`", "Mirrors the element left to right"],
+        ["`skew(x, y)`", "Slants the box"],
+        ["`rotateY(180deg)`", "Turns it around in 3D"],
+    ] },
+    "Modern browsers also have separate `translate`, `rotate` and `scale` properties, for example `scale: 1.1;`.",
+
+    { heading: "Common mistakes" },
+    { list: [
+        "Writing two `transform` lines in one rule. The second replaces the first.",
+        "Changing the order by accident. Moving then turning can give a different result from turning then moving.",
+        "Using `transform` on an inline element such as `span`. Make it `inline-block` first.",
+        "Forgetting that neighbours do not move, so a larger box may cover them.",
+    ] },
+    { note: "To keep a transform on hover and add another, write both: `transform: rotate(-8deg) scale(1.1);`." },
   ],
   code: `<style>
   div { display: inline-block; margin: 24px; padding: 16px; background: #e8f1ec; }
@@ -26,6 +67,8 @@ const lesson = {
   quiz: [
     ask("Which makes a box bigger?", ["`scale`", "`rotate`"], 0, "`scale(1.2)` is 20% bigger."),
     ask("Do transforms push other elements away?", ["No", "Yes"], 0, "The space in the layout stays the same."),
+    ask("What does `translateY(16px)` do?", ["Moves the box down", "Moves the box right", "Turns the box"], 0, "`Y` is the vertical direction, and positive values go down."),
+    ask("Around which point does a box turn by default?", ["The top left corner", "The bottom edge", "Its centre"], 2, "Change it with `transform-origin`."),
   ],
 };
 

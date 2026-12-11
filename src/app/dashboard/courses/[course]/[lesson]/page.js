@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { requireUser } from "@/modules/auth/lib/auth.server";
 import LessonView from "@/modules/learn/components/LessonView";
 import { findCourse } from "@/modules/learn/data/courses";
 
@@ -11,7 +10,6 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function LessonPage({ params }) {
-  await requireUser();
   const { course, lesson } = await params;
   if (!findLesson(course, lesson)) notFound();
 

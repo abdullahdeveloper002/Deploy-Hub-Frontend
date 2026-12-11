@@ -8,7 +8,7 @@ import CodeEditor from "@/modules/learn/components/CodeEditor";
 import LessonBody from "@/modules/learn/components/LessonBody";
 import Quiz from "@/modules/learn/components/Quiz";
 import { findCourse, lessonHref, lessonKey, neighbours, runKind } from "@/modules/learn/data/courses";
-import { setLessonDone, useLearnerId, useProgress, visitLesson } from "@/modules/learn/lib/progress";
+import { setLessonDone, useProgress, visitLesson } from "@/modules/learn/lib/progress";
 import Badge from "@/shared/components/ui/badge";
 import { Button, ButtonLink } from "@/shared/components/ui/button";
 
@@ -16,7 +16,6 @@ import { Button, ButtonLink } from "@/shared/components/ui/button";
 // the code to try, then the quiz.
 export default function LessonView({ courseId, lessonId }) {
   const router = useRouter();
-  const userId = useLearnerId();
   const { done } = useProgress();
   const course = findCourse(courseId);
   const { index, lesson, section, previous, next } = neighbours(course, lessonId);
@@ -24,11 +23,11 @@ export default function LessonView({ courseId, lessonId }) {
   const completed = Boolean(done[key]);
 
   useEffect(() => {
-    visitLesson(userId, key);
-  }, [userId, key]);
+    visitLesson(key);
+  }, [key]);
 
   function completeAndContinue() {
-    setLessonDone(userId, key, true);
+    setLessonDone(key, true);
     router.push(next ? lessonHref(courseId, next.id) : "/dashboard");
   }
 
@@ -83,14 +82,14 @@ export default function LessonView({ courseId, lessonId }) {
           </p>
           {completed ? (
             <>
-              <Button onClick={() => setLessonDone(userId, key, false)}>Mark as not done</Button>
+              <Button onClick={() => setLessonDone(key, false)}>Mark as not done</Button>
               <ButtonLink variant="primary" href={next ? lessonHref(courseId, next.id) : "/dashboard"}>
                 {next ? "Next lesson" : "Back to dashboard"}
               </ButtonLink>
             </>
           ) : (
             <Button variant="primary" onClick={completeAndContinue}>
-              {next ? "Complete and continue" : "Complete lesson"}
+              Continue
             </Button>
           )}
         </div>

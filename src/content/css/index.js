@@ -21,6 +21,14 @@ import transitionsLesson from "@/content/css/transitions";
 import transformsLesson from "@/content/css/transforms";
 import animationsLesson from "@/content/css/animations";
 import variablesLesson from "@/content/css/variables";
+import combinatorsLesson from "@/content/css/combinators";
+import overflowLesson from "@/content/css/overflow";
+import floatLesson from "@/content/css/float";
+import opacityLesson from "@/content/css/opacity";
+import stylingLinksLesson from "@/content/css/styling-links";
+import listsAndTablesLesson from "@/content/css/lists-and-tables";
+import dropdownsLesson from "@/content/css/dropdowns";
+import tooltipsLesson from "@/content/css/tooltips";
 
 // The CSS course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -32,19 +40,23 @@ const course = {
   sections: [
     {
       title: "Basics",
-      lessons: [introductionLesson, addingCssLesson, selectorsLesson, specificityLesson, colorsAndTextLesson, unitsLesson],
+      lessons: [introductionLesson, addingCssLesson, selectorsLesson, combinatorsLesson, specificityLesson, colorsAndTextLesson, unitsLesson],
     },
     {
       title: "Boxes",
-      lessons: [boxModelLesson, bordersShadowsLesson, backgroundsLesson, sizingLesson],
+      lessons: [boxModelLesson, bordersShadowsLesson, backgroundsLesson, opacityLesson, sizingLesson, overflowLesson],
     },
     {
       title: "Layout",
-      lessons: [displayLesson, positionLesson, flexboxLesson, gridLesson, responsiveLesson],
+      lessons: [displayLesson, positionLesson, floatLesson, flexboxLesson, gridLesson, responsiveLesson],
     },
     {
       title: "Text and states",
       lessons: [fontsLesson, pseudoClassesLesson, pseudoElementsLesson, buttonsFormsLesson],
+    },
+    {
+      title: "Links, lists and menus",
+      lessons: [stylingLinksLesson, listsAndTablesLesson, dropdownsLesson, tooltipsLesson],
     },
     {
       title: "Motion and variables",

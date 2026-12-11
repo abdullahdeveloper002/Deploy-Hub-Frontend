@@ -7,8 +7,12 @@ import javascript from "@/content/javascript";
 // the others and list it here (and give it an icon in CourseIcon.js).
 //
 // Lesson text, in each lesson file: a string is a paragraph (words in `backticks`
-// show as code); { heading }, { code } (an example), { list: [...] },
+// show as code); { heading }, { definition: "..." }, { syntax: "..." } (the general
+// shape), { code, output } (an example; `output` is optional), { list: [...] },
 // { note: "..." } and { table: [head, ...rows] } do what they say. Quiz text takes `backticks` too.
+//
+// A lesson reads: definition, short explanation, syntax with its parts, usage,
+// examples, reference table, common mistakes, tip.
 const courses = [html, css, javascript, dsa];
 
 export default courses;

@@ -21,6 +21,12 @@ import recursionLesson from "@/content/dsa/recursion";
 import backtrackingLesson from "@/content/dsa/backtracking";
 import dynamicProgrammingLesson from "@/content/dsa/dynamic-programming";
 import greedyLesson from "@/content/dsa/greedy";
+import linearSearchLesson from "@/content/dsa/linear-search";
+import selectionSortLesson from "@/content/dsa/selection-sort";
+import insertionSortLesson from "@/content/dsa/insertion-sort";
+import countingSortLesson from "@/content/dsa/counting-sort";
+import avlTreesLesson from "@/content/dsa/avl-trees";
+import dijkstraLesson from "@/content/dsa/dijkstra";
 
 // The DSA course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -44,11 +50,20 @@ const course = {
     },
     {
       title: "Searching and sorting",
-      lessons: [binarySearchLesson, sortingLesson, mergeSortLesson, quickSortLesson],
+      lessons: [
+        linearSearchLesson,
+        binarySearchLesson,
+        sortingLesson,
+        selectionSortLesson,
+        insertionSortLesson,
+        mergeSortLesson,
+        quickSortLesson,
+        countingSortLesson,
+      ],
     },
     {
       title: "Trees and graphs",
-      lessons: [treesLesson, treeTraversalLesson, bfsLesson, dfsLesson],
+      lessons: [treesLesson, treeTraversalLesson, avlTreesLesson, bfsLesson, dfsLesson, dijkstraLesson],
     },
     {
       title: "Techniques",

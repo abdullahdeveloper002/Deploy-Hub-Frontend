@@ -3,15 +3,102 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "dom",
   title: "The DOM",
-  minutes: 6,
+  minutes: 8,
   kind: "web",
   body: [
+    { definition: "The DOM (Document Object Model) is a set of objects that represents a web page. JavaScript uses it to read and change what you see." },
     "The DOM is the page as JavaScript sees it: a tree of elements you can read and change.",
-    { list: [
-        "`document.querySelector()` finds an element",
-        "`textContent` changes its text",
-        "`addEventListener()` reacts to clicks and typing",
-    ] },
+    "The browser builds this tree from your HTML. The `document` object is the starting point.",
+
+    { heading: "Syntax" },
+    { syntax: "const element = document.querySelector(\"selector\");\n\nelement.textContent = \"new text\";\nelement.classList.add(\"name\");\nelement.addEventListener(\"click\", handler);" },
+    {
+      table: [
+        ["Part", "What it means"],
+        ["`document`", "The whole page"],
+        ["`querySelector`", "Finds the first element that matches"],
+        ["`\"selector\"`", "A CSS selector, such as `#id`, `.class` or `p`"],
+        ["`textContent`", "The text inside the element"],
+        ["`classList`", "The element's CSS classes"],
+        ["`addEventListener`", "Runs a function when something happens"],
+      ],
+    },
+
+    { heading: "When to use the DOM" },
+    {
+      list: [
+        "To change text, colours or classes after the page has loaded.",
+        "To add items to a list, or remove them.",
+        "To show or hide parts of a page.",
+        "To read what a user typed into a field.",
+      ],
+    },
+
+    { heading: "Examples" },
+    "Find an element, then change its text and class.",
+    {
+      code: `<p id="status">Waiting...</p>
+
+<script>
+  const message = document.querySelector("#status");
+  message.textContent = "Ready!";
+  message.classList.add("done");
+</script>`,
+    },
+    "`createElement` makes a new element, and `append` puts it on the page.",
+    {
+      code: `<ul id="list"></ul>
+
+<script>
+  const list = document.querySelector("#list");
+
+  for (const name of ["Tea", "Milk"]) {
+    const item = document.createElement("li");
+    item.textContent = name;
+    list.append(item);
+  }
+</script>`,
+    },
+    "`querySelectorAll` finds every match. You can loop through the result.",
+    {
+      code: `<p class="note">One</p>
+<p class="note">Two</p>
+
+<script>
+  document.querySelectorAll(".note").forEach((p) => {
+    p.style.color = "green";
+  });
+</script>`,
+    },
+
+    { heading: "DOM reference" },
+    {
+      table: [
+        ["Write this", "What it does"],
+        ["`document.querySelector(css)`", "First matching element, or `null`"],
+        ["`document.querySelectorAll(css)`", "All matching elements"],
+        ["`document.getElementById(id)`", "The element with that id"],
+        ["`element.textContent`", "Read or set the text"],
+        ["`element.innerHTML`", "Read or set the HTML inside"],
+        ["`element.value`", "The value of a form field"],
+        ["`element.classList.toggle(name)`", "Add the class, or remove it if present"],
+        ["`element.setAttribute(name, value)`", "Set an attribute"],
+        ["`element.style.color`", "Set one style directly"],
+        ["`parent.append(child)`", "Add at the end of the parent"],
+        ["`element.remove()`", "Remove the element"],
+      ],
+    },
+
+    { heading: "Common mistakes" },
+    {
+      list: [
+        "Running the script before the element exists. Put the script at the end of `<body>`, or use `defer` on a script file.",
+        "Forgetting `#` or `.` in the selector.",
+        "Putting a user's text into `innerHTML`. It can run harmful code. Use `textContent`.",
+        "Treating the result of `querySelectorAll` as one element. Loop through it.",
+      ],
+    },
+    { note: "If you see an error saying that something is `null`, your selector did not find anything." },
   ],
   code: `<h2 id="title">You clicked 0 times</h2>
 <button id="more">Click me</button>
@@ -28,6 +115,8 @@ const lesson = {
   quiz: [
     ask("Which finds an element by CSS selector?", ["`document.find()`", "`document.querySelector()`", "`document.select()`"], 1, "It returns the first match."),
     ask("How do you react to a click?", ["`addEventListener(\"click\", fn)`", "`onPress(fn)`", "`click = fn`"], 0, "You pass the function to run."),
+    ask("What does `querySelector` return when nothing matches?", ["An empty string", "`undefined`", "`null`"], 2, "Check the selector when you get `null`."),
+    ask("Which is the safe way to show text typed by a user?", ["`innerHTML`", "`textContent`", "`outerHTML`"], 1, "`textContent` never treats the text as HTML."),
   ],
 };
 

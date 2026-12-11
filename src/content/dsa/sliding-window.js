@@ -3,10 +3,131 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "sliding-window",
   title: "Sliding window",
-  minutes: 5,
+  minutes: 8,
   body: [
+    { definition: "A sliding window is a run of neighbouring items that moves along an array or string, updating its result instead of recalculating it." },
     "A sliding window looks at a run of neighbouring items. Instead of adding the whole run again, add the new item and remove the old one.",
-    "This turns an `O(n × k)` solution into `O(n)`.",
+    "For a window of size `k`, this turns an `O(n × k)` solution into `O(n)`.",
+    "A fixed window always has the same size. A flexible window grows and shrinks to keep a rule true, such as no repeated letters.",
+
+    { heading: "How it works" },
+    {
+      list: [
+        "Work out the result for the first window, for example the sum of the first `k` items.",
+        "Move the window one step to the right.",
+        "Add the item that has just entered.",
+        "Remove the item that has just left.",
+        "Compare the result with the best so far, then repeat until the end.",
+      ],
+    },
+
+    { heading: "Syntax" },
+    { syntax: `// Fixed size k
+for (let right = 0; right < list.length; right++) {
+  add(list[right]);
+  if (right >= k) remove(list[right - k]);
+  if (right >= k - 1) useWindow();
+}
+
+// Flexible size
+let left = 0;
+for (let right = 0; right < list.length; right++) {
+  add(list[right]);
+  while (windowBreaksRule()) remove(list[left++]);
+  useWindow();
+}` },
+    {
+      table: [
+        ["Part", "What it means"],
+        ["`right`", "The end of the window. It moves one step each time"],
+        ["`left`", "The start of the window"],
+        ["`add` and `remove`", "Update the sum, count or set for one item"],
+        ["`useWindow`", "Compare the current window with the best answer"],
+      ],
+    },
+
+    { heading: "When to use a sliding window" },
+    {
+      list: [
+        "The question is about items that are next to each other.",
+        "You need the largest, smallest, longest or shortest such run.",
+        "Examples are moving averages and the longest part of a string with no repeated letter.",
+      ],
+    },
+
+    { heading: "Examples" },
+    "A moving average takes the average of every group of 3 neighbouring days.",
+    {
+      code: `const temps = [10, 20, 30, 40, 50];
+const averages = [];
+let sum = 0;
+
+for (let i = 0; i < temps.length; i++) {
+  sum += temps[i];
+  if (i >= 3) sum -= temps[i - 3];
+  if (i >= 2) averages.push(sum / 3);
+}
+
+console.log(averages);`,
+      output: "[20,30,40]",
+    },
+    "A flexible window finds the longest part of a word with no repeated letter.",
+    {
+      code: `function longestUnique(text) {
+  const inWindow = new Set();
+  let left = 0;
+  let best = 0;
+
+  for (let right = 0; right < text.length; right++) {
+    while (inWindow.has(text[right])) inWindow.delete(text[left++]);
+    inWindow.add(text[right]);
+    best = Math.max(best, right - left + 1);
+  }
+  return best;
+}
+
+console.log(longestUnique("abcabcbb"));`,
+      output: "3",
+    },
+    "This finds the longest run whose sum is at most 5. It works because no number is negative.",
+    {
+      code: `const list = [3, 1, 2, 1, 1, 4];
+let left = 0;
+let sum = 0;
+let best = 0;
+
+for (let right = 0; right < list.length; right++) {
+  sum += list[right];
+  while (sum > 5) sum -= list[left++];
+  best = Math.max(best, right - left + 1);
+}
+
+console.log(best);`,
+      output: "4",
+    },
+
+    { heading: "Time and space complexity" },
+    {
+      table: [
+        ["Method", "Time", "Extra space"],
+        ["Add up each window again", "`O(n × k)`", "`O(1)`"],
+        ["Fixed window with a running sum", "`O(n)`", "`O(1)`"],
+        ["Flexible window with a running sum", "`O(n)`", "`O(1)`"],
+        ["Flexible window with a `Set`", "`O(n)` on average", "Up to the window size"],
+      ],
+    },
+    "A flexible window has a `while` loop inside a `for` loop, but it is still `O(n)`. Each item enters the window once and leaves at most once.",
+
+    { heading: "Common mistakes" },
+    {
+      list: [
+        "Forgetting to remove the item that leaves the window.",
+        "Using a flexible sum window when the list has negative numbers. Shrinking may not make the sum smaller.",
+        "Forgetting the case where the list is shorter than `k`.",
+        "Using a window when the chosen items do not need to be neighbours.",
+      ],
+    },
+    { note: "Look for the words consecutive, substring or subarray. They often point to a sliding window." },
   ],
   code: `function maxSum(list, k) {
   let window = 0;
@@ -24,6 +145,8 @@ console.log(maxSum([2, 1, 5, 1, 3, 2], 3));`,
   quiz: [
     ask("When the window slides, you...", ["add one item and remove one", "add every item again"], 0, "That is what saves time."),
     ask("Which problem suits it?", ["Largest sum of 3 neighbours", "Sorting a list"], 0, "The items must be next to each other."),
+    ask("In a window of size `k`, which item leaves when `list[i]` enters?", ["`list[i - 1]`", "`list[0]`", "`list[i - k]`"], 2, "The window then covers indexes `i - k + 1` to `i`."),
+    ask("Why is a flexible window `O(n)` even with a `while` inside a `for`?", ["Each item is added once and removed at most once", "The `while` never runs", "The list must be sorted"], 0, "So there are at most about `2n` steps in total."),
   ],
 };
 

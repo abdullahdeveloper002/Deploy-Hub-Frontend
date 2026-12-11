@@ -3,15 +3,69 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "fonts",
   title: "Fonts",
-  minutes: 4,
+  minutes: 6,
   body: [
+    { definition: "A font is the design of the letters, and CSS font properties choose that design and set its size, thickness and style." },
     "`font-family` takes a list. The browser uses the first one it has, so end with a general family.",
-    { list: [
-        "`font-size` how big",
-        "`font-weight` how thick, 100 to 900",
-        "`line-height` space between lines",
-        "`letter-spacing` space between letters",
+
+    { heading: "Syntax" },
+    { syntax: "selector {\n  font-family: \"First Choice\", second-choice, generic-family;\n  font-size: size;\n  font-weight: weight;\n  line-height: number;\n}" },
+    { table: [
+        ["Part", "What it means"],
+        ["`\"First Choice\"`", "The font you want most. Use quotes when the name has spaces"],
+        ["`second-choice`", "A backup if the first is missing"],
+        ["`generic-family`", "A general type such as `serif` or `sans-serif`. No quotes"],
+        ["`size`", "How big the text is, such as `1rem`"],
+        ["`weight`", "How thick the letters are"],
+        ["`number`", "Line height as a multiple of the font size"],
     ] },
+
+    { heading: "Generic families" },
+    { table: [
+        ["Family", "Looks like"],
+        ["`serif`", "Letters with small strokes at the ends, as in many books"],
+        ["`sans-serif`", "Plain letters without those strokes"],
+        ["`monospace`", "Every character has the same width, used for code"],
+        ["`cursive`", "Like handwriting"],
+        ["`system-ui`", "The font the device uses for its own screens"],
+    ] },
+
+    { heading: "When to set fonts" },
+    { list: [
+        "Set a family and line height once on `body`. The rest of the page inherits them.",
+        "Use a different family or weight to make headings stand out.",
+        "Use `monospace` for code.",
+        "Load a web font when your design needs a font that devices may not have.",
+    ] },
+
+    { heading: "Examples" },
+    "The whole page uses the device's own font, with comfortable space between lines.",
+    { code: "body {\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n}" },
+    "`@font-face` loads a font file and gives it a name. `font-display: swap` shows a backup font while it loads.",
+    { code: "@font-face {\n  font-family: \"My Font\";\n  src: url(\"my-font.woff2\") format(\"woff2\");\n  font-display: swap;\n}\n\nh1 { font-family: \"My Font\", sans-serif; }" },
+    "The `font` shorthand writes weight, size, line height and family in one line. Size and family are required.",
+    { code: ".intro {\n  font: 700 1.25rem/1.4 Georgia, serif;\n}" },
+
+    { heading: "Font properties" },
+    { table: [
+        ["Property", "What it sets", "Common values"],
+        ["`font-family`", "Which font", "`Georgia, serif`"],
+        ["`font-size`", "How big", "`1rem`, `1.5rem`, `18px`"],
+        ["`font-weight`", "How thick", "`normal` (400), `bold` (700), `100` to `900`"],
+        ["`font-style`", "Upright or slanted", "`normal`, `italic`"],
+        ["`line-height`", "Space between lines", "`1.5`, `1.2` for headings"],
+        ["`letter-spacing`", "Space between letters", "`0.05em`, `-0.02em`"],
+        ["`font`", "Several of these at once", "`italic 1rem/1.5 serif`"],
+    ] },
+
+    { heading: "Common mistakes" },
+    { list: [
+        "Ending the list without a generic family.",
+        "Putting quotes around `sans-serif`. It is then read as the name of a font.",
+        "Asking for a weight the font does not have. The browser uses another weight or fakes it.",
+        "Loading many fonts and weights, which makes the page slow.",
+    ] },
+    { note: "A `line-height` without a unit, such as `1.5`, grows with each element's own font size." },
   ],
   code: `<style>
   body { font-family: Georgia, "Times New Roman", serif; line-height: 1.7; }
@@ -23,6 +77,8 @@ const lesson = {
   quiz: [
     ask("Why list several fonts?", ["A backup if one is missing", "To use them all at once"], 0, "The browser picks the first available."),
     ask("Which property sets thickness?", ["`font-size`", "`font-weight`"], 1, "400 is normal, 700 is bold."),
+    ask("Which is a generic font family?", ["`Georgia`", "`Arial`", "`monospace`"], 2, "`monospace` is a general type that every browser has."),
+    ask("What does `font-style: italic` do?", ["Slants the text", "Makes the text thicker", "Underlines the text"], 0, "Thickness is set by `font-weight`."),
   ],
 };
 

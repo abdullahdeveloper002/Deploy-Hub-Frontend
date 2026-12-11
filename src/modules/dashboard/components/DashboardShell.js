@@ -6,10 +6,9 @@ import { Menu } from "lucide-react";
 import { useState } from "react";
 import NotificationBell from "@/modules/dashboard/components/NotificationBell";
 import Sidebar from "@/modules/dashboard/components/Sidebar";
-import UserMenu from "@/modules/dashboard/components/UserMenu";
 import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
 import { courseHref, findCourse } from "@/modules/learn/data/courses";
-import { LearnerContext } from "@/modules/learn/lib/progress";
+import ThemeToggle from "@/modules/theme/components/ThemeToggle";
 import Logo from "@/shared/components/Logo";
 import { IconButton } from "@/shared/components/ui/button";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
@@ -39,7 +38,7 @@ function pageFor(pathname) {
 //
 // On wide screens the sidebar can be collapsed to a rail of icons. The choice
 // is remembered in a cookie, which the layout reads (`initialCollapsed`).
-export default function DashboardShell({ user, initialCollapsed = false, children }) {
+export default function DashboardShell({ initialCollapsed = false, children }) {
   const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
@@ -54,7 +53,6 @@ export default function DashboardShell({ user, initialCollapsed = false, childre
 
   return (
     // `dash` gives everything inside the dashboard's tighter shape (see globals.css).
-    <LearnerContext value={user.id}>
     <div className="dash flex flex-1">
       {/* Desktop sidebar. Its width and the page's left padding slide together
           when it collapses. */}
@@ -72,7 +70,7 @@ export default function DashboardShell({ user, initialCollapsed = false, childre
           collapsed ? "lg:pl-14" : "lg:pl-60"
         }`}
       >
-        <Header user={user} page={pageFor(pathname)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
+        <Header page={pageFor(pathname)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
         <main className="flex-1">{children}</main>
       </div>
 
@@ -80,12 +78,11 @@ export default function DashboardShell({ user, initialCollapsed = false, childre
         <Sidebar {...sidebarProps} onNavigate={() => setNavOpen(false)} onClose={() => setNavOpen(false)} />
       </MobileNav>
     </div>
-    </LearnerContext>
   );
 }
 
-// The bar across the top: where you are, notifications and your profile.
-function Header({ user, page, navOpen, onOpenNav }) {
+// The bar across the top: where you are, notifications and light/dark.
+function Header({ page, navOpen, onOpenNav }) {
   return (
     // Same side padding as the page content (Container), so the edges line up.
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
@@ -114,8 +111,7 @@ function Header({ user, page, navOpen, onOpenNav }) {
       </nav>
 
       <NotificationBell />
-      {/* The theme switch lives in the profile menu. */}
-      <UserMenu user={user} />
+      <ThemeToggle />
     </header>
   );
 }

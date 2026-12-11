@@ -48,8 +48,3 @@ export function IconButton({ label, className, children, ...props }) {
 export function ButtonLink({ variant, size, className, ...props }) {
   return <Link className={buttonStyles({ variant, size, className })} {...props} />;
 }
-
-// For full page loads, like starting the GitHub login (/api/...).
-export function ButtonAnchor({ variant, size, className, ...props }) {
-  return <a className={buttonStyles({ variant, size, className })} {...props} />;
-}

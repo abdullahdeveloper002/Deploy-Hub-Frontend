@@ -3,7 +3,6 @@
 import { useState, useSyncExternalStore } from "react";
 import CodeEditor from "@/modules/learn/components/CodeEditor";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
-import { useLearnerId } from "@/modules/learn/lib/progress";
 import { Container, PageHeader, Skeleton } from "@/shared/components/ui/layout";
 import Dropdown from "@/shared/components/ui/dropdown";
 
@@ -52,7 +51,6 @@ const never = () => () => {};
 
 // An empty page to experiment in. What you type is kept in this browser.
 export default function PlaygroundView() {
-  const userId = useLearnerId();
   const [mode, setMode] = useState("web");
   // The saved draft is only known in the browser.
   const inBrowser = useSyncExternalStore(
@@ -69,7 +67,7 @@ export default function PlaygroundView() {
       />
       <Container className="py-6">
         {inBrowser ? (
-          <Editor key={mode} mode={mode} storageKey={`learn-playground:${userId}:${mode}`} />
+          <Editor key={mode} mode={mode} storageKey={`learn-playground:${mode}`} />
         ) : (
           <Skeleton className="h-96 rounded-lg" />
         )}

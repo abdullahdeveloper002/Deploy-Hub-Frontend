@@ -1,22 +1,16 @@
 import { ArrowRight } from "lucide-react";
-import { getCurrentUser } from "@/modules/auth/lib/auth.server";
 import LandingHeader from "@/modules/landing/components/LandingHeader";
 import { Courses, FinalCta, Features, HowItWorks, LandingFooter } from "@/modules/landing/components/LandingSections";
 import ProductPreview from "@/modules/landing/components/ProductPreview";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { COURSES } from "@/modules/learn/data/courses";
-import GithubIcon from "@/shared/components/GithubIcon";
 import RingBackdrop from "@/shared/components/RingBackdrop";
-import { githubLoginHref } from "@/modules/github/lib/github";
-import { ButtonAnchor, ButtonLink } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/ui/button";
 
-export default async function Home() {
-  const user = await getCurrentUser();
-  const signedIn = Boolean(user);
-
+export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
-      <LandingHeader signedIn={signedIn} />
+      <LandingHeader />
 
       <main className="flex-1">
         {/* Hero */}
@@ -44,24 +38,13 @@ export default async function Home() {
               className="mt-8 flex w-full flex-col justify-center gap-3 motion-safe:animate-rise-in sm:w-auto sm:flex-row"
               style={{ animationDelay: "180ms" }}
             >
-              {signedIn ? (
-                <ButtonLink href="/dashboard" variant="primary" size="xl" className="group">
-                  Go to dashboard
-                  <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
-                </ButtonLink>
-              ) : (
-                <>
-                  <ButtonLink href="/signup" variant="primary" size="xl" className="group">
-                    Start learning
-                    <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
-                  </ButtonLink>
-                  {/* A full page load: GitHub login starts on the server. */}
-                  <ButtonAnchor href={githubLoginHref()} size="xl">
-                    <GithubIcon />
-                    Continue with GitHub
-                  </ButtonAnchor>
-                </>
-              )}
+              <ButtonLink href="/dashboard" variant="primary" size="xl" className="group">
+                Start learning
+                <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+              </ButtonLink>
+              <ButtonLink href="/dashboard/playground" size="xl">
+                Open playground
+              </ButtonLink>
             </div>
 
             <div className="mt-7 motion-safe:animate-rise-in" style={{ animationDelay: "240ms" }}>
@@ -84,10 +67,10 @@ export default async function Home() {
           </div>
         </section>
 
-        <Courses signedIn={signedIn} />
+        <Courses />
         <HowItWorks />
         <Features />
-        <FinalCta signedIn={signedIn} />
+        <FinalCta />
       </main>
 
       <LandingFooter />

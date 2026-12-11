@@ -3,10 +3,57 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "transitions",
   title: "Transitions",
-  minutes: 4,
+  minutes: 6,
   body: [
-    "A transition makes a change happen smoothly instead of at once.",
+    { definition: "A CSS transition makes a property change smoothly over a period of time instead of at once." },
+    "A transition needs a change to happen, for example when the mouse moves over an element or a script adds a class. It then draws the steps in between for you.",
     "`transition: background-color 0.3s ease;` names the property, how long, and the speed curve.",
+
+    { heading: "Syntax" },
+    { syntax: "selector {\n  transition: property duration timing-function delay;\n}" },
+    { table: [
+        ["Part", "What it means"],
+        ["`property`", "Which property to animate, such as `background-color`"],
+        ["`duration`", "How long it takes, such as `0.3s` or `300ms`"],
+        ["`timing-function`", "How the speed changes. Optional, the default is `ease`"],
+        ["`delay`", "How long to wait before starting. Optional"],
+    ] },
+
+    { heading: "When to use transitions" },
+    { list: [
+        "To soften colour changes on buttons and links.",
+        "To lift or grow a card when the mouse is over it.",
+        "To fade something in or out.",
+        "To slide a menu or panel when a class is added.",
+    ] },
+
+    { heading: "Examples" },
+    "The button colour changes gently, both when the mouse arrives and when it leaves.",
+    { code: "button {\n  background: #2f6b4f;\n  transition: background-color 0.3s;\n}\nbutton:hover {\n  background: #24553e;\n}" },
+    "Separate several transitions with commas. The card moves up and its shadow grows.",
+    { code: ".card {\n  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;\n}\n.card:hover {\n  transform: translateY(-4px);\n  box-shadow: 0 8px 20px rgb(0 0 0 / 0.15);\n}" },
+    "The tooltip fades in after a short delay. The second time value is the delay.",
+    { code: ".tip { opacity: 0; transition: opacity 0.2s linear 0.4s; }\n.help:hover .tip { opacity: 1; }" },
+
+    { heading: "Properties and values" },
+    { table: [
+        ["Property", "Values", "What it does"],
+        ["`transition-property`", "A property name, `all`", "What to animate"],
+        ["`transition-duration`", "`0.3s`, `300ms`", "Length of the change. The default is `0s`"],
+        ["`transition-timing-function`", "`ease`, `linear`, `ease-in`, `ease-out`, `ease-in-out`, `cubic-bezier()`", "The speed curve"],
+        ["`transition-delay`", "`0.2s`", "Wait before starting"],
+        ["`transition`", "All of the above", "Shorthand"],
+    ] },
+    "`ease-in` starts slowly, `ease-out` ends slowly, and `linear` keeps the same speed.",
+
+    { heading: "Common mistakes" },
+    { list: [
+        "Writing the transition only in the `:hover` rule. The change back then happens at once.",
+        "Leaving out the unit. Write `0.3s`, not `0.3`.",
+        "Expecting a change to or from `height: auto` to be smooth. In many browsers it jumps.",
+        "Expecting `display` or `font-family` to fade. They have no steps in between.",
+    ] },
+    { note: "Short transitions, around 0.2s to 0.4s, feel quick. `transform` and `opacity` are the smoothest to animate." },
   ],
   code: `<style>
   .box {
@@ -20,6 +67,8 @@ const lesson = {
   quiz: [
     ask("What does a transition need to run?", ["A change in a value", "A video"], 0, "For example on hover."),
     ask("In `width 0.4s`, what is `0.4s`?", ["The delay before the page loads", "How long the change takes"], 1, "It is the duration."),
+    ask("Where should `transition` usually go?", ["Only in the `:hover` rule", "In the normal rule of the element", "Inside `@media`"], 1, "Then it works both on the way in and on the way out."),
+    ask("In `opacity 0.2s linear 0.4s`, what is `0.4s`?", ["The duration", "The number of repeats", "The delay"], 2, "The first time is the duration and the second is the delay."),
   ],
 };
 

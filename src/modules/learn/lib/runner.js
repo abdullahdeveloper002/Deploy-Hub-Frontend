@@ -19,8 +19,10 @@ export function webDocument(code) {
     `<meta charset="utf-8"><base href="about:srcdoc">${POPPINS}` +
     "<style>body{font-family:Poppins,system-ui,sans-serif;margin:16px;color:#161b18}" +
     ":where(code,pre,kbd,samp,button,input,select,textarea){font-family:inherit}</style>";
-  return /<head[^>]*>/i.test(code)
-    ? code.replace(/<head[^>]*>/i, (head) => head + base)
+  // A real <head> tag, not <header>.
+  const head = /<head(\s[^>]*)?>/i;
+  return head.test(code)
+    ? code.replace(head, (tag) => tag + base)
     : `<!DOCTYPE html>${base}${code}`;
 }
 

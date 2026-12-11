@@ -3,9 +3,85 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "loops",
   title: "Loops",
-  minutes: 5,
+  minutes: 7,
   body: [
+    { definition: "A loop is code that runs again and again, as long as a condition is true or once for each item in a list." },
     "A loop repeats code. A `for` loop has a start, a condition and a step. `for...of` walks through a list.",
+    "Each run of the loop is called an iteration.",
+
+    { heading: "Syntax" },
+    { syntax: "for (start; condition; step) {\n  // code to repeat\n}\n\nfor (const item of list) { }\n\nwhile (condition) { }\n\ndo { } while (condition);" },
+    {
+      table: [
+        ["Part", "What it means"],
+        ["`start`", "Runs once, before the loop. Often `let i = 0`"],
+        ["`condition`", "Checked before each run. The loop stops when it is false"],
+        ["`step`", "Runs after each time. Often `i++`"],
+        ["`item`", "The current value from the list"],
+      ],
+    },
+
+    { heading: "When to use loops" },
+    {
+      list: [
+        "To do the same thing for every item in a list.",
+        "To add up numbers or count things.",
+        "To search for a value and stop when you find it.",
+        "To keep trying until something succeeds.",
+      ],
+    },
+
+    { heading: "Examples" },
+    "A `for` loop is a good choice when you know how many times to repeat.",
+    {
+      code: `let total = 0;
+for (let i = 1; i <= 4; i++) {
+  total += i;
+}
+console.log(total);`,
+      output: "10",
+    },
+    "`continue` skips to the next run, and `break` ends the loop.",
+    {
+      code: `for (let i = 1; i <= 10; i++) {
+  if (i === 2) continue;
+  if (i === 5) break;
+  console.log(i);
+}`,
+      output: "1\n3\n4",
+    },
+    "A `do...while` loop checks the condition at the end, so it always runs at least once.",
+    {
+      code: `let n = 10;
+do {
+  console.log("n is", n);
+  n++;
+} while (n < 5);`,
+      output: "n is 10",
+    },
+
+    { heading: "Loop reference" },
+    {
+      table: [
+        ["Loop or keyword", "What it does"],
+        ["`for`", "Repeats with a counter"],
+        ["`for...of`", "Goes through the values of an array or string"],
+        ["`for...in`", "Goes through the keys of an object"],
+        ["`while`", "Repeats while a condition is true"],
+        ["`do...while`", "Like `while`, but runs once first"],
+        ["`break`", "Leaves the loop"],
+        ["`continue`", "Skips to the next run"],
+      ],
+    },
+
+    { heading: "Common mistakes" },
+    {
+      list: [
+        "Using `i <= list.length`. The last index is `length - 1`, so use `<`.",
+        "Forgetting to change the variable in a `while` loop, so it never ends.",
+        "Using `for...in` on an array. It gives the index as text, not the value.",
+      ],
+    },
     { note: "Make sure the condition eventually becomes false. An endless loop is stopped here after a few seconds." },
   ],
   code: `for (let i = 1; i <= 5; i++) {
@@ -25,6 +101,8 @@ while (n > 0) {
   quiz: [
     ask("How many times does `i < 3` run, starting at 0?", ["2", "3", "4"], 1, "For `i` = 0, 1 and 2."),
     ask("Which loop walks through a list's values?", ["`for...of`", "`for...in`", "`do...if`"], 0, "`for...in` walks through keys instead."),
+    ask("What does `break` do inside a loop?", ["Skips one run", "Restarts the loop", "Ends the loop"], 2, "Code continues after the loop."),
+    ask("Which loop always runs at least once?", ["`while`", "`do...while`", "`for`"], 1, "Its condition is checked after the first run."),
   ],
 };
 

@@ -5,14 +5,12 @@ import { ChevronDown } from "lucide-react";
 import { useRef } from "react";
 import Topics from "@/modules/learn/components/Topics";
 import { findCourse } from "@/modules/learn/data/courses";
-import { useProgress } from "@/modules/learn/lib/progress";
 import { Container } from "@/shared/components/ui/layout";
 
 // A course: the open topic. On wide screens the list of topics is in the main
 // sidebar, under the course; on narrow screens it folds away above the topic.
 export default function CourseShell({ courseId, children }) {
   const lessonId = useSelectedLayoutSegment();
-  const { done } = useProgress();
   const course = findCourse(courseId);
   const current = course.lessons.find((lesson) => lesson.id === lessonId);
   const menuRef = useRef(null);
@@ -34,7 +32,7 @@ export default function CourseShell({ courseId, children }) {
             <ChevronDown className="shrink-0 text-fg-subtle transition-transform group-open:rotate-180" />
           </summary>
           <div className="max-h-[60dvh] overflow-y-auto border-t border-border p-2">
-            <Topics course={course} current={lessonId} done={done} />
+            <Topics course={course} current={lessonId} />
           </div>
         </details>
 

@@ -3,9 +3,60 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "animations",
   title: "Animations",
-  minutes: 5,
+  minutes: 7,
   body: [
+    { definition: "A CSS animation changes properties through a series of steps over time, and can start and repeat by itself." },
     "An animation runs by itself. Describe the steps with `@keyframes`, then apply them with `animation`.",
+    "A transition needs a change, such as a hover, and goes from one state to another. An animation can start when the page loads and have many steps.",
+
+    { heading: "Syntax" },
+    { syntax: "@keyframes name {\n  from { property: value; }\n  to { property: value; }\n}\n\nselector {\n  animation: name duration timing-function delay count direction fill-mode;\n}" },
+    { table: [
+        ["Part", "What it means"],
+        ["`name`", "Your name for the animation. Both places must match"],
+        ["`from`, `to`", "The first and last step. Percentages such as `50%` add more"],
+        ["`duration`", "Time for one run, such as `1s`. Required to see anything"],
+        ["`count`", "How many times it runs, or `infinite`"],
+        ["Other parts", "Optional. Leave them out to use the defaults"],
+    ] },
+
+    { heading: "When to use animations" },
+    { list: [
+        "To show that something is loading.",
+        "To bring content into view when a page opens.",
+        "To draw attention to a new message.",
+        "For gentle decoration. Too much movement is tiring.",
+    ] },
+
+    { heading: "Examples" },
+    "The box fades in and rises into place once, when it first appears.",
+    { code: "@keyframes appear {\n  from { opacity: 0; transform: translateY(12px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n.box { animation: appear 0.5s ease-out; }" },
+    "A loading ring turns at a steady speed for ever.",
+    { code: "@keyframes spin {\n  to { transform: rotate(360deg); }\n}\n\n.spinner {\n  width: 32px;\n  height: 32px;\n  border: 4px solid #ccd5cf;\n  border-top-color: #2f6b4f;\n  border-radius: 50%;\n  animation: spin 0.8s linear infinite;\n}" },
+    "`alternate` runs forwards, then backwards, so the dot moves smoothly from side to side.",
+    { code: "@keyframes slide {\n  to { transform: translateX(120px); }\n}\n\n.dot { animation: slide 1s ease-in-out infinite alternate; }" },
+
+    { heading: "Animation properties" },
+    { table: [
+        ["Property", "Values", "What it does"],
+        ["`animation-name`", "A keyframes name", "Chooses the steps"],
+        ["`animation-duration`", "`2s`, `500ms`", "Time for one run"],
+        ["`animation-timing-function`", "`ease`, `linear`, `ease-in-out`", "Speed between each pair of steps"],
+        ["`animation-delay`", "`1s`", "Wait before starting"],
+        ["`animation-iteration-count`", "`1`, `3`, `infinite`", "Number of runs. The default is 1"],
+        ["`animation-direction`", "`normal`, `reverse`, `alternate`", "Which way it plays"],
+        ["`animation-fill-mode`", "`none`, `forwards`, `backwards`, `both`", "Styles before the start and after the end"],
+        ["`animation-play-state`", "`running`, `paused`", "Pauses or resumes"],
+    ] },
+    "If a keyframe at the start or end is missing, the element's own style is used there. The playground only describes `50%`.",
+
+    { heading: "Common mistakes" },
+    { list: [
+        "Leaving out the duration. It is then `0s` and you see no movement.",
+        "Spelling the name differently in `@keyframes` and `animation`.",
+        "Expecting the last step to stay. Add `forwards` to keep it.",
+        "Making things flash quickly. More than three flashes a second can cause seizures in some people.",
+    ] },
     { note: "Respect people who prefer less movement with `prefers-reduced-motion`." },
   ],
   code: `<style>
@@ -24,6 +75,8 @@ const lesson = {
   quiz: [
     ask("What defines the animation steps?", ["`@keyframes`", "`@media`"], 0, "`@media` is for conditions like screen width."),
     ask("What does `infinite` mean?", ["Very slow", "Repeats forever"], 1, "It never stops."),
+    ask("What does `animation-fill-mode: forwards` do?", ["Plays the animation faster", "Keeps the styles of the last step after it ends", "Repeats it for ever"], 1, "Without it, the element returns to its own styles."),
+    ask("Which value plays forwards and then backwards when repeating?", ["`alternate`", "`reverse`", "`linear`"], 0, "`reverse` only plays backwards."),
   ],
 };
 

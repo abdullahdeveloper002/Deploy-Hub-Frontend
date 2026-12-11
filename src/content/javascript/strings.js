@@ -3,16 +3,90 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "strings",
   title: "Strings",
-  minutes: 4,
+  minutes: 7,
   body: [
+    { definition: "A string is a value that holds text: letters, digits, spaces and symbols in order." },
     "A string is text. Put it in quotes, or use backticks to insert values with `${...}`.",
-    { list: [
-        "`length` number of characters",
-        "`toUpperCase()` / `toLowerCase()`",
-        "`includes(text)` is it inside?",
-        "`slice(start, end)` a part",
-        "`split(separator)` into an array",
-    ] },
+    "Each character has a position, called its index. The first one is at index 0. Strings cannot be changed: string methods give you a new string and leave the old one as it was.",
+
+    { heading: "Syntax" },
+    { syntax: "const a = \"double quotes\";\nconst b = 'single quotes';\nconst c = `text with ${value}`;\n\ntext.length\ntext[0]\ntext.method()" },
+    {
+      table: [
+        ["Part", "What it means"],
+        ["Quotes", "Mark where the text starts and ends. Use the same kind on both sides"],
+        ["`${value}`", "Inserts a value. Works only inside backtick quotes"],
+        ["`.length`", "The number of characters"],
+        ["`[0]`", "The character at that index"],
+        ["`.method()`", "An action you can run on the string"],
+      ],
+    },
+
+    { heading: "When to use strings" },
+    {
+      list: [
+        "To store names, messages and addresses.",
+        "To build a sentence from several values.",
+        "To search or clean up text that a user typed.",
+        "To split a line of text into parts.",
+      ],
+    },
+
+    { heading: "Examples" },
+    "`trim` removes spaces at both ends. It is useful for form input.",
+    {
+      code: `const input = "  Ada@Example.com  ";
+const email = input.trim().toLowerCase();
+console.log(email);
+console.log(input.length, email.length);`,
+      output: "ada@example.com\n19 15",
+    },
+    "`slice` takes a part of a string. The end index is not included.",
+    {
+      code: `const word = "JavaScript";
+console.log(word.slice(0, 4));
+console.log(word.slice(4));
+console.log(word.slice(-6));
+console.log(word[0], word.at(-1));`,
+      output: "Java\nScript\nScript\nJ t",
+    },
+    "`split` turns text into an array, and `join` puts an array back together.",
+    {
+      code: `const date = "2026-03-15";
+const parts = date.split("-");
+console.log(parts);
+console.log(parts.join("/"));`,
+      output: `["2026","03","15"]\n2026/03/15`,
+    },
+
+    { heading: "String properties and methods" },
+    {
+      table: [
+        ["Name", "What it gives"],
+        ["`length`", "Number of characters"],
+        ["`toUpperCase()` / `toLowerCase()`", "The text in capital or small letters"],
+        ["`includes(text)`", "`true` if the text is inside"],
+        ["`startsWith(text)` / `endsWith(text)`", "`true` if it starts or ends that way"],
+        ["`indexOf(text)`", "Where the text first appears, or `-1`"],
+        ["`slice(start, end)`", "A part of the string"],
+        ["`split(separator)`", "An array of the pieces"],
+        ["`trim()`", "The text without spaces at the ends"],
+        ["`replace(old, new)`", "Replaces the first match"],
+        ["`replaceAll(old, new)`", "Replaces every match"],
+        ["`padStart(length, text)`", "Adds text at the start until it is long enough"],
+        ["`repeat(count)`", "The text repeated"],
+      ],
+    },
+
+    { heading: "Common mistakes" },
+    {
+      list: [
+        "Using `${...}` inside normal quotes. It is printed as it is.",
+        "Expecting `name.toUpperCase()` to change `name`. Save the result: `name = name.toUpperCase()`.",
+        "Comparing text with different capital letters. `\"Yes\"` and `\"yes\"` are not equal.",
+      ],
+    },
+    { note: "To put a quote inside a string, use the other kind of quote, as in `\"It's fine\"`, or put a backslash before it." },
   ],
   code: `const name = "Ada Lovelace";
 console.log(name.length);
@@ -24,6 +98,8 @@ console.log(\`Hello, \${name}!\`);`,
   quiz: [
     ask("Which quotes allow `${name}`?", ["Double quotes", "Backticks"], 1, "These are called template literals."),
     ask("What does `\"cat\".slice(1)` give?", ["`\"at\"`", "`\"ca\"`"], 0, "It starts at index 1 and goes to the end."),
+    ask("What does `\"hello\".includes(\"ell\")` give?", ["`1`", "`true`", "`\"ell\"`"], 1, "`includes` answers true or false."),
+    ask("What does `const a = \"hi\"; a.toUpperCase();` leave in `a`?", ["`\"HI\"`", "`undefined`", "`\"hi\"`"], 2, "Strings never change. The method returns a new string."),
   ],
 };
 

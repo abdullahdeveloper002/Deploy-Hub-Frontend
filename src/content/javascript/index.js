@@ -25,6 +25,12 @@ import eventsLesson from "@/content/javascript/events";
 import formsJsLesson from "@/content/javascript/forms-js";
 import asyncLesson from "@/content/javascript/async";
 import asyncAwaitLesson from "@/content/javascript/async-await";
+import typeConversionLesson from "@/content/javascript/type-conversion";
+import regularExpressionsLesson from "@/content/javascript/regular-expressions";
+import hoistingLesson from "@/content/javascript/hoisting";
+import localStorageLesson from "@/content/javascript/local-storage";
+import debuggingLesson from "@/content/javascript/debugging";
+import generatorsLesson from "@/content/javascript/generators";
 
 // The JavaScript course: its topics, in order, under their headings. To add a topic,
 // add a file in this folder and list it here.
@@ -36,19 +42,19 @@ const course = {
   sections: [
     {
       title: "Basics",
-      lessons: [introductionLesson, variablesLesson, dataTypesLesson, operatorsLesson, conditionsLesson, loopsLesson, functionsLesson],
+      lessons: [introductionLesson, variablesLesson, dataTypesLesson, typeConversionLesson, operatorsLesson, conditionsLesson, loopsLesson, functionsLesson],
     },
     {
       title: "Working with data",
-      lessons: [stringsLesson, numbersMathLesson, arraysLesson, arrayMethodsLesson, objectsLesson, destructuringLesson, jsonLesson, datesLesson, mapsSetsLesson],
+      lessons: [stringsLesson, numbersMathLesson, arraysLesson, arrayMethodsLesson, objectsLesson, destructuringLesson, jsonLesson, datesLesson, mapsSetsLesson, regularExpressionsLesson],
     },
     {
       title: "Going deeper",
-      lessons: [scopeLesson, closuresLesson, thisLesson, classesLesson, errorsLesson, modulesLesson],
+      lessons: [scopeLesson, hoistingLesson, closuresLesson, thisLesson, classesLesson, generatorsLesson, errorsLesson, debuggingLesson, modulesLesson],
     },
     {
       title: "In the browser",
-      lessons: [domLesson, eventsLesson, formsJsLesson],
+      lessons: [domLesson, eventsLesson, formsJsLesson, localStorageLesson],
     },
     {
       title: "Async",

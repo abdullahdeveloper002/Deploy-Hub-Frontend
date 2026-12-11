@@ -3,15 +3,70 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "flexbox",
   title: "Flexbox",
-  minutes: 6,
+  minutes: 8,
   body: [
+    { definition: "Flexbox is a layout method that places the children of a container in one direction, a row or a column, and shares the free space between them." },
     "Flexbox lays items out in one direction: a row or a column. Set `display: flex` on the parent.",
-    { list: [
-        "`justify-content` places items along the row",
-        "`align-items` places them across it",
-        "`gap` puts space between them",
-        "`flex: 1` lets an item take the free space",
+    "The parent is called the flex container and its children are flex items. The direction of the items is the main axis. The other direction is the cross axis.",
+
+    { heading: "Syntax" },
+    { syntax: ".container {\n  display: flex;\n  flex-direction: direction;\n  justify-content: main-axis-value;\n  align-items: cross-axis-value;\n  gap: length;\n}\n\n.item {\n  flex: grow shrink basis;\n}" },
+    { table: [
+        ["Part", "What it means"],
+        ["`display: flex`", "Turns the element into a flex container"],
+        ["`direction`", "`row` (default) or `column`"],
+        ["`justify-content`", "Places items along the main axis"],
+        ["`align-items`", "Places items across the main axis"],
+        ["`gap`", "Space between the items"],
+        ["`grow`, `shrink`, `basis`", "How much an item may grow, may shrink, and its starting size"],
     ] },
+
+    { heading: "When to use Flexbox" },
+    { list: [
+        "A navigation bar with a logo on one side and links on the other.",
+        "Centring something both across and down.",
+        "A row of buttons or tags that wraps onto new lines.",
+        "A column of items with even spacing.",
+    ] },
+
+    { heading: "Examples" },
+    "The child sits exactly in the middle of the box, across and down.",
+    { code: ".box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n}" },
+    "The sidebar stays 200px wide, and the content takes all the space that is left.",
+    { code: ".layout { display: flex; gap: 16px; }\n.sidebar { flex: 0 0 200px; }\n.content { flex: 1; }" },
+    "Cards sit side by side and move to a new line when there is not enough room. Each is at least about 150px wide.",
+    { code: ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.cards > div { flex: 1 1 150px; }" },
+
+    { heading: "Container properties" },
+    { table: [
+        ["Property", "Values", "What it does"],
+        ["`flex-direction`", "`row`, `column`, `row-reverse`, `column-reverse`", "Sets the main axis"],
+        ["`flex-wrap`", "`nowrap`, `wrap`", "Allows more than one line. The default is `nowrap`"],
+        ["`justify-content`", "`flex-start`, `center`, `flex-end`, `space-between`, `space-around`, `space-evenly`", "Shares space along the main axis"],
+        ["`align-items`", "`stretch`, `flex-start`, `center`, `flex-end`, `baseline`", "Lines items up on the cross axis. They stretch by default"],
+        ["`align-content`", "`center`, `space-between` and others", "Places the lines when items wrap"],
+        ["`gap`", "`12px`, `1rem 2rem`", "Space between items"],
+    ] },
+
+    { heading: "Item properties" },
+    { table: [
+        ["Property", "Example", "What it does"],
+        ["`flex`", "`flex: 1`", "Lets the item take a share of the free space"],
+        ["`flex-grow`", "`flex-grow: 2`", "Size of its share when growing. The default is 0"],
+        ["`flex-shrink`", "`flex-shrink: 0`", "Stops or allows shrinking. The default is 1"],
+        ["`flex-basis`", "`flex-basis: 200px`", "Size before space is shared"],
+        ["`align-self`", "`align-self: flex-end`", "Cross-axis position for one item"],
+        ["`order`", "`order: -1`", "Changes where the item appears"],
+    ] },
+
+    { heading: "Common mistakes" },
+    { list: [
+        "Putting `display: flex` on the items. It goes on their parent.",
+        "Forgetting that with `flex-direction: column`, `justify-content` works up and down.",
+        "Expecting to centre things down the box when the container has no extra height.",
+        "A long word or wide table keeping an item from shrinking. Add `min-width: 0` to that item.",
+    ] },
+    { note: "`order` changes only what you see. Keyboard and screen reader users still follow the order in the HTML." },
   ],
   code: `<style>
   .bar {
@@ -34,6 +89,8 @@ const lesson = {
   quiz: [
     ask("What goes on the parent to use Flexbox?", ["`display: flex`", "`flex: parent`", "`position: flex`"], 0, "The parent becomes a flex container."),
     ask("Which property adds space between items?", ["`spacing`", "`gap`", "`between`"], 1, "`gap` works in Flexbox and Grid."),
+    ask("With `flex-direction: row`, which property centres items up and down?", ["`justify-content`", "`align-items`", "`text-align`"], 1, "`align-items` works on the cross axis."),
+    ask("Which value lets items move to a new line?", ["`flex-wrap: wrap`", "`flex-direction: row`", "`flex: 1`"], 0, "By default all items stay on one line."),
   ],
 };
 

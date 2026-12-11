@@ -12,7 +12,7 @@ export const SECTIONS = [
 // little below the top edge and stays put while you scroll. Name on the left,
 // section links in the middle (the two outer groups share the space equally,
 // so the links are truly centered), actions on the right.
-export default function LandingHeader({ signedIn }) {
+export default function LandingHeader() {
   return (
     <header className="sticky top-3 z-30 mt-3 px-3 sm:px-5">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 rounded-xl border border-border bg-surface/90 pl-4 pr-2.5 sm:gap-4 sm:pl-5 backdrop-blur-md">
@@ -34,20 +34,9 @@ export default function LandingHeader({ signedIn }) {
 
         <div className="flex flex-1 items-center justify-end gap-2">
           <ThemeToggle />
-          {signedIn ? (
-            <ButtonLink href="/dashboard" variant="primary" size="sm">
-              Dashboard
-            </ButtonLink>
-          ) : (
-            <>
-              <ButtonLink href="/login" variant="ghost" size="sm">
-                Log in
-              </ButtonLink>
-              <ButtonLink href="/signup" variant="primary" size="sm">
-                Sign up
-              </ButtonLink>
-            </>
-          )}
+          <ButtonLink href="/dashboard" variant="primary" size="sm">
+            Start learning
+          </ButtonLink>
         </div>
       </div>
     </header>

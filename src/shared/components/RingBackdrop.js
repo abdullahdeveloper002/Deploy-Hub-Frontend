@@ -1,4 +1,4 @@
-// Decoration behind the home page hero and the log in panel: thin circles
+// Decoration behind the home page hero: thin circles
 // sharing one center. Plain solid lines, no gradients. `className` places the
 // center (e.g. "top-0"); the parent needs `relative overflow-hidden`.
 //

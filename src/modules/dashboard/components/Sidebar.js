@@ -6,15 +6,14 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  House,
   LayoutGrid,
-  LogOut,
   Play,
   Settings,
   SquareTerminal,
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useLogout } from "@/modules/auth/hooks/useLogout";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import ProgressBar from "@/modules/learn/components/ProgressBar";
 import Topics from "@/modules/learn/components/Topics";
@@ -36,7 +35,7 @@ export const NAV = [
     icon: (props) => <CourseIcon id={course.id} {...props} />,
     course,
   })),
-  { section: "Account", label: "Settings", href: "/dashboard/settings", icon: Settings },
+  { section: "More", label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
 const SECTIONS = [...new Set(NAV.map((item) => item.section))];
@@ -75,9 +74,8 @@ function RailTip({ children }) {
 }
 
 // The sidebar has two views. The main menu: "Continue learning", the pages and
-// courses, and Log out at the bottom. And, while you're in a course, that
-// course alone: its progress and topics, with a way back to the menu. (Your
-// profile, which also has Log out, is at the top right of the header.)
+// courses, and a link to the home page at the bottom. And, while you're in a
+// course, that course alone: its progress and topics, with a way back to the menu.
 //
 // On wide screens it can be collapsed to a narrow rail of icons
 // (`collapsed` + `onToggleCollapse`); each icon then shows its name on hover,
@@ -85,12 +83,10 @@ function RailTip({ children }) {
 // Also used inside the phone navigation drawer (`onClose` shows the X), which
 // is never collapsed.
 export default function Sidebar({ pathname, onNavigate, onClose, collapsed = false, onToggleCollapse }) {
-  const { logout, loggingOut } = useLogout();
   const progress = useProgress();
   const next = nextLesson(progress);
   const continueHref = next ? lessonHref(next.course.id, next.lesson.id) : "/dashboard/playground";
   const continueLabel = !next ? "Open playground" : Object.keys(progress.done).length ? "Continue learning" : "Start learning";
-  const logoutLabel = loggingOut ? "Logging out…" : "Log out";
 
   // /dashboard/courses/<course>/<lesson>
   const [, , section, courseId, lessonId] = pathname.split("/");
@@ -179,7 +175,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
         >
           {/* The minimum width stops titles re-wrapping while the sidebar slides open. */}
           <div className="min-w-48">
-            <Topics course={course} current={lessonId} done={progress.done} onSelect={onNavigate} />
+            <Topics course={course} current={lessonId} onSelect={onNavigate} />
           </div>
         </nav>
       </div>
@@ -296,26 +292,15 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
 
       <div className={`border-t border-border py-3 ${collapsed ? "flex justify-center" : "px-3"}`}>
         {collapsed ? (
-          <button
-            type="button"
-            onClick={logout}
-            disabled={loggingOut}
-            aria-label={logoutLabel}
-            className={`${RAIL_ROW} text-fg-muted hover:bg-muted hover:text-danger disabled:opacity-60 [&_svg]:text-fg-subtle hover:[&_svg]:text-danger`}
-          >
-            <LogOut className="size-[1.0625rem]" />
-            <RailTip>{logoutLabel}</RailTip>
-          </button>
+          <Link href="/" aria-label="Home page" className={`${RAIL_ROW} ${toneFor(false)}`}>
+            <House className="size-[1.0625rem]" />
+            <RailTip>Home page</RailTip>
+          </Link>
         ) : (
-          <button
-            type="button"
-            onClick={logout}
-            disabled={loggingOut}
-            className={`${ROW} text-fg-muted hover:bg-muted hover:text-danger disabled:opacity-60 [&_svg]:text-fg-subtle hover:[&_svg]:text-danger`}
-          >
-            <LogOut className="size-[1.0625rem]" />
-            {logoutLabel}
-          </button>
+          <Link href="/" onClick={onNavigate} className={`${ROW} ${toneFor(false)}`}>
+            <House className="size-[1.0625rem]" />
+            Home page
+          </Link>
         )}
       </div>
     </div>

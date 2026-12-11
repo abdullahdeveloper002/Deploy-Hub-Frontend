@@ -19,7 +19,7 @@ const LAYOUTS = [
 
 // The dashboard: your numbers and the courses, as cards or as a list. Where to
 // carry on is behind the bell in the header.
-export default function LearnHome({ name, initialLayout = "cards" }) {
+export default function LearnHome({ initialLayout = "cards" }) {
   const progress = useProgress();
   const [layout, setLayout] = useState(initialLayout);
 
@@ -40,7 +40,7 @@ export default function LearnHome({ name, initialLayout = "cards" }) {
 
   return (
     <>
-      <PageHeader title={`Welcome, ${name.split(" ")[0]}`} />
+      <PageHeader title="Welcome" />
 
       <Container className="flex flex-col gap-6 py-6">
         <StatGrid>

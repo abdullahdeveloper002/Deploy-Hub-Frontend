@@ -4,8 +4,6 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { setApp, createApp } from "@/server/app.server";
-import { openDatabase } from "@/shared/server/db";
 
 const apiDir = fileURLToPath(new URL("../src/app/api", import.meta.url));
 
@@ -33,9 +31,7 @@ async function loadRoutes() {
   return routes.sort((a, b) => a.rank - b.rank);
 }
 
-export async function startServer(config, { githubClient } = {}) {
-  const db = openDatabase(":memory:");
-  setApp(createApp({ db, config, githubClient }));
+export async function startServer() {
   const routes = await loadRoutes();
 
   const server = http.createServer(async (req, res) => {
@@ -46,7 +42,6 @@ export async function startServer(config, { githubClient } = {}) {
 
     const headers = new Headers();
     for (let i = 0; i < req.rawHeaders.length; i += 2) headers.append(req.rawHeaders[i], req.rawHeaders[i + 1]);
-    if (!headers.has("x-forwarded-for")) headers.set("x-forwarded-for", req.socket.remoteAddress);
 
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
@@ -65,5 +60,5 @@ export async function startServer(config, { githubClient } = {}) {
   });
 
   await new Promise((resolve) => server.listen(0, resolve));
-  return { db, baseUrl: `http://localhost:${server.address().port}`, close: () => server.close() };
+  return { baseUrl: `http://localhost:${server.address().port}`, close: () => server.close() };
 }

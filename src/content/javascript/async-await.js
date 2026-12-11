@@ -3,10 +3,100 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "async-await",
   title: "async and await",
-  minutes: 5,
+  minutes: 7,
   body: [
-    "`await` pauses inside an `async` function until a promise is ready, so the code reads top to bottom.",
+    { definition: "`async` and `await` are keywords for working with promises. An `async` function always returns a promise, and `await` waits for a promise and gives you its result." },
+    "`await` pauses inside an `async` function until a promise is ready, so the code reads top to bottom. Only that function pauses. The rest of the program keeps running.",
     "Use `try` and `catch` for failures, and `Promise.all` to wait for several at once.",
+
+    { heading: "Syntax" },
+    { syntax: "async function name() {\n  try {\n    const result = await promise;\n    return result;\n  } catch (error) {\n    // handle the failure\n  }\n}" },
+    {
+      table: [
+        ["Part", "What it means"],
+        ["`async`", "Marks a function that can use `await`"],
+        ["`await promise`", "Waits, then gives the result of the promise"],
+        ["`return`", "Becomes the result of the function's own promise"],
+        ["`try` / `catch`", "Catches a rejected promise"],
+      ],
+    },
+
+    { heading: "When to use async and await" },
+    {
+      list: [
+        "When one slow step needs the result of the step before it.",
+        "When several `then` calls become hard to read.",
+        "When you want to handle async errors with normal `try` and `catch`.",
+      ],
+    },
+
+    { heading: "Examples" },
+    "An `async` function returns a promise, even when you return a plain value.",
+    {
+      code: `async function getNumber() {
+  return 5;
+}
+
+async function main() {
+  const promise = getNumber();
+  console.log(promise instanceof Promise);
+  console.log(await promise);
+}
+
+main();`,
+      output: "true\n5",
+    },
+    "A rejected promise acts like a thrown error at the `await` line.",
+    {
+      code: `const loadUser = () => Promise.reject(new Error("Not found"));
+
+async function main() {
+  try {
+    await loadUser();
+    console.log("Loaded");
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+main();`,
+      output: "Not found",
+    },
+    "In a page, you often `await` twice with `fetch`: once for the response and once for its data.",
+    {
+      code: `async function loadPosts() {
+  const response = await fetch("/api/posts");
+
+  if (!response.ok) {
+    throw new Error("Request failed: " + response.status);
+  }
+
+  const posts = await response.json();
+  console.log(posts);
+}`,
+    },
+
+    { heading: "Waiting for several promises" },
+    {
+      table: [
+        ["Method", "Finishes when", "Result"],
+        ["`Promise.all`", "All succeed, or one fails", "An array of values, or the first error"],
+        ["`Promise.allSettled`", "All have finished", "The status of each one"],
+        ["`Promise.race`", "The first one finishes", "Its value or error"],
+        ["`Promise.any`", "The first one succeeds", "Its value, or an error if all fail"],
+      ],
+    },
+
+    { heading: "Common mistakes" },
+    {
+      list: [
+        "Forgetting `await`, so you work with a promise instead of the value.",
+        "Using `await` in a normal function. This is a `SyntaxError`.",
+        "Waiting one by one for tasks that do not depend on each other. Start them together with `Promise.all`.",
+        "Using `await` inside `forEach`. `forEach` does not wait. Use `for...of`.",
+      ],
+    },
+    { note: "In a JavaScript module you can also use `await` outside any function. This is called top-level await." },
   ],
   code: `const wait = (ms, value) => new Promise((resolve) => setTimeout(() => resolve(value), ms));
 
@@ -24,6 +114,8 @@ console.log("This prints before the waiting ends");`,
   quiz: [
     ask("Where can you use `await` in this lesson?", ["Inside an `async` function", "In any normal function"], 0, "A normal function cannot pause."),
     ask("What does `Promise.all` do?", ["Waits for all of them", "Runs only the first"], 0, "It resolves when every promise has."),
+    ask("What does an `async` function always return?", ["A string", "`undefined`", "A promise"], 2, "A returned value is wrapped in a promise."),
+    ask("How do you catch a failed `await`?", ["With `if` only", "With `try` and `catch`", "It cannot be caught"], 1, "A rejection is thrown at the `await` line."),
   ],
 };
 

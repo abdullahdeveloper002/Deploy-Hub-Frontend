@@ -3,18 +3,58 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "position",
   title: "Position",
-  minutes: 5,
+  minutes: 8,
   body: [
-    "`position` moves a box out of the normal flow.",
+    { definition: "The `position` property decides how an element is placed on the page, and what the `top`, `right`, `bottom` and `left` values are measured from." },
+    "By default, boxes follow the normal flow: one after another. `position` lets you move a box from its usual place. With `absolute` and `fixed`, the box leaves the flow, and the others close the gap.",
+
+    { heading: "Syntax" },
+    { syntax: "selector {\n  position: value;\n  top: length;\n  right: length;\n  bottom: length;\n  left: length;\n  z-index: number;\n}" },
     { table: [
-        ["Value", "Placed"],
-        ["`static`", "Normally (the default)"],
-        ["`relative`", "Nudged from its normal spot"],
-        ["`absolute`", "Inside the nearest positioned parent"],
-        ["`fixed`", "Against the window"],
-        ["`sticky`", "Scrolls, then sticks"],
+        ["Part", "What it means"],
+        ["`position`", "The way the box is placed"],
+        ["`top`, `right`, `bottom`, `left`", "Distance from that edge. Use only the ones you need"],
+        ["`inset`", "A shorthand for all four distances"],
+        ["`z-index`", "Which box is on top. A higher number is nearer to you"],
     ] },
-    "`z-index` decides which box is on top.",
+
+    { heading: "When to use position" },
+    { list: [
+        "To pin a badge or close button in the corner of a card.",
+        "To keep a header or a chat button on screen while the page scrolls.",
+        "To make a table heading or side menu stick during scrolling.",
+        "To lay one thing on top of another.",
+    ] },
+    "For normal page layout, such as rows and columns, use Flexbox or Grid instead.",
+
+    { heading: "Examples" },
+    "`relative` moves the box 8px down from its normal place. Its old space stays empty, so nothing else moves.",
+    { code: ".nudge {\n  position: relative;\n  top: 8px;\n}" },
+    "A sticky header scrolls with the page until it reaches the top, then stays there.",
+    { code: "header {\n  position: sticky;\n  top: 0;\n  background: white;\n  z-index: 10;\n}" },
+    "An overlay covers the whole window, because it is `fixed` and all four distances are 0.",
+    { code: ".overlay {\n  position: fixed;\n  inset: 0;\n  background: rgb(0 0 0 / 0.5);\n}" },
+
+    { heading: "Values of position" },
+    { table: [
+        ["Value", "Placed", "Keeps its space"],
+        ["`static`", "Normally (the default). Offsets do nothing", "Yes"],
+        ["`relative`", "Moved from its normal spot", "Yes"],
+        ["`absolute`", "Against the nearest positioned ancestor", "No"],
+        ["`fixed`", "Against the window", "No"],
+        ["`sticky`", "In the flow, then stuck while scrolling", "Yes"],
+    ] },
+    "A positioned element is one whose `position` is not `static`. If an `absolute` box has no positioned ancestor, it is placed against the start of the page and scrolls with it.",
+
+    { heading: "Common mistakes" },
+    { list: [
+        "Forgetting `position: relative` on the parent of an `absolute` box, so the box jumps to a corner of the page.",
+        "Using `sticky` without `top` or another distance. It then never sticks.",
+        "Putting a sticky element inside a parent with `overflow: hidden`, which stops it working as expected.",
+        "Setting `z-index` on a `static` element outside Flexbox or Grid. It has no effect.",
+        "Putting a `fixed` box inside an element that has a `transform`. It is then placed against that element, not the window.",
+    ] },
+    { note: "A very big `z-index` does not always win. An element is stacked only within its stacking context, which a positioned parent with a `z-index` creates." },
   ],
   code: `<style>
   .parent { position: relative; height: 120px; background: #f1f4f2; }
@@ -28,6 +68,8 @@ const lesson = {
   quiz: [
     ask("An absolute box is placed inside...", ["the nearest positioned parent", "always the window"], 0, "Give the parent `position: relative`."),
     ask("Which stays put while scrolling?", ["`fixed`", "`static`"], 0, "`fixed` is measured from the window."),
+    ask("What does `position: relative` do on its own?", ["Keeps the box where it is, ready to be an anchor", "Removes the box from the page", "Fixes the box to the window"], 0, "Without offsets the box does not move, but `absolute` children can use it."),
+    ask("What does a sticky element need to stick?", ["A `z-index`", "A distance such as `top: 0`", "A fixed width"], 1, "The distance says where it should stop."),
   ],
 };
 

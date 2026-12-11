@@ -3,10 +3,83 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "variables",
   title: "Variables",
-  minutes: 4,
+  minutes: 7,
   body: [
-    "A variable is a named box for a value. Use `const` when the name will not be reassigned and `let` when it will.",
-    "You may see `var` in old code. Prefer `const` and `let`: they only exist inside the block where you declare them.",
+    { definition: "A variable is a named place that holds a value, so you can use the value again later by its name." },
+    "A variable is like a named box. Use `const` when the name will not be reassigned and `let` when it will.",
+
+    { heading: "Syntax" },
+    { syntax: "const name = value;\nlet name = value;" },
+    {
+      table: [
+        ["Part", "What it means"],
+        ["`const` or `let`", "The keyword that creates the variable"],
+        ["`name`", "What you call it. You choose this"],
+        ["`=`", "Puts the value on the right into the name on the left"],
+        ["`value`", "A number, text, list or any other value"],
+      ],
+    },
+
+    { heading: "When to use variables" },
+    {
+      list: [
+        "To use the same value in more than one place.",
+        "To keep a result, such as a total, so you can work with it later.",
+        "To give a value a meaningful name, so the code is easier to read.",
+      ],
+    },
+
+    { heading: "Examples" },
+    "`let` lets you give the variable a new value later. Do not write `let` a second time.",
+    {
+      code: `let score = 10;
+score = score + 5;
+console.log(score);`,
+      output: "15",
+    },
+    "`const` is for a name that keeps the same value.",
+    {
+      code: `const price = 4;
+const quantity = 3;
+console.log(price * quantity);`,
+      output: "12",
+    },
+    "A template literal, written with backtick quotes, puts variables inside text.",
+    {
+      code: `const user = "Ada";
+console.log(\`Hello, \${user}!\`);`,
+      output: "Hello, Ada!",
+    },
+
+    { heading: "let, const and var" },
+    {
+      table: [
+        ["Keyword", "Can be reassigned", "Where it exists", "Use it"],
+        ["`const`", "No", "Inside its block `{ }`", "By default"],
+        ["`let`", "Yes", "Inside its block `{ }`", "When the value changes"],
+        ["`var`", "Yes", "Inside its whole function", "Only in old code"],
+      ],
+    },
+
+    { heading: "Naming rules" },
+    {
+      list: [
+        "Use letters, digits, `_` and `$`. A name cannot start with a digit.",
+        "Capital letters matter: `age` and `Age` are two different variables.",
+        "Keywords such as `let` or `return` cannot be used as names.",
+        "Write long names in camelCase, like `firstName`.",
+      ],
+    },
+
+    { heading: "Common mistakes" },
+    {
+      list: [
+        "Giving a `const` a new value. This stops the program with a `TypeError`.",
+        "Using a `let` or `const` variable before the line that declares it.",
+        "Writing quotes around a name: `\"score\"` is just text, `score` is the variable.",
+      ],
+    },
+    { note: "Start with `const`. Change it to `let` only when you need to give the variable a new value." },
   ],
   code: `const name = "Ada";
 let score = 10;
@@ -19,6 +92,8 @@ console.log(\`\${name} has \${score} points\`);`,
   quiz: [
     ask("Which keyword allows reassigning?", ["`const`", "`let`", "`fixed`"], 1, "`const` cannot be reassigned."),
     ask("What are backtick strings good for?", ["Putting values inside text with `${}`", "Making text bold", "Comments"], 0, "They are called template literals."),
+    ask("Which is a valid variable name?", ["`2fast`", "`first-name`", "`firstName`"], 2, "A name cannot start with a digit or contain `-`."),
+    ask("What happens if you give a `const` a new value?", ["The value changes", "The program stops with an error", "Nothing happens"], 1, "A `const` name cannot be reassigned."),
   ],
 };
 

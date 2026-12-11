@@ -6,7 +6,7 @@ import { ArrowRight, Bell, PartyPopper } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { lessonHref } from "@/modules/learn/data/courses";
-import { nextLesson, useLearnerId, useProgress } from "@/modules/learn/lib/progress";
+import { nextLesson, useProgress } from "@/modules/learn/lib/progress";
 import { IconButton } from "@/shared/components/ui/button";
 import { IconTile } from "@/shared/components/ui/layout";
 
@@ -17,13 +17,12 @@ export default function NotificationBell() {
   const [seenNow, setSeenNow] = useState(null);
   const wrapRef = useRef(null);
   const pathname = usePathname();
-  const userId = useLearnerId();
   const progress = useProgress();
 
   const next = progress.ready ? nextLesson(progress) : null;
   const fresh = !Object.keys(progress.done).length;
   const href = next ? lessonHref(next.course.id, next.lesson.id) : "/dashboard/playground";
-  const seenKey = `learn-seen:${userId}`;
+  const seenKey = "learn-seen";
   // Nothing is "new" while you are on that very lesson.
   const unread = Boolean(next) && href !== pathname && seenNow !== next.key && readSeen(seenKey) !== next.key;
 

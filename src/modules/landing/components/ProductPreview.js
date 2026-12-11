@@ -21,6 +21,10 @@ const CODE = [
 
 const OUTPUT = ["Hello, Ada", "Hello, Sam"];
 
+// The lesson shown, numbered from the real course so it stays right.
+const LESSONS = COURSES.find((course) => course.id === "javascript").lessons;
+const LESSON_NUMBER = LESSONS.findIndex((lesson) => lesson.id === "functions") + 1;
+
 function Row({ icon, label, active, note }) {
   return (
     <span
@@ -81,7 +85,7 @@ export default function ProductPreview() {
                 />
               ))}
             </Group>
-            <Group title="Account">
+            <Group title="More">
               <Row icon={<Settings className="size-4" />} label="Settings" />
             </Group>
           </aside>
@@ -92,7 +96,7 @@ export default function ProductPreview() {
               <ChevronRight className="hidden size-3.5 text-fg-faint sm:inline" />
               <span className="font-semibold text-foreground">Functions</span>
               <Badge tone="brand" className="ml-auto">
-                Lesson 7 of 27
+                Lesson {LESSON_NUMBER} of {LESSONS.length}
               </Badge>
             </div>
 

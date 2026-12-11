@@ -3,10 +3,61 @@ import { ask } from "@/content/ask";
 const lesson = {
   id: "borders-shadows",
   title: "Borders and shadows",
-  minutes: 4,
+  minutes: 6,
   body: [
+    { definition: "A border is a line around an element's box, and a box shadow is a soft or sharp copy of the box drawn behind or inside it." },
     "`border` draws a line around a box: width, style and colour. `border-radius` rounds the corners.",
     "`box-shadow` adds a shadow: sideways, down, blur and colour.",
+
+    { heading: "Syntax" },
+    { syntax: "selector {\n  border: width style colour;\n  border-radius: radius;\n  box-shadow: x y blur spread colour;\n}" },
+    { table: [
+        ["Part", "What it means"],
+        ["`width`", "How thick the line is, such as `2px`"],
+        ["`style`", "The kind of line. Without it, no border shows"],
+        ["`radius`", "How round the corners are"],
+        ["`x`, `y`", "How far the shadow moves right and down. Negative values go left and up"],
+        ["`blur`", "How soft the shadow edge is. Optional"],
+        ["`spread`", "Makes the shadow bigger or smaller. Optional"],
+    ] },
+
+    { heading: "When to use borders and shadows" },
+    { list: [
+        "To separate a card or a field from the background.",
+        "To draw a divider line on one side, with `border-bottom`.",
+        "To make something look raised, such as a menu above the page.",
+        "To make circles and pill shapes with `border-radius`.",
+    ] },
+
+    { heading: "Examples" },
+    "A line on one side only works as a divider under a heading.",
+    { code: "h2 {\n  border-bottom: 3px solid #2f6b4f;\n  padding-bottom: 8px;\n}" },
+    "A square with a radius of 50% becomes a circle.",
+    { code: ".avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  background: #2f6b4f;\n}" },
+    "Two shadows are separated by a comma: a small sharp one and a wide soft one. The card looks slightly raised.",
+    { code: ".card {\n  box-shadow:\n    0 1px 2px rgb(0 0 0 / 0.1),\n    0 8px 24px rgb(0 0 0 / 0.12);\n}" },
+
+    { heading: "Properties and values" },
+    { table: [
+        ["Property", "What it does", "Example value"],
+        ["`border`", "All four sides at once", "`1px solid gray`"],
+        ["`border-style`", "The kind of line", "`solid`, `dashed`, `dotted`, `double`, `none`"],
+        ["`border-top`, `border-left`", "One side. Also `right` and `bottom`", "`4px solid navy`"],
+        ["`border-radius`", "Rounds the corners", "`8px`, `50%`, `999px`"],
+        ["`box-shadow`", "Shadow around the box", "`0 4px 12px gray`"],
+        ["`inset`", "A word in `box-shadow` that puts the shadow inside", "`inset 0 2px 4px gray`"],
+        ["`outline`", "A line outside the border that takes no space", "`2px solid navy`"],
+        ["`outline-offset`", "Gap between the outline and the border", "`2px`"],
+    ] },
+
+    { heading: "Common mistakes" },
+    { list: [
+        "Leaving out the style. `border: 2px red;` shows nothing.",
+        "Putting commas between the parts of one shadow. Commas separate different shadows.",
+        "Using a very dark shadow. A shadow with some transparency looks more natural.",
+        "Forgetting that a border adds to the size of the box, unless you use `box-sizing: border-box`. A shadow adds nothing.",
+    ] },
+    { note: "A radius of `999px` gives a button fully round ends, whatever its height." },
   ],
   code: `<style>
   .card {
@@ -24,6 +75,8 @@ const lesson = {
   quiz: [
     ask("What rounds the corners?", ["`border-radius`", "`border-style`"], 0, "A bigger radius gives a rounder corner."),
     ask("Which value makes a dotted line of dashes?", ["`solid`", "`dashed`"], 1, "`border-style` can be `solid`, `dashed`, `dotted` and more."),
+    ask("What does the second value in `box-shadow: 0 4px 8px gray` do?", ["Makes the shadow blurry", "Moves the shadow down", "Moves the shadow right"], 1, "The order is sideways, down, blur and colour."),
+    ask("Which line takes no space in the layout?", ["`border`", "`padding`", "`outline`"], 2, "An outline is drawn outside the box without moving anything."),
   ],
 };
 
