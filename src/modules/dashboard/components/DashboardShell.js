@@ -7,7 +7,8 @@ import { useState } from "react";
 import NotificationBell from "@/modules/dashboard/components/NotificationBell";
 import Sidebar from "@/modules/dashboard/components/Sidebar";
 import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
-import { courseHref, parseCoursePath } from "@/modules/learn/data/courses";
+import { useCatalog } from "@/modules/learn/components/CatalogProvider";
+import { courseHref, parseCoursePath } from "@/modules/learn/data/paths";
 import ThemeToggle from "@/modules/theme/components/ThemeToggle";
 import { IconButton } from "@/shared/components/ui/button";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
@@ -20,9 +21,9 @@ const PAGES = {
 };
 const HOME = { href: "/dashboard", title: "Dashboard" };
 
-function pageFor(pathname) {
+function pageFor(pathname, courses) {
   if (PAGES[pathname]) return { title: PAGES[pathname], parents: [] };
-  const { course, lessonId } = parseCoursePath(pathname);
+  const { course, lessonId } = parseCoursePath(pathname, courses);
   if (!course) return { title: "Dashboard", parents: [] };
   const lesson = course.lessons.find((item) => item.id === lessonId);
   return lesson
@@ -37,6 +38,7 @@ function pageFor(pathname) {
 // is remembered in a cookie, which the layout reads (`initialCollapsed`).
 export default function DashboardShell({ initialCollapsed = false, children }) {
   const pathname = usePathname();
+  const { courses } = useCatalog();
   const [navOpen, setNavOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
 
@@ -65,7 +67,7 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
           collapsed ? "lg:pl-14" : "lg:pl-60"
         }`}
       >
-        <Header page={pageFor(pathname)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
+        <Header page={pageFor(pathname, courses)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
         <main className="flex-1">{children}</main>
       </div>
 

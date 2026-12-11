@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import css from "@/content/css/index";
+import dsa from "@/content/dsa/index";
+import html from "@/content/html/index";
+import javascript from "@/content/javascript/index";
+import python from "@/content/python/index";
+import react from "@/content/react/index";
+import { buildIndex, searchLessons } from "@/modules/learn/lib/search";
+
+const index = buildIndex([html, css, javascript, react, python, dsa]);
+const find = (query, limit) => searchLessons(index, query, limit).map((r) => `${r.courseId}/${r.lessonId}`);
+
+test("every lesson can be found by its own title", () => {
+  for (const { courseId, lessonId, title } of index) {
+    assert.ok(find(title).includes(`${courseId}/${lessonId}`), `searching "${title}" misses ${courseId}/${lessonId}`);
+  }
+});
+
+test("a lesson named like the search comes first", () => {
+  assert.equal(find("loops")[0], "javascript/loops");
+  assert.equal(find("flexbox")[0], "css/flexbox");
+  // One or many: "string" means the Strings lesson, before "String formatting".
+  assert.equal(find("string")[0], "javascript/strings");
+});
+
+test("every word has to match, so a course name narrows the search", () => {
+  assert.equal(find("python lists")[0], "python/lists");
+  assert.deepEqual(find("loops zzzz"), []);
+});
+
+test("half-typed words, capitals and both spellings of color work", () => {
+  assert.ok(find("FLEXB").includes("css/flexbox"));
+  assert.ok(find("color").includes("css/colors-and-text"));
+  assert.ok(find("colou").includes("css/colors-and-text"));
+});
+
+test("words inside a lesson are searched, and a matching heading is named", () => {
+  assert.ok(find("querySelector").some((key) => key.startsWith("javascript/dom")));
+  const [first] = searchLessons(index, "escape characters");
+  assert.equal(first.heading, "Escape characters");
+});
+
+test("nothing typed, or only symbols, finds nothing, and the list stays short", () => {
+  assert.deepEqual(find(""), []);
+  assert.deepEqual(find("  <> "), []);
+  assert.equal(find("a").length, 8);
+});

@@ -6,8 +6,9 @@ import { useState } from "react";
 import { saveLayout } from "@/modules/dashboard/lib/layout";
 import StatCard, { StatGrid } from "@/modules/dashboard/components/StatCard";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
+import LessonSearch from "@/modules/learn/components/LessonSearch";
 import ProgressBar from "@/modules/learn/components/ProgressBar";
-import { COURSES, LESSON_COUNT } from "@/modules/learn/data/courses";
+import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import { courseStats, resumeHref, streak, useProgress } from "@/modules/learn/lib/progress";
 import { Container, IconTile, PageHeader } from "@/shared/components/ui/layout";
 import SegmentedControl from "@/shared/components/ui/segmented";
@@ -20,10 +21,11 @@ const LAYOUTS = [
 // The dashboard: your numbers and the courses, as cards or as a list. Where to
 // carry on is behind the bell in the header.
 export default function LearnHome({ initialLayout = "cards" }) {
+  const { courses, lessonCount } = useCatalog();
   const progress = useProgress();
   const [layout, setLayout] = useState(initialLayout);
 
-  const stats = COURSES.map((course) => ({
+  const stats = courses.map((course) => ({
     course,
     href: resumeHref(course, progress),
     ...courseStats(course, progress.done),
@@ -47,14 +49,14 @@ export default function LearnHome({ initialLayout = "cards" }) {
           <StatCard
             label="Lessons completed"
             value={value(finished)}
-            bar={<ProgressBar percent={(finished / LESSON_COUNT) * 100} label={`${finished} of ${LESSON_COUNT} lessons completed`} />}
-            hint={`of ${LESSON_COUNT} lessons`}
+            bar={<ProgressBar percent={(finished / lessonCount) * 100} label={`${finished} of ${lessonCount} lessons completed`} />}
+            hint={`of ${lessonCount} lessons`}
           />
           <StatCard
             label="Courses started"
             value={value(started)}
-            bar={<ProgressBar percent={(started / COURSES.length) * 100} label={`${started} of ${COURSES.length} courses started`} />}
-            hint={`of ${COURSES.length} courses`}
+            bar={<ProgressBar percent={(started / courses.length) * 100} label={`${started} of ${courses.length} courses started`} />}
+            hint={`of ${courses.length} courses`}
           />
           <StatCard
             label="Day streak"
@@ -66,11 +68,16 @@ export default function LearnHome({ initialLayout = "cards" }) {
         </StatGrid>
 
         <section aria-labelledby="courses-title">
-          <div className="mb-3 flex items-center justify-between gap-3">
+          {/* `relative`: on phones the search results are as wide as this row. */}
+          <div className="relative mb-3 flex flex-wrap items-center justify-between gap-3">
             <h2 id="courses-title" className="text-base font-semibold text-foreground">
               Courses
             </h2>
-            <SegmentedControl label="Course layout" options={LAYOUTS} value={layout} onChange={changeLayout} />
+            {/* Too narrow for all three: these two move to their own line. */}
+            <div className="flex min-w-64 flex-1 items-center justify-end gap-2">
+              <LessonSearch />
+              <SegmentedControl label="Course layout" options={LAYOUTS} value={layout} onChange={changeLayout} />
+            </div>
           </div>
 
           {layout === "list" ? <CourseList items={stats} /> : <CourseCards items={stats} />}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { lessonHref } from "@/modules/learn/data/courses";
+import { lessonHref } from "@/modules/learn/data/paths";
 
 // A course's topics, under their headings. Shown in the sidebar while
 // you're in the course, and in the fold-away list on narrow screens.

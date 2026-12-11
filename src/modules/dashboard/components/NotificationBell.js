@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Bell, PartyPopper } from "lucide-react";
 import { useRef, useState } from "react";
+import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { continueTarget, useProgress } from "@/modules/learn/lib/progress";
 import { IconButton } from "@/shared/components/ui/button";
@@ -22,8 +23,9 @@ export default function NotificationBell() {
   const wrapRef = useRef(null);
   const pathname = usePathname();
   const progress = useProgress();
+  const { courses } = useCatalog();
 
-  const target = continueTarget(progress);
+  const target = continueTarget(progress, courses);
   const { href } = target;
   const next = progress.ready ? target.next : null;
   // Nothing is "new" while you are on that very lesson.

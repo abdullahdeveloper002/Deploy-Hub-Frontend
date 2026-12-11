@@ -6,7 +6,7 @@ import { useState } from "react";
 import SettingsSection from "@/modules/account/components/SettingsSection";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import ProgressBar from "@/modules/learn/components/ProgressBar";
-import { COURSES, LESSON_COUNT } from "@/modules/learn/data/courses";
+import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import { courseStats, resetProgress, resumeHref, useProgress } from "@/modules/learn/lib/progress";
 import { Button } from "@/shared/components/ui/button";
 import { CardFooter } from "@/shared/components/ui/card";
@@ -16,23 +16,24 @@ import { IconTile } from "@/shared/components/ui/layout";
 // Lesson progress, course by course. It lives in the browser, so it can be
 // cleared from here.
 export default function ProgressCard() {
+  const { courses, lessonCount } = useCatalog();
   const progress = useProgress();
   const [confirming, setConfirming] = useState(false);
   const count = Object.keys(progress.done).length;
-  const percent = Math.round((count / LESSON_COUNT) * 100);
+  const percent = Math.round((count / lessonCount) * 100);
 
   return (
     <>
       <SettingsSection
         id="progress"
         title="Learning progress"
-        description={progress.ready ? `${count} of ${LESSON_COUNT} lessons completed` : `${LESSON_COUNT} lessons`}
+        description={progress.ready ? `${count} of ${lessonCount} lessons completed` : `${lessonCount} lessons`}
         action={
           <p className="text-2xl font-semibold tabular-nums text-foreground">{progress.ready ? `${percent}%` : "–"}</p>
         }
       >
         <ul className="divide-y divide-border">
-          {COURSES.map((course) => {
+          {courses.map((course) => {
             const stats = courseStats(course, progress.done);
             return (
               <li key={course.id}>

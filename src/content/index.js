@@ -1,3 +1,5 @@
+// Server only: see modules/learn/data/courses.js.
+import "server-only";
 import css from "@/content/css";
 import dsa from "@/content/dsa";
 import html from "@/content/html";

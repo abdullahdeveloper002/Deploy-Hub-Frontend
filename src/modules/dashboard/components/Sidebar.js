@@ -13,11 +13,12 @@ import {
   SquareTerminal,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import ProgressBar from "@/modules/learn/components/ProgressBar";
 import Topics from "@/modules/learn/components/Topics";
-import { COURSES, courseHref, parseCoursePath } from "@/modules/learn/data/courses";
+import { courseHref, parseCoursePath } from "@/modules/learn/data/paths";
 import { continueTarget, courseStats, resumeHref, useProgress } from "@/modules/learn/lib/progress";
 import Logo from "@/shared/components/Logo";
 import { IconButton, buttonStyles } from "@/shared/components/ui/button";
@@ -25,10 +26,10 @@ import { IconTile } from "@/shared/components/ui/layout";
 
 // The main pages, listed under their `section` heading. Courses are added from
 // the course list, so a new course shows up here by itself.
-const NAV = [
+const navFor = (courses) => [
   { section: "Learn", label: "Dashboard", href: "/dashboard", icon: LayoutGrid, matches: (p) => p === "/dashboard" },
   { section: "Learn", label: "Playground", href: "/dashboard/playground", icon: SquareTerminal },
-  ...COURSES.map((course) => ({
+  ...courses.map((course) => ({
     section: "Courses",
     label: course.name,
     href: courseHref(course.id),
@@ -38,7 +39,7 @@ const NAV = [
   { section: "More", label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
-const SECTIONS = [...new Set(NAV.map((item) => item.section))];
+const SECTIONS = ["Learn", "Courses", "More"];
 
 function isActive(item, pathname) {
   return item.matches ? item.matches(pathname) : pathname.startsWith(item.href);
@@ -83,10 +84,13 @@ function RailTip({ children }) {
 // Also used inside the phone navigation drawer (`onClose` shows the X), which
 // is never collapsed.
 export default function Sidebar({ pathname, onNavigate, onClose, collapsed = false, onToggleCollapse }) {
+  const { courses } = useCatalog();
+  // Kept between renders, so the course icons aren't remounted each time.
+  const nav = useMemo(() => navFor(courses), [courses]);
   const progress = useProgress();
-  const { next, href: continueHref, started } = continueTarget(progress);
+  const { next, href: continueHref, started } = continueTarget(progress, courses);
   const continueLabel = !next ? "Open playground" : started ? "Continue learning" : "Start learning";
-  const { course, lessonId } = parseCoursePath(pathname);
+  const { course, lessonId } = parseCoursePath(pathname, courses);
   // "Back to menu" shows the main menu without leaving the lesson. Moving to
   // another page brings the course's topics back.
   const [view, setView] = useState({ pathname, menu: false });
@@ -224,7 +228,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
                 </p>
               )}
               <ul className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
-                {NAV.filter((item) => item.section === section).map((item) => {
+                {nav.filter((item) => item.section === section).map((item) => {
                   const active = isActive(item, pathname);
                   // A course opens straight at your topic. The one you're already in
                   // stays on the topic that's open.

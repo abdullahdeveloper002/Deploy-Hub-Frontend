@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { COURSES, lessonHref, lessonKey } from "@/modules/learn/data/courses";
+import { lessonHref, lessonKey } from "@/modules/learn/data/paths";
 import { readStored, writeStored } from "@/shared/lib/storage";
 
 // What the learner has done. It is kept in this browser (localStorage):
@@ -114,14 +114,14 @@ export function streak(days) {
 
 // Where a course opens: the topic to carry on with, or its first one.
 export function resumeHref(course, progress) {
-  return lessonHref(course.id, (nextLesson(progress, course)?.lesson ?? course.lessons[0]).id);
+  return lessonHref(course.id, (nextLesson(progress, [course])?.lesson ?? course.lessons[0]).id);
 }
 
 // Where "Continue" should go: the lesson you were on if it isn't finished,
 // else the next unfinished one in that course, else the first unfinished one.
 // null when everything is done.
-function nextLesson({ done, last }, onlyCourse) {
-  const all = (onlyCourse ? [onlyCourse] : COURSES).flatMap((course) =>
+function nextLesson({ done, last }, courses) {
+  const all = courses.flatMap((course) =>
     course.lessons.map((lesson) => ({ course, lesson, key: lessonKey(course.id, lesson.id) })),
   );
   const from = Math.max(
@@ -132,8 +132,8 @@ function nextLesson({ done, last }, onlyCourse) {
 }
 
 // The "carry on" link, shared by the sidebar button and the header bell.
-export function continueTarget(progress) {
-  const next = nextLesson(progress);
+export function continueTarget(progress, courses) {
+  const next = nextLesson(progress, courses);
   return {
     next,
     href: next ? lessonHref(next.course.id, next.lesson.id) : "/dashboard/playground",

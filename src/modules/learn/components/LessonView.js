@@ -5,20 +5,33 @@ import { useRouter } from "next/navigation";
 import { Check, Clock } from "lucide-react";
 import { useEffect } from "react";
 import CodeEditor from "@/modules/learn/components/CodeEditor";
-import LessonBody from "@/modules/learn/components/LessonBody";
 import Quiz from "@/modules/learn/components/Quiz";
-import { findCourse, lessonHref, lessonKey, neighbours, runKind } from "@/modules/learn/data/courses";
+import { lessonHref, lessonKey } from "@/modules/learn/data/paths";
 import { setLessonDone, useProgress, visitLesson } from "@/modules/learn/lib/progress";
 import Badge from "@/shared/components/ui/badge";
 import { Button, ButtonLink } from "@/shared/components/ui/button";
 
 // One topic (inside CourseShell), read from top to bottom: the explanation,
-// the code to try, then the quiz.
-export default function LessonView({ courseId, lessonId }) {
+// the code to try, then the quiz. The page (a server component) looks the lesson
+// up and draws its text, which arrives as `children`.
+export default function LessonView({
+  courseId,
+  courseName,
+  lessonId,
+  title,
+  minutes,
+  section,
+  index,
+  total,
+  previous,
+  next,
+  code,
+  kind,
+  questions,
+  children,
+}) {
   const router = useRouter();
   const { done } = useProgress();
-  const course = findCourse(courseId);
-  const { index, lesson, section, previous, next } = neighbours(course, lessonId);
   const key = lessonKey(courseId, lessonId);
   const completed = Boolean(done[key]);
 
@@ -37,11 +50,11 @@ export default function LessonView({ courseId, lessonId }) {
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-subtle">
           <span>
             <span className="hidden sm:inline">{section} · </span>
-            Lesson {index + 1} of {course.lessons.length}
+            Lesson {index + 1} of {total}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Clock className="size-3.5" />
-            {lesson.minutes} min
+            {minutes} min
           </span>
           {completed && (
             <Badge tone="success">
@@ -51,16 +64,16 @@ export default function LessonView({ courseId, lessonId }) {
           )}
         </p>
         <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">
-          {lesson.title}
+          {title}
         </h1>
       </header>
 
-      <LessonBody courseId={courseId} blocks={lesson.body} />
+      {children}
 
       {/* key: each lesson starts with its own code and fresh answers. */}
-      <CodeEditor key={`code-${key}`} initialCode={lesson.code} kind={runKind(course, lesson)} stacked />
+      <CodeEditor key={`code-${key}`} initialCode={code} kind={kind} stacked />
 
-      <Quiz key={`quiz-${key}`} questions={lesson.quiz} />
+      <Quiz key={`quiz-${key}`} questions={questions} />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
         {previous ? (
@@ -78,7 +91,7 @@ export default function LessonView({ courseId, lessonId }) {
         <div className="ml-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
           <p className="hidden text-right sm:block">
             <span className="block text-xs text-fg-subtle">{next ? "Up next" : "Last lesson"}</span>
-            <span className="block text-sm font-medium text-fg-muted">{next ? next.title : course.name}</span>
+            <span className="block text-sm font-medium text-fg-muted">{next ? next.title : courseName}</span>
           </p>
           {completed ? (
             <>

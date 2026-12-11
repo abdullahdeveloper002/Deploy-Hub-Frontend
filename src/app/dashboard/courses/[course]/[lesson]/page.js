@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
+import LessonBody from "@/modules/learn/components/LessonBody";
 import LessonView from "@/modules/learn/components/LessonView";
-import { findCourse } from "@/modules/learn/data/courses";
+import { findCourse, neighbours, runKind } from "@/modules/learn/data/courses";
 
 const findLesson = (courseId, lessonId) => findCourse(courseId)?.lessons.find((lesson) => lesson.id === lessonId);
 
@@ -10,8 +11,31 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function LessonPage({ params }) {
-  const { course, lesson } = await params;
-  if (!findLesson(course, lesson)) notFound();
+  const { course: courseId, lesson: lessonId } = await params;
+  if (!findLesson(courseId, lessonId)) notFound();
 
-  return <LessonView courseId={course} lessonId={lesson} />;
+  const course = findCourse(courseId);
+  const { index, lesson, section, previous, next } = neighbours(course, lessonId);
+  const link = (item) => item && { id: item.id, title: item.title };
+
+  // Only this lesson goes to the browser. Its text is drawn here, on the server.
+  return (
+    <LessonView
+      courseId={courseId}
+      courseName={course.name}
+      lessonId={lessonId}
+      title={lesson.title}
+      minutes={lesson.minutes}
+      section={section}
+      index={index}
+      total={course.lessons.length}
+      previous={link(previous)}
+      next={link(next)}
+      code={lesson.code}
+      kind={runKind(course, lesson)}
+      questions={lesson.quiz}
+    >
+      <LessonBody courseId={courseId} blocks={lesson.body} />
+    </LessonView>
+  );
 }

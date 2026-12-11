@@ -16,9 +16,12 @@ export default function DashboardLoading() {
           <StatCardSkeleton label="Day streak" />
         </StatGrid>
         <div>
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <Skeleton className="h-5 w-20" />
-            <Skeleton className="h-9 w-20" />
+            <div className="flex min-w-64 flex-1 justify-end gap-2">
+              <Skeleton className="h-9 min-w-0 flex-1 sm:max-w-xs" />
+              <Skeleton className="h-9 w-20" />
+            </div>
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
             {[0, 1, 2, 3].map((i) => (

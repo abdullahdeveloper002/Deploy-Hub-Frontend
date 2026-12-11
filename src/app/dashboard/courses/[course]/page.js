@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
-import { findCourse, lessonHref } from "@/modules/learn/data/courses";
+import { findCourse } from "@/modules/learn/data/courses";
+import { lessonHref } from "@/modules/learn/data/paths";
 
 // A course has no page of its own: it opens at its first topic.
 export default async function CoursePage({ params }) {
