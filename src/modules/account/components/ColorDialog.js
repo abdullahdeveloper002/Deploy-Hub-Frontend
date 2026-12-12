@@ -57,7 +57,7 @@ export default function ColorDialog({ open, anchorRef, value, onChange, onDone, 
       // the new color is easier to see.
       className="m-auto w-[calc(100%-2rem)] max-w-xs rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl shadow-black/20 backdrop:bg-transparent motion-safe:animate-dialog-in max-sm:backdrop:bg-black/40 dark:shadow-black/70"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-border py-2 pl-5 pr-3">
+      <div className="flex items-center justify-between gap-3 border-b border-border py-2 ps-5 pe-3">
         <h2 id={titleId} className="text-[0.9375rem] font-semibold text-foreground">
           {t("title")}
         </h2>

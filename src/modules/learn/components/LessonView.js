@@ -62,7 +62,7 @@ export default function LessonView({
             {common("minutes", { count: minutes })}
           </span>
           {completed && (
-            <Badge tone="success">
+            <Badge tone="brand">
               <Check className="size-3" />
               {t("completed")}
             </Badge>

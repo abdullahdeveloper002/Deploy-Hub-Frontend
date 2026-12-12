@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDismiss } from "@/shared/hooks/useDismiss";
 
 const ITEM =
-  "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-fg-muted transition-colors " +
+  "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-start text-sm text-fg-muted transition-colors " +
   "hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-none " +
   "aria-checked:font-medium aria-checked:text-foreground";
 
@@ -51,7 +51,7 @@ export default function Dropdown({ label, options, value, onChange }) {
         // Its own style, not the Button one: nothing here moves or shrinks on click.
         className="flex h-(--h-md) w-[9.75rem] items-center gap-2 rounded-(--radius-control) border border-border bg-surface px-3 sm:w-44 sm:px-4 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-muted"
       >
-        <span className="mr-auto flex items-center gap-2 [&_svg]:text-brand-fg">
+        <span className="me-auto flex items-center gap-2 [&_svg]:text-brand-fg">
           {current.icon}
           {current.label}
         </span>
@@ -62,7 +62,7 @@ export default function Dropdown({ label, options, value, onChange }) {
         <div
           role="menu"
           aria-label={label}
-          className="absolute left-0 top-full z-30 mt-2 w-full rounded-lg border border-border bg-surface p-1.5 shadow-lg shadow-black/10 dark:shadow-black/50"
+          className="absolute start-0 top-full z-30 mt-2 w-full rounded-lg border border-border bg-surface p-1.5 shadow-lg shadow-black/10 dark:shadow-black/50"
         >
           {options.map((option) => (
             <button
@@ -78,7 +78,7 @@ export default function Dropdown({ label, options, value, onChange }) {
             >
               {option.icon}
               {option.label}
-              {option.value === value && <Check className="ml-auto text-brand-fg" />}
+              {option.value === value && <Check className="ms-auto text-brand-fg" />}
             </button>
           ))}
         </div>

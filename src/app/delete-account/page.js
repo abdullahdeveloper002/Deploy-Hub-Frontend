@@ -18,7 +18,7 @@ export default async function DeleteAccountPage() {
         <Wordmark className="text-xl" />
       </Link>
       <DeleteAccount />
-      <Link href="/dashboard" className="text-sm text-fg-muted hover:text-foreground">
+      <Link href="/dashboard" className="py-2 text-sm text-fg-muted hover:text-foreground">
         {t("backHome")}
       </Link>
     </main>

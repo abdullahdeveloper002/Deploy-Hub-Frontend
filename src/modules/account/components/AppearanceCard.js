@@ -47,7 +47,7 @@ export default function AppearanceCard() {
         action={<SegmentedControl label={t("theme")} options={options} value={theme} onChange={setTheme} />}
       >
         <fieldset className="px-6 py-5">
-          <legend className="float-left mb-3 w-full text-sm font-medium text-foreground">{t("color")}</legend>
+          <legend className="float-start mb-3 w-full text-sm font-medium text-foreground">{t("color")}</legend>
           <div className="clear-both grid max-w-sm grid-cols-8 gap-1.5 sm:gap-2">
             {ACCENTS.map((item) => (
               <label key={item.value} title={t(item.label.toLowerCase())} className="cursor-pointer">

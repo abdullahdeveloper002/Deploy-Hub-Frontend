@@ -206,7 +206,7 @@ export async function LandingFooter() {
                   ·
                 </span>
               )}
-              <Link href={link.href} className="rounded-sm transition-colors hover:text-foreground">
+              <Link href={link.href} className="rounded-sm py-2 transition-colors hover:text-foreground">
                 {link.label}
               </Link>
             </Fragment>

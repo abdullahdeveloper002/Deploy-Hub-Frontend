@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { forgetAccount } from "@/modules/account/lib/sync";
+import { forgetAccount, leaveAccount } from "@/modules/account/lib/sync";
 
 // Who is logged in. Asked of the server once, the first time anything needs it:
 // { status: "loading" | "in" | "out", user }.
@@ -57,8 +57,8 @@ export const signUp = (details) => enter("/api/auth/signup", details);
 export const logIn = (details) => enter("/api/auth/login", details);
 
 export async function logOut() {
+  if (state.status === "in") await leaveAccount(state.user.id); // needs the session, so before it ends
   await send("/api/auth/logout");
-  forgetAccount();
   set({ status: "out", user: null });
 }
 

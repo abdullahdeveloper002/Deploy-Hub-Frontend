@@ -18,7 +18,7 @@ export default function ThemeToggle({ className = "" }) {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className={`flex size-9 shrink-0 items-center justify-center rounded-(--radius-control) text-fg-muted transition-colors hover:bg-muted hover:text-foreground ${className}`}
+      className={`flex size-9 shrink-0 pointer-coarse:size-11 items-center justify-center rounded-(--radius-control) text-fg-muted transition-colors hover:bg-muted hover:text-foreground ${className}`}
     >
       <Sun className="hidden dark:block" />
       <Moon className="dark:hidden" />

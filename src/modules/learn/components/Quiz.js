@@ -57,7 +57,7 @@ export default function Quiz({ questions }) {
                       onClick={() => setPicked((all) => ({ ...all, [i]: n }))}
                       className={`group flex min-h-(--h-lg) w-full items-center gap-3 rounded-(--radius-control) border px-3 py-1.5 text-start text-sm transition-colors ${
                         correct
-                          ? "border-success/40 bg-success/10 font-medium text-success"
+                          ? "border-brand/40 bg-brand-soft font-medium text-brand-fg"
                           : wrong
                             ? "border-danger/40 bg-danger/10 text-danger"
                             : done

@@ -116,7 +116,16 @@ export function startSync(userId) {
   };
 }
 
-// On logging out: this device is no longer matched with an account.
+// Logging out: send what has not been sent yet, then empty this device, so the
+// next person on this computer doesn't see this learner's progress (or have it
+// copied into their own account when they log in).
+export async function leaveAccount(userId) {
+  if (readStored(DIRTY) === "1") await push(userId);
+  forgetAccount();
+  apply(null);
+}
+
+// This device is no longer matched with an account.
 export function forgetAccount() {
   writeStored(MARK, null);
   writeStored(DIRTY, null);

@@ -21,6 +21,7 @@ import ProgressBar from "@/modules/learn/components/ProgressBar";
 import Topics from "@/modules/learn/components/Topics";
 import { courseHref, parseCoursePath } from "@/modules/learn/data/paths";
 import { continueTarget, courseStats, resumeHref, useProgress } from "@/modules/learn/lib/progress";
+import SidebarAccount from "@/modules/account/components/SidebarAccount";
 import Logo from "@/shared/components/Logo";
 import { IconButton, buttonStyles } from "@/shared/components/ui/button";
 import { IconTile } from "@/shared/components/ui/layout";
@@ -181,6 +182,8 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
             <Topics course={course} current={lessonId} onSelect={onNavigate} />
           </div>
         </nav>
+
+        <SidebarAccount onNavigate={onNavigate} />
       </div>
     );
   }
@@ -293,7 +296,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
         </nav>
       </div>
 
-      <div className={`border-t border-border py-3 ${collapsed ? "flex justify-center" : "px-3"}`}>
+      <div className={`border-t border-border pb-1 pt-3 ${collapsed ? "flex justify-center" : "px-3"}`}>
         {collapsed ? (
           <Link href="/" aria-label={t("homePage")} className={`${RAIL_ROW} ${toneFor(false)}`}>
             <House className="size-[1.0625rem]" />
@@ -306,6 +309,8 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
           </Link>
         )}
       </div>
+
+      <SidebarAccount collapsed={collapsed} onNavigate={onNavigate} bordered={false} />
     </div>
   );
 }

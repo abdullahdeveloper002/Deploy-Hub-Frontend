@@ -137,7 +137,7 @@ export default function ProductPreview() {
                   What does <code>return</code> do?
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-success/40 bg-success/10 px-3 py-1.5 font-medium text-success">
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-brand/40 bg-brand-soft px-3 py-1.5 font-medium text-brand-fg">
                     <Check className="size-3.5" />
                     Sends a value back
                   </span>
