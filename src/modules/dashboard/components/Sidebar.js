@@ -13,6 +13,7 @@ import {
   SquareTerminal,
   X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
@@ -26,20 +27,20 @@ import { IconTile } from "@/shared/components/ui/layout";
 
 // The main pages, listed under their `section` heading. Courses are added from
 // the course list, so a new course shows up here by itself.
-const navFor = (courses) => [
-  { section: "Learn", label: "Dashboard", href: "/dashboard", icon: LayoutGrid, matches: (p) => p === "/dashboard" },
-  { section: "Learn", label: "Playground", href: "/dashboard/playground", icon: SquareTerminal },
+const navFor = (courses, t) => [
+  { section: "learn", label: t("dashboard"), href: "/dashboard", icon: LayoutGrid, matches: (p) => p === "/dashboard" },
+  { section: "learn", label: t("playground"), href: "/dashboard/playground", icon: SquareTerminal },
   ...courses.map((course) => ({
-    section: "Courses",
+    section: "courses",
     label: course.name,
     href: courseHref(course.id),
     icon: (props) => <CourseIcon id={course.id} {...props} />,
     course,
   })),
-  { section: "More", label: "Settings", href: "/dashboard/settings", icon: Settings },
+  { section: "more", label: t("settings"), href: "/dashboard/settings", icon: Settings },
 ];
 
-const SECTIONS = ["Learn", "Courses", "More"];
+const SECTIONS = ["learn", "courses", "more"];
 
 function isActive(item, pathname) {
   return item.matches ? item.matches(pathname) : pathname.startsWith(item.href);
@@ -49,7 +50,7 @@ function isActive(item, pathname) {
 // The row clips its own text, so labels don't spill out while the sidebar is
 // sliding open.
 const ROW =
-  "group flex h-9 w-full items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-md px-2.5 text-left text-sm transition-colors";
+  "group flex h-9 w-full items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-md px-2.5 text-start text-sm transition-colors";
 
 // The same row when the sidebar is collapsed: just the icon in a square.
 const RAIL_ROW = "group relative flex size-9 items-center justify-center rounded-md transition-colors";
@@ -67,7 +68,7 @@ function RailTip({ children }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute left-full top-1/2 z-10 ml-2.5 -translate-y-1/2 whitespace-nowrap rounded-md border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground opacity-0 shadow-lg shadow-black/10 transition-opacity delay-100 group-hover:opacity-100 group-focus-visible:opacity-100 dark:shadow-black/40"
+      className="pointer-events-none absolute start-full top-1/2 z-10 ms-2.5 -translate-y-1/2 whitespace-nowrap rounded-md border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground opacity-0 shadow-lg shadow-black/10 transition-opacity delay-100 group-hover:opacity-100 group-focus-visible:opacity-100 dark:shadow-black/40"
     >
       {children}
     </span>
@@ -84,12 +85,14 @@ function RailTip({ children }) {
 // Also used inside the phone navigation drawer (`onClose` shows the X), which
 // is never collapsed.
 export default function Sidebar({ pathname, onNavigate, onClose, collapsed = false, onToggleCollapse }) {
+  const t = useTranslations("nav");
+  const common = useTranslations("common");
   const { courses } = useCatalog();
   // Kept between renders, so the course icons aren't remounted each time.
-  const nav = useMemo(() => navFor(courses), [courses]);
+  const nav = useMemo(() => navFor(courses, t), [courses, t]);
   const progress = useProgress();
   const { next, href: continueHref, started } = continueTarget(progress, courses);
-  const continueLabel = !next ? "Open playground" : started ? "Continue learning" : "Start learning";
+  const continueLabel = !next ? common("openPlayground") : started ? t("continueLearning") : common("startLearning");
   const { course, lessonId } = parseCoursePath(pathname, courses);
   // "Back to menu" shows the main menu without leaving the lesson. Moving to
   // another page brings the course's topics back.
@@ -113,23 +116,23 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
     // Same height as the page header, so the two line up.
     <div
       className={`flex h-14 shrink-0 items-center gap-2 overflow-hidden border-b border-border ${
-        collapsed ? "justify-center" : "justify-between pl-5 pr-3"
+        collapsed ? "justify-center" : "justify-between ps-5 pe-3"
       }`}
     >
       {!collapsed && <Logo href="/dashboard" onClick={onNavigate} />}
       {onToggleCollapse && (
         <IconButton
-          label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
           aria-expanded={!collapsed}
           aria-controls="dashboard-sidebar"
           onClick={onToggleCollapse}
           className="size-8"
         >
-          {collapsed ? <ChevronsRight className="size-4" /> : <ChevronsLeft className="size-4" />}
+          {collapsed ? <ChevronsRight className="size-4 rtl:rotate-180" /> : <ChevronsLeft className="size-4 rtl:rotate-180" />}
         </IconButton>
       )}
       {onClose && (
-        <IconButton label="Close navigation" onClick={onClose} className="size-8">
+        <IconButton label={t("closeNavigation")} onClick={onClose} className="size-8">
           <X />
         </IconButton>
       )}
@@ -149,8 +152,8 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
             onClick={() => showMenu(true)}
             className={`${ROW} text-fg-muted hover:bg-muted hover:text-foreground`}
           >
-            <ArrowLeft className="size-[1.0625rem]" />
-            Back to menu
+            <ArrowLeft className="size-[1.0625rem] rtl:rotate-180" />
+            {t("backToMenu")}
           </button>
           <div className="mt-2 flex items-center gap-3 px-2.5">
             <IconTile>
@@ -159,18 +162,18 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-foreground">{course.name}</p>
               <p className="truncate text-xs text-fg-subtle">
-                {stats.finished} of {stats.total} completed
+                {t("completedOf", { finished: stats.finished, total: stats.total })}
               </p>
             </div>
           </div>
-          <ProgressBar percent={stats.percent} label={`${stats.percent}% complete`} className="mt-3" />
+          <ProgressBar percent={stats.percent} label={common("percentComplete", { percent: stats.percent })} className="mt-3" />
         </div>
 
         <nav
           // A new course starts at the top of its own list.
           key={course.id}
           ref={scrollRef}
-          aria-label={`${course.name} topics`}
+          aria-label={t("topics", { course: course.name })}
           className="sidebar-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-3"
         >
           {/* The minimum width stops titles re-wrapping while the sidebar slides open. */}
@@ -216,7 +219,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
           collapsed ? "items-center overflow-visible" : "sidebar-scroll overflow-y-auto overflow-x-hidden px-3"
         }`}
       >
-        <nav aria-label="Dashboard" className={`flex flex-col ${collapsed ? "items-center gap-3" : "gap-4"}`}>
+        <nav aria-label={t("dashboard")} className={`flex flex-col ${collapsed ? "items-center gap-3" : "gap-4"}`}>
           {SECTIONS.map((section, index) => (
             <div key={section} className={collapsed ? "flex flex-col items-center gap-3" : undefined}>
               {/* Collapsed: a short line stands in for the section name. */}
@@ -224,7 +227,7 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
                 index > 0 && <span aria-hidden="true" className="h-px w-5 bg-border-strong" />
               ) : (
                 <p className="truncate px-2.5 pb-1.5 text-[0.6875rem] font-medium uppercase tracking-wider text-fg-subtle">
-                  {section}
+                  {t(section)}
                 </p>
               )}
               <ul className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
@@ -249,14 +252,14 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
                                 }
                               : undefined
                           }
-                          aria-label={percent ? `${item.label}, ${percent}% complete` : item.label}
+                          aria-label={percent ? t("courseProgress", { name: item.label, percent }) : item.label}
                           aria-current={active ? "page" : undefined}
                           className={`${RAIL_ROW} ${toneFor(active)}`}
                         >
                           <item.icon className="size-[1.0625rem]" />
                           <RailTip>
                             {item.label}
-                            {percent > 0 && <span className="ml-1.5 text-brand-fg">{percent}%</span>}
+                            {percent > 0 && <span className="ms-1.5 text-brand-fg">{percent}%</span>}
                           </RailTip>
                         </Link>
                       ) : (
@@ -270,13 +273,13 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
                           <item.icon className="size-[1.0625rem]" />
                           {item.label}
                           {item.course && (
-                            <span className="ml-auto flex items-center gap-2.5">
+                            <span className="ms-auto flex items-center gap-2.5">
                               {percent > 0 && (
                                 <span className="text-xs tabular-nums text-fg-subtle">
-                                  {percent}%<span className="sr-only"> complete</span>
+                                  {percent}%<span className="sr-only"> {t("complete")}</span>
                                 </span>
                               )}
-                              <ChevronRight className="size-4 shrink-0" />
+                              <ChevronRight className="size-4 shrink-0 rtl:rotate-180" />
                             </span>
                           )}
                         </Link>
@@ -292,14 +295,14 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
 
       <div className={`border-t border-border py-3 ${collapsed ? "flex justify-center" : "px-3"}`}>
         {collapsed ? (
-          <Link href="/" aria-label="Home page" className={`${RAIL_ROW} ${toneFor(false)}`}>
+          <Link href="/" aria-label={t("homePage")} className={`${RAIL_ROW} ${toneFor(false)}`}>
             <House className="size-[1.0625rem]" />
-            <RailTip>Home page</RailTip>
+            <RailTip>{t("homePage")}</RailTip>
           </Link>
         ) : (
           <Link href="/" onClick={onNavigate} className={`${ROW} ${toneFor(false)}`}>
             <House className="size-[1.0625rem]" />
-            Home page
+            {t("homePage")}
           </Link>
         )}
       </div>

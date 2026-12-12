@@ -4,7 +4,7 @@
 // apple-icon.png).
 export default function Wordmark({ className = "" }) {
   return (
-    <span className={`inline-flex items-baseline whitespace-nowrap font-heading font-bold tracking-tight text-foreground ${className}`}>
+    <span dir="ltr" className={`inline-flex items-baseline whitespace-nowrap font-heading font-bold tracking-tight text-foreground ${className}`}>
       learninghub
       <span aria-hidden="true" className="ml-[0.1em] size-[0.3em] shrink-0 rounded-full bg-brand" />
     </span>

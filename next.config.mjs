@@ -1,3 +1,8 @@
+import createNextIntlPlugin from "next-intl/plugin";
+
+// Menus and buttons in many languages (src/i18n, messages/).
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.js");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config options here */
@@ -12,4 +17,4 @@ const nextConfig = {
   // both Turbopack (`npm run dev`) and webpack (`npm run dev:wasm`).
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

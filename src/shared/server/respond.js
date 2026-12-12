@@ -15,4 +15,5 @@ const SECURITY_HEADERS = {
   "x-xss-protection": "0",
 };
 
-export const json = (data, status = 200) => Response.json(data, { status, headers: SECURITY_HEADERS });
+export const json = (data, status = 200, headers = {}) =>
+  Response.json(data, { status, headers: { ...SECURITY_HEADERS, ...headers } });

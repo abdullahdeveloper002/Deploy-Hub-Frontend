@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import Rich from "@/modules/learn/components/Rich";
 import { Button } from "@/shared/components/ui/button";
@@ -10,24 +11,25 @@ import { INSET } from "@/modules/learn/lib/inset";
 // A few questions at the end of a lesson. Picking an option shows right or
 // wrong at once, with a line of why.
 export default function Quiz({ questions }) {
+  const t = useTranslations("quiz");
   const [picked, setPicked] = useState({});
   const answered = Object.keys(picked).length;
   const right = questions.filter((q, i) => picked[i] === q.answer).length;
 
   return (
-    <Card aria-label="Quiz">
+    <Card aria-label={t("label")}>
       <CardHeader
         className="max-sm:px-4"
-        title="Check yourself"
+        title={t("title")}
         description={
           answered === questions.length
-            ? `You got ${right} of ${questions.length} right.`
-            : `${questions.length} quick ${questions.length === 1 ? "question" : "questions"}.`
+            ? t("score", { right, total: questions.length })
+            : t("questions", { count: questions.length })
         }
         action={
           answered > 0 && (
             <Button size="sm" onClick={() => setPicked({})}>
-              Try again
+              {t("tryAgain")}
             </Button>
           )
         }
@@ -39,7 +41,7 @@ export default function Quiz({ questions }) {
           const done = choice !== undefined;
 
           return (
-            <li key={q.question} className={`py-5 ${INSET}`}>
+            <li key={q.question} dir="auto" className={`py-5 ${INSET}`}>
               <p id={`question-${i}`} className="text-sm font-medium text-foreground">
                 {i + 1}. <Rich text={q.question} />
               </p>
@@ -53,7 +55,7 @@ export default function Quiz({ questions }) {
                       type="button"
                       disabled={done}
                       onClick={() => setPicked((all) => ({ ...all, [i]: n }))}
-                      className={`group flex min-h-(--h-lg) w-full items-center gap-3 rounded-(--radius-control) border px-3 py-1.5 text-left text-sm transition-colors ${
+                      className={`group flex min-h-(--h-lg) w-full items-center gap-3 rounded-(--radius-control) border px-3 py-1.5 text-start text-sm transition-colors ${
                         correct
                           ? "border-success/40 bg-success/10 font-medium text-success"
                           : wrong
@@ -74,15 +76,15 @@ export default function Quiz({ questions }) {
                       <span className="min-w-0 break-words">
                         <Rich text={option} plain />
                       </span>
-                      {correct && <span className="sr-only">, correct answer</span>}
-                      {wrong && <span className="sr-only">, wrong answer</span>}
+                      {correct && <span className="sr-only">{t("correctAnswer")}</span>}
+                      {wrong && <span className="sr-only">{t("wrongAnswer")}</span>}
                     </button>
                   );
                 })}
               </div>
               {done && (
                 <p role="status" className="mt-3 text-sm text-fg-muted">
-                  {choice === q.answer ? "Correct. " : "Not quite. "}
+                  {choice === q.answer ? t("correct") : t("notQuite")}{" "}
                   <Rich text={q.why} />
                 </p>
               )}

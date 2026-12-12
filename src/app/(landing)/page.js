@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import LandingHeader from "@/modules/landing/components/LandingHeader";
 import { Courses, FinalCta, Features, HowItWorks, LandingFooter } from "@/modules/landing/components/LandingSections";
 import ProductPreview from "@/modules/landing/components/ProductPreview";
@@ -7,7 +8,10 @@ import { COURSES } from "@/modules/learn/data/courses";
 import RingBackdrop from "@/shared/components/RingBackdrop";
 import { ButtonLink } from "@/shared/components/ui/button";
 
-export default function Home() {
+export default async function Home() {
+  const t = await getTranslations("landing");
+  const common = await getTranslations("common");
+
   return (
     <div className="flex flex-1 flex-col">
       <LandingHeader />
@@ -21,18 +25,16 @@ export default function Home() {
             <h1
               className="max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-balance text-foreground motion-safe:animate-rise-in sm:text-6xl lg:text-7xl"
             >
-              Learn to code.
+              {t("heroLine1")}
               <br />
-              <span className="text-fg-muted">Run it right here.</span>
+              <span className="text-fg-muted">{t("heroLine2")}</span>
             </h1>
 
             <p
               className="mt-5 max-w-xl text-lg text-pretty text-fg-muted motion-safe:animate-rise-in"
               style={{ animationDelay: "120ms" }}
             >
-              Short lessons in HTML, CSS, JavaScript, React, Python and DSA, with code you can change and run in your
-              browser.
-              Nothing to install.
+              {t("heroText")}
             </p>
 
             <div
@@ -40,16 +42,16 @@ export default function Home() {
               style={{ animationDelay: "180ms" }}
             >
               <ButtonLink href="/dashboard" variant="primary" size="xl" className="group">
-                Start learning
-                <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+                {common("startLearning")}
+                <ArrowRight className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
               </ButtonLink>
               <ButtonLink href="/dashboard/playground" size="xl">
-                Open playground
+                {common("openPlayground")}
               </ButtonLink>
             </div>
 
             <div className="mt-7 motion-safe:animate-rise-in" style={{ animationDelay: "240ms" }}>
-              <ul aria-label="Courses" className="flex flex-wrap justify-center gap-2">
+              <ul aria-label={t("coursesLabel")} className="flex flex-wrap justify-center gap-2">
                 {COURSES.map((course) => (
                   <li
                     key={course.id}
@@ -62,7 +64,8 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="mt-12 w-full motion-safe:animate-rise-in sm:mt-14" style={{ animationDelay: "300ms" }}>
+            {/* A picture of the English app: it always reads left to right. */}
+            <div dir="ltr" className="mt-12 w-full motion-safe:animate-rise-in sm:mt-14" style={{ animationDelay: "300ms" }}>
               <ProductPreview />
             </div>
           </div>

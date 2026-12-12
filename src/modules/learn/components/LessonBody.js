@@ -1,4 +1,5 @@
 import { Lightbulb } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import CodeBlock from "@/modules/learn/components/CodeBlock";
 import Diagram from "@/modules/learn/components/Diagram";
 import Rich from "@/modules/learn/components/Rich";
@@ -6,10 +7,12 @@ import { DIAGRAM_KINDS } from "@/modules/learn/lib/diagram";
 import { INSET, TEXT } from "@/modules/learn/lib/inset";
 
 // The text of a lesson (the block kinds are described in content/index.js).
-export default function LessonBody({ courseId, blocks }) {
+export default async function LessonBody({ courseId, blocks }) {
+  const t = await getTranslations("lesson");
+
   return (
     // No card: the text reads straight on the page; boxes are for things you use.
-    <div className="flex flex-col gap-4 text-[0.9375rem] leading-7 text-fg-muted">
+    <div dir="ltr" className="flex flex-col gap-4 text-[0.9375rem] leading-7 text-fg-muted">
         {blocks.map((block, i) => {
           if (typeof block === "string") {
             return (
@@ -28,7 +31,7 @@ export default function LessonBody({ courseId, blocks }) {
           if (block.definition) {
             return (
               <div key={i} className={`rounded-lg border border-border bg-surface py-3 ${INSET}`}>
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-fg">Definition</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-fg">{t("definition")}</p>
                 <p className="mt-1 text-pretty text-foreground">
                   <Rich text={block.definition} />
                 </p>
@@ -57,7 +60,7 @@ export default function LessonBody({ courseId, blocks }) {
               <div key={i} className={`flex gap-3 rounded-lg border border-brand/20 bg-brand-soft py-3 text-sm leading-6 ${INSET}`}>
                 <Lightbulb className="mt-1 shrink-0 text-brand-fg" />
                 <p className="min-w-0 text-foreground">
-                  <span className="block font-semibold text-brand-fg">Tip</span>
+                  <span className="block font-semibold text-brand-fg">{t("tip")}</span>
                   <Rich text={block.note} />
                 </p>
               </div>

@@ -1,0 +1,52 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import SettingsSection from "@/modules/account/components/SettingsSection";
+import { logOut, useAccount } from "@/modules/account/lib/account";
+import { Button, ButtonLink } from "@/shared/components/ui/button";
+
+// Settings: log in or out. The site works without an account; an account keeps
+// the progress on every device.
+export default function AccountCard() {
+  const t = useTranslations("account");
+  const { status, user } = useAccount();
+
+  return (
+    <SettingsSection
+      id="account"
+      title={t("title")}
+      description={status === "in" ? t("signedInText") : t("signedOutText")}
+      action={
+        status === "in" ? (
+          <Button onClick={logOut}>{t("logout")}</Button>
+        ) : (
+          status === "out" && (
+            <div className="flex gap-2">
+              <ButtonLink href="/login">{t("login")}</ButtonLink>
+              <ButtonLink href="/signup" variant="primary">
+                {t("signup")}
+              </ButtonLink>
+            </div>
+          )
+        )
+      }
+    >
+      {status === "in" && (
+        <div className="flex items-center gap-3 px-6 py-4">
+          <span
+            aria-hidden="true"
+            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-base font-semibold text-brand-fg"
+          >
+            {user.name.trim().charAt(0).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
+            <p dir="ltr" className="truncate text-start text-xs text-fg-subtle">
+              {user.email}
+            </p>
+          </div>
+        </div>
+      )}
+    </SettingsSection>
+  );
+}

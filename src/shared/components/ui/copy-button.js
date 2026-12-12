@@ -1,9 +1,11 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-export default function CopyButton({ value, label = "Copy" }) {
+export default function CopyButton({ value, label }) {
+  const t = useTranslations("common");
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -20,8 +22,8 @@ export default function CopyButton({ value, label = "Copy" }) {
     <button
       type="button"
       onClick={copy}
-      aria-label={copied ? "Copied" : label}
-      title={copied ? "Copied" : label}
+      aria-label={copied ? t("copied") : (label ?? t("copy"))}
+      title={copied ? t("copied") : (label ?? t("copy"))}
       className="flex size-8 shrink-0 items-center justify-center rounded-(--radius-control) text-fg-muted transition-colors hover:bg-muted hover:text-foreground"
     >
       {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}

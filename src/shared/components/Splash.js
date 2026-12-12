@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Wordmark from "@/shared/components/Wordmark";
 
@@ -14,6 +15,7 @@ const FADE_MS = 300;
 // doesn't show it again. (globals.css also hides it after a few seconds, in
 // case scripts don't run.)
 export default function Splash() {
+  const t = useTranslations("common");
   const [stage, setStage] = useState("loading"); // then "leaving", then "gone"
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export default function Splash() {
     <div role="status" className={`splash ${stage === "leaving" ? "splash-leaving" : ""}`}>
       <Wordmark className="text-3xl leading-none sm:text-4xl" />
       <span aria-hidden="true" className="splash-line" />
-      <span className="sr-only">Loading…</span>
+      <span className="sr-only">{t("loading")}</span>
     </div>
   );
 }

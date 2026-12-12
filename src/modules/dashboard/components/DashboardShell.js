@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
+import LanguageMenu from "@/i18n/LanguageMenu";
+import AccountButton from "@/modules/account/components/AccountButton";
+import ProgressSync from "@/modules/account/components/ProgressSync";
 import NotificationBell from "@/modules/dashboard/components/NotificationBell";
 import Sidebar from "@/modules/dashboard/components/Sidebar";
 import { saveSidebarCollapsed } from "@/modules/dashboard/lib/sidebar";
@@ -13,23 +17,24 @@ import ThemeToggle from "@/modules/theme/components/ThemeToggle";
 import { IconButton } from "@/shared/components/ui/button";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
 
-// Each page's name in the header, and the pages above it (the breadcrumb).
+// Each page's name in the header (a key in messages/*.json "nav"), and the
+// pages above it (the breadcrumb).
 const PAGES = {
-  "/dashboard": "Dashboard",
-  "/dashboard/playground": "Playground",
-  "/dashboard/settings": "Settings",
+  "/dashboard": "dashboard",
+  "/dashboard/playground": "playground",
+  "/dashboard/settings": "settings",
 };
-const HOME = { href: "/dashboard", title: "Dashboard" };
 
-function pageFor(pathname, courses) {
-  if (PAGES[pathname]) return { title: PAGES[pathname], parents: [] };
+function pageFor(pathname, courses, t) {
+  const HOME = { href: "/dashboard", title: t("dashboard") };
+  if (PAGES[pathname]) return { title: t(PAGES[pathname]), parents: [] };
   const { course, lessonId } = parseCoursePath(pathname, courses);
   // The course's own address, which forwards to its first lesson.
   if (pathname === courseHref(course?.id)) return { title: course.name, parents: [HOME] };
   const lesson = course?.lessons.find((item) => item.id === lessonId);
   return lesson && pathname === lessonHref(course.id, lesson.id)
     ? { title: lesson.title, parents: [HOME, { href: courseHref(course.id), title: course.name }] }
-    : { title: "Page not found", parents: [HOME] };
+    : { title: t("pageNotFound"), parents: [HOME] };
 }
 
 // The frame around every dashboard page: sidebar on the left (a slide-out
@@ -39,6 +44,7 @@ function pageFor(pathname, courses) {
 // is remembered in a cookie, which the layout reads (`initialCollapsed`).
 export default function DashboardShell({ initialCollapsed = false, children }) {
   const pathname = usePathname();
+  const t = useTranslations("nav");
   const { courses } = useCatalog();
   const [navOpen, setNavOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
@@ -52,11 +58,12 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
   return (
     // `dash` gives everything inside the dashboard's tighter shape (see globals.css).
     <div className="dash flex flex-1">
+      <ProgressSync />
       {/* Desktop sidebar. Its width and the page's left padding slide together
           when it collapses. */}
       <aside
         id="dashboard-sidebar"
-        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-surface text-foreground motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out lg:block ${
+        className={`fixed inset-y-0 start-0 z-30 hidden border-e border-border bg-surface text-foreground motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out lg:block ${
           collapsed ? "w-14" : "w-60"
         }`}
       >
@@ -65,10 +72,10 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
 
       <div
         className={`flex min-w-0 flex-1 flex-col motion-safe:transition-[padding] motion-safe:duration-200 motion-safe:ease-out ${
-          collapsed ? "lg:pl-14" : "lg:pl-60"
+          collapsed ? "lg:ps-14" : "lg:ps-60"
         }`}
       >
-        <Header page={pageFor(pathname, courses)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
+        <Header page={pageFor(pathname, courses, t)} navOpen={navOpen} onOpenNav={() => setNavOpen(true)} />
         <main className="flex-1">{children}</main>
       </div>
 
@@ -81,15 +88,17 @@ export default function DashboardShell({ initialCollapsed = false, children }) {
 
 // The bar across the top: where you are, notifications and light/dark.
 function Header({ page, navOpen, onOpenNav }) {
+  const t = useTranslations("nav");
+
   return (
     // Same side padding as the page content (Container), so the edges line up.
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
       {/* Phones and tablets: the sidebar is hidden, so this opens it (with the app name). */}
-      <IconButton label="Open navigation" onClick={onOpenNav} aria-expanded={navOpen} className="-ml-1.5 lg:hidden">
+      <IconButton label={t("openNavigation")} onClick={onOpenNav} aria-expanded={navOpen} className="-ms-1.5 lg:hidden">
         <Menu className="size-[1.125rem]" />
       </IconButton>
 
-      <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
+      <nav aria-label={t("breadcrumb")} className="min-w-0 flex-1">
         <ol className="flex min-w-0 items-center gap-2 text-sm">
           {page.parents.map((parent) => (
             <li key={parent.href} className="hidden items-center gap-2 sm:flex">
@@ -106,7 +115,9 @@ function Header({ page, navOpen, onOpenNav }) {
       </nav>
 
       <NotificationBell />
+      <LanguageMenu />
       <ThemeToggle />
+      <AccountButton />
     </header>
   );
 }
@@ -121,15 +132,16 @@ function Separator() {
 
 // The phone navigation drawer, built on <dialog> so focus and Escape work for free.
 function MobileNav({ open, onClose, children }) {
+  const t = useTranslations("nav");
   const dialogRef = useModalDialog(open);
 
   return (
     <dialog
       ref={dialogRef}
-      aria-label="Navigation"
+      aria-label={t("navigation")}
       onClose={onClose}
       onClick={(event) => event.target === dialogRef.current && onClose()}
-      className="dash m-0 h-dvh max-h-none w-72 max-w-[85vw] border-r border-border bg-surface p-0 text-foreground backdrop:bg-black/40 motion-safe:animate-drawer-in dark:backdrop:bg-black/70"
+      className="dash m-0 h-dvh max-h-none w-72 max-w-[85vw] border-e border-border bg-surface p-0 text-foreground backdrop:bg-black/40 motion-safe:animate-drawer-in dark:backdrop:bg-black/70"
     >
       {children}
     </dialog>

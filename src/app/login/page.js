@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import AuthForm from "@/modules/account/components/AuthForm";
+import Wordmark from "@/shared/components/Wordmark";
+
+export const metadata = { title: "Log in", robots: { index: false } };
+
+export default async function LoginPage() {
+  const t = await getTranslations("account");
+
+  return (
+    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 py-8 sm:px-6">
+      <Link href="/" aria-label="Learning Hub, home page">
+        <Wordmark className="text-xl" />
+      </Link>
+      <AuthForm mode="login" />
+      <Link href="/dashboard" className="text-sm text-fg-muted hover:text-foreground">
+        {t("backHome")}
+      </Link>
+    </main>
+  );
+}

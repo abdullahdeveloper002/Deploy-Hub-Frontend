@@ -1,6 +1,7 @@
 "use client";
 
 import { TriangleAlert, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { Button, IconButton } from "@/shared/components/ui/button";
 import { useModalDialog } from "@/shared/hooks/useModalDialog";
@@ -8,6 +9,7 @@ import { useModalDialog } from "@/shared/hooks/useModalDialog";
 // "Are you sure?" for actions that can't be undone, in place of the browser's
 // plain confirm() box. Built on <dialog>, so focus and Escape work for free.
 export default function ConfirmDialog({ open, onClose, onConfirm, title, description, confirmLabel }) {
+  const t = useTranslations("dialog");
   const dialogRef = useModalDialog(open);
   const titleId = useId();
   const descriptionId = useId();
@@ -33,13 +35,13 @@ export default function ConfirmDialog({ open, onClose, onConfirm, title, descrip
             {description}
           </p>
         </div>
-        <IconButton label="Close" onClick={onClose} className="-mr-2 -mt-1.5">
+        <IconButton label={t("close")} onClick={onClose} className="-me-2 -mt-1.5">
           <X />
         </IconButton>
       </div>
 
       <div className="flex flex-col-reverse gap-2 border-t border-border bg-muted/50 px-6 py-3 sm:flex-row sm:justify-end">
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}>{t("cancel")}</Button>
         <Button variant="destructive" onClick={onConfirm}>
           {confirmLabel}
         </Button>

@@ -1,24 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import SettingsSection from "@/modules/account/components/SettingsSection";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
-import ProgressBar from "@/modules/learn/components/ProgressBar";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
-import { courseStats, resetProgress, resumeHref, useProgress } from "@/modules/learn/lib/progress";
+import { courseStats, resetCourse, resetProgress, resumeHref, useProgress } from "@/modules/learn/lib/progress";
 import { Button } from "@/shared/components/ui/button";
 import { CardFooter } from "@/shared/components/ui/card";
 import ConfirmDialog from "@/shared/components/ui/dialog";
 import { IconTile } from "@/shared/components/ui/layout";
 
-// Lesson progress, course by course. It lives in the browser, so it can be
-// cleared from here.
+// Lesson progress. Each course has its own Reset button; the footer resets all.
+// It lives in the browser, so it can be cleared from here.
 export default function ProgressCard() {
+  const t = useTranslations("settings");
   const { courses, lessonCount } = useCatalog();
   const progress = useProgress();
   const [confirming, setConfirming] = useState(false);
+  const [courseToReset, setCourseToReset] = useState(null);
   const count = Object.keys(progress.done).length;
   const percent = Math.round((count / lessonCount) * 100);
 
@@ -26,43 +27,43 @@ export default function ProgressCard() {
     <>
       <SettingsSection
         id="progress"
-        title="Learning progress"
-        description={progress.ready ? `${count} of ${lessonCount} lessons completed` : `${lessonCount} lessons`}
+        title={t("progress.title")}
+        description={progress.ready ? t("progress.summary", { count, total: lessonCount }) : t("progress.lessons", { total: lessonCount })}
         action={
           <p className="text-2xl font-semibold tabular-nums text-foreground">{progress.ready ? `${percent}%` : "–"}</p>
         }
       >
         <ul className="divide-y divide-border">
           {courses.map((course) => {
-            const stats = courseStats(course, progress.done);
+            const { finished } = courseStats(course, progress.done);
             return (
-              <li key={course.id}>
+              <li key={course.id} className="flex items-center gap-4 px-6 py-3">
                 <Link
                   href={resumeHref(course, progress)}
-                  className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-muted/60 focus-visible:-outline-offset-2"
+                  className="flex min-w-0 flex-1 items-center gap-4 rounded-md py-1 transition-colors hover:text-brand-fg"
                 >
                   <IconTile size="md">
                     <CourseIcon id={course.id} />
                   </IconTile>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline justify-between gap-3">
-                      <span className="truncate text-sm font-medium text-foreground">{course.name}</span>
-                      <span className="shrink-0 text-xs tabular-nums text-fg-subtle">
-                        {progress.ready ? stats.finished : "–"} of {stats.total}
-                      </span>
-                    </span>
-                    <ProgressBar percent={stats.percent} label={`${stats.percent}% complete`} className="mt-2" />
-                  </span>
-                  <ChevronRight className="shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5" />
+                  <span className="truncate text-sm font-medium text-foreground">{course.name}</span>
                 </Link>
+                <Button
+                  variant="danger"
+                  size="sm"
+                  aria-label={t("progress.resetCourseLabel", { course: course.name })}
+                  onClick={() => setCourseToReset(course)}
+                  disabled={!progress.ready || finished === 0}
+                >
+                  {t("progress.resetCourse")}
+                </Button>
               </li>
             );
           })}
         </ul>
         <CardFooter>
-          <p>Saved in this browser.</p>
+          <p>{t("savedInBrowser")}</p>
           <Button variant="danger" size="sm" onClick={() => setConfirming(true)} disabled={count === 0}>
-            Reset progress
+            {t("progress.reset")}
           </Button>
         </CardFooter>
       </SettingsSection>
@@ -74,9 +75,20 @@ export default function ProgressCard() {
           resetProgress();
           setConfirming(false);
         }}
-        title="Reset your progress?"
-        description="Every lesson goes back to not completed, and your streak starts again."
-        confirmLabel="Reset progress"
+        title={t("progress.resetTitle")}
+        description={t("progress.resetText")}
+        confirmLabel={t("progress.reset")}
+      />
+      <ConfirmDialog
+        open={courseToReset !== null}
+        onClose={() => setCourseToReset(null)}
+        onConfirm={() => {
+          resetCourse(courseToReset);
+          setCourseToReset(null);
+        }}
+        title={t("progress.resetCourseTitle", { course: courseToReset?.name ?? "" })}
+        description={t("progress.resetCourseText")}
+        confirmLabel={t("progress.resetCourse")}
       />
     </>
   );

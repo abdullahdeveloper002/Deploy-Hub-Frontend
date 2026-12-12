@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, LayoutGrid, List } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { saveLayout } from "@/modules/dashboard/lib/layout";
 import StatCard, { StatGrid } from "@/modules/dashboard/components/StatCard";
@@ -14,13 +15,14 @@ import { Container, IconTile, PageHeader } from "@/shared/components/ui/layout";
 import SegmentedControl from "@/shared/components/ui/segmented";
 
 const LAYOUTS = [
-  { value: "cards", label: "Cards", icon: <LayoutGrid />, iconOnly: true },
-  { value: "list", label: "List", icon: <List />, iconOnly: true },
+  { value: "cards", key: "cards", icon: <LayoutGrid />, iconOnly: true },
+  { value: "list", key: "list", icon: <List />, iconOnly: true },
 ];
 
 // The dashboard: your numbers and the courses, as cards or as a list. Where to
 // carry on is behind the bell in the header.
 export default function LearnHome({ initialLayout = "cards" }) {
+  const t = useTranslations("home");
   const { courses, lessonCount } = useCatalog();
   const progress = useProgress();
   const [layout, setLayout] = useState(initialLayout);
@@ -42,28 +44,28 @@ export default function LearnHome({ initialLayout = "cards" }) {
 
   return (
     <>
-      <PageHeader title="Welcome" />
+      <PageHeader title={t("welcome")} />
 
       <Container className="flex flex-col gap-6 py-6">
         <StatGrid>
           <StatCard
-            label="Lessons completed"
+            label={t("lessonsCompleted")}
             value={value(finished)}
-            bar={<ProgressBar percent={(finished / lessonCount) * 100} label={`${finished} of ${lessonCount} lessons completed`} />}
-            hint={`of ${lessonCount} lessons`}
+            bar={<ProgressBar percent={(finished / lessonCount) * 100} label={t("lessonsCompletedLabel", { done: finished, total: lessonCount })} />}
+            hint={t("ofLessons", { count: lessonCount })}
           />
           <StatCard
-            label="Courses started"
+            label={t("coursesStarted")}
             value={value(started)}
-            bar={<ProgressBar percent={(started / courses.length) * 100} label={`${started} of ${courses.length} courses started`} />}
-            hint={`of ${courses.length} courses`}
+            bar={<ProgressBar percent={(started / courses.length) * 100} label={t("coursesStartedLabel", { done: started, total: courses.length })} />}
+            hint={t("ofCourses", { count: courses.length })}
           />
           <StatCard
-            label="Day streak"
+            label={t("dayStreak")}
             value={value(days)}
             // A week fills the bar.
-            bar={<ProgressBar percent={(Math.min(days, 7) / 7) * 100} label={`${days} days in a row`} />}
-            hint={days ? "Come back tomorrow to keep it" : "Open a lesson to start one"}
+            bar={<ProgressBar percent={(Math.min(days, 7) / 7) * 100} label={t("daysInRow", { count: days })} />}
+            hint={days ? t("streakKeep") : t("streakStart")}
           />
         </StatGrid>
 
@@ -71,12 +73,17 @@ export default function LearnHome({ initialLayout = "cards" }) {
           {/* `relative`: on phones the search results are as wide as this row. */}
           <div className="relative mb-3 flex flex-wrap items-center justify-between gap-3">
             <h2 id="courses-title" className="text-base font-semibold text-foreground">
-              Courses
+              {t("courses")}
             </h2>
             {/* Too narrow for all three: these two move to their own line. */}
             <div className="flex min-w-64 flex-1 items-center justify-end gap-2">
               <LessonSearch />
-              <SegmentedControl label="Course layout" options={LAYOUTS} value={layout} onChange={changeLayout} />
+              <SegmentedControl
+                label={t("courseLayout")}
+                options={LAYOUTS.map((option) => ({ ...option, label: t(option.key) }))}
+                value={layout}
+                onChange={changeLayout}
+              />
             </div>
           </div>
 
@@ -89,15 +96,20 @@ export default function LearnHome({ initialLayout = "cards" }) {
 
 // "Start", "Continue" or "Review", with the arrow that nudges on hover.
 function CourseAction({ done, total }) {
+  const t = useTranslations("home");
+
   return (
     <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand-fg">
-      {done === 0 ? "Start" : done === total ? "Review" : "Continue"}
-      <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+      {done === 0 ? t("start") : done === total ? t("review") : t("continue")}
+      <ArrowRight className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
     </span>
   );
 }
 
 function CourseCards({ items }) {
+  const t = useTranslations("home");
+  const common = useTranslations("common");
+
   return (
     // The number of columns follows the room this list has (not the window, the
     // sidebar takes some). 1, 2 or 3 across, and all six on a very wide screen.
@@ -117,11 +129,9 @@ function CourseCards({ items }) {
                 <span className="block text-sm text-fg-muted">{course.tagline}</span>
               </span>
             </span>
-            <ProgressBar percent={percent} label={`${percent}% complete`} className="mt-auto" />
+            <ProgressBar percent={percent} label={common("percentComplete", { percent })} className="mt-auto" />
             <span className="flex items-center justify-between text-xs text-fg-subtle">
-              <span>
-                {finished} of {total} lessons
-              </span>
+              <span>{t("lessonsOf", { done: finished, total })}</span>
               <CourseAction done={finished} total={total} />
             </span>
           </Link>
@@ -133,6 +143,9 @@ function CourseCards({ items }) {
 
 // One course per row. The progress column needs room, so phones leave it out.
 function CourseList({ items }) {
+  const t = useTranslations("home");
+  const common = useTranslations("common");
+
   return (
     <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
       {items.map(({ course, href, finished, total, percent }) => (
@@ -149,10 +162,8 @@ function CourseList({ items }) {
               <span className="block text-sm text-fg-muted">{course.tagline}</span>
             </span>
             <div className="hidden w-56 shrink-0 flex-col gap-1.5 text-xs text-fg-subtle md:flex">
-              <ProgressBar percent={percent} label={`${percent}% complete`} />
-              <span>
-                {finished} of {total} lessons
-              </span>
+              <ProgressBar percent={percent} label={common("percentComplete", { percent })} />
+              <span>{t("lessonsOf", { done: finished, total })}</span>
             </div>
             <span className="flex w-20 shrink-0 justify-end">
               <CourseAction done={finished} total={total} />

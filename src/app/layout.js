@@ -1,5 +1,8 @@
 import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale } from "next-intl/server";
+import { directionOf } from "@/i18n/locales";
 import { installScript } from "@/modules/install/lib/install-script";
 import { themeScript } from "@/modules/theme/lib/theme-script";
 import Splash from "@/shared/components/Splash";
@@ -33,11 +36,15 @@ export const metadata = {
   description: "Learn HTML, CSS, JavaScript, React, Python and DSA with code you can run in your browser.",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const locale = await getLocale();
+
   return (
     // suppressHydrationWarning: the theme script adds the "dark" class before React loads.
     <html
-      lang="en"
+      lang={locale}
+      // Urdu and Arabic read from right to left.
+      dir={directionOf(locale)}
       // Smooth scrolling (globals.css) is only for in-page links; page changes jump straight to the top.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
@@ -48,8 +55,10 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: installScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
-        <Splash />
-        {children}
+        <NextIntlClientProvider>
+          <Splash />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

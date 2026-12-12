@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { lessonHref } from "@/modules/learn/data/paths";
@@ -64,6 +65,8 @@ function useSearchIndex(wanted) {
 // On phones the results are as wide as the row around the bar, so that row has
 // to be `relative`.
 export default function LessonSearch() {
+  const t = useTranslations("search");
+  const common = useTranslations("common");
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -118,14 +121,14 @@ export default function LessonSearch() {
       <div
         onPointerEnter={warmUp}
         // `scroll-mt`: stops below the page header when it is scrolled to.
-        className="flex h-(--h-md) scroll-mt-[4.5rem] items-center gap-2 rounded-(--radius-control) border border-border bg-surface pl-3 pr-1 transition-colors focus-within:border-brand hover:border-border-strong focus-within:hover:border-brand"
+        className="flex h-(--h-md) scroll-mt-[4.5rem] items-center gap-2 rounded-(--radius-control) border border-border bg-surface ps-3 pe-1 transition-colors focus-within:border-brand hover:border-border-strong focus-within:hover:border-brand"
       >
         <Search aria-hidden="true" className="size-4 shrink-0 text-fg-subtle" />
         <input
           ref={inputRef}
           type="text"
           role="combobox"
-          aria-label="Search lessons"
+          aria-label={t("label")}
           aria-expanded={results.length > 0}
           aria-controls={listId}
           aria-autocomplete="list"
@@ -133,7 +136,7 @@ export default function LessonSearch() {
           autoComplete="off"
           spellCheck="false"
           enterKeyHint="go"
-          placeholder="Search lessons"
+          placeholder={t("label")}
           value={query}
           onFocus={(event) => {
             setWanted(true);
@@ -149,7 +152,7 @@ export default function LessonSearch() {
         {query && (
           <button
             type="button"
-            aria-label="Clear search"
+            aria-label={t("clear")}
             onClick={() => {
               type("");
               inputRef.current.focus();
@@ -165,13 +168,13 @@ export default function LessonSearch() {
         // Keeps focus in the field while the mouse is used on the results.
         onMouseDown={(event) => event.preventDefault()}
         hidden={!shown}
-        className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-lg border border-border bg-surface shadow-lg shadow-black/10 sm:left-auto sm:w-[26rem] dark:shadow-black/50"
+        className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-lg border border-border bg-surface shadow-lg shadow-black/10 sm:start-auto sm:w-[26rem] dark:shadow-black/50"
       >
         <ul
           ref={listRef}
           id={listId}
           role="listbox"
-          aria-label="Lessons found"
+          aria-label={t("found")}
           // The arrow keys move through it from the field, so Tab skips it.
           tabIndex={-1}
           className={`max-h-[min(22rem,40vh)] overflow-y-auto ${results.length ? "p-2" : ""}`}
@@ -197,7 +200,7 @@ export default function LessonSearch() {
                     {result.heading && ` · ${result.heading}`}
                   </span>
                 </span>
-                <span className="shrink-0 text-xs text-fg-subtle">{result.minutes} min</span>
+                <span className="shrink-0 text-xs text-fg-subtle">{common("minutes", { count: result.minutes })}</span>
               </Link>
             </li>
           ))}
@@ -207,7 +210,7 @@ export default function LessonSearch() {
           <div className="px-4 py-5 text-center text-sm text-fg-muted">
             {failed ? (
               <>
-                <p>Search could not load. Check your internet connection.</p>
+                <p>{t("failed")}</p>
                 <Button
                   size="sm"
                   className="mt-3"
@@ -216,17 +219,17 @@ export default function LessonSearch() {
                     retry();
                   }}
                 >
-                  Try again
+                  {common("tryAgain")}
                 </Button>
               </>
             ) : (
-              <p>{lessons ? `No lessons found for “${typed}”. Try a shorter word.` : "Loading…"}</p>
+              <p>{lessons ? t("none", { query: typed }) : common("loading")}</p>
             )}
           </div>
         )}
       </div>
       <p role="status" className="sr-only">
-        {shown && lessons && `${results.length} ${results.length === 1 ? "lesson" : "lessons"} found`}
+        {shown && lessons && t("count", { count: results.length })}
       </p>
     </div>
   );

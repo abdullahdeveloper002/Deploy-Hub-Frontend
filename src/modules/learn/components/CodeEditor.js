@@ -1,6 +1,7 @@
 "use client";
 
 import { Play, RotateCcw } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { pythonLoaded, runPython } from "@/modules/learn/lib/python";
 import { reactDocument } from "@/modules/learn/lib/react";
@@ -29,11 +30,14 @@ export default function CodeEditor({
   initialCode,
   startCode = initialCode,
   kind,
-  title = "Try it yourself",
+  title,
   onChange,
   stacked = false,
   fixedHeight,
 }) {
+  const t = useTranslations("editor");
+  const common = useTranslations("common");
+  const heading = title ?? t("tryIt");
   const [code, setCode] = useState(startCode);
   const [run, setRun] = useState({ id: 0, code: startCode });
   const [output, setOutput] = useState([]);
@@ -127,26 +131,26 @@ export default function CodeEditor({
   }
 
   return (
-    <Card className="@container" aria-label={title}>
+    <Card className="@container" aria-label={heading}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
         <div className="min-w-0">
-          <h2 className="truncate text-[0.9375rem] font-semibold text-foreground">{title}</h2>
-          <p className="hidden truncate text-xs text-fg-subtle @md:block">Ctrl + Enter runs your code</p>
+          <h2 className="truncate text-[0.9375rem] font-semibold text-foreground">{heading}</h2>
+          <p className="hidden truncate text-xs text-fg-subtle @md:block">{t("hint")}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <CopyButton value={code} label="Copy code" />
-          <Button size="sm" onClick={reset} disabled={code === initialCode} aria-label="Reset" title="Reset">
+          <CopyButton value={code} label={common("copyCode")} />
+          <Button size="sm" onClick={reset} disabled={code === initialCode} aria-label={t("reset")} title={t("reset")}>
             <RotateCcw />
-            <span className="hidden @md:inline">Reset</span>
+            <span className="hidden @md:inline">{t("reset")}</span>
           </Button>
           <Button size="sm" variant="primary" onClick={() => start(code)}>
             <Play />
-            Run
+            {t("run")}
           </Button>
         </div>
       </div>
 
-      <div className={`grid grid-cols-1 ${stacked ? "" : "@3xl:grid-cols-2"}`}>
+      <div dir="ltr" className={`grid grid-cols-1 ${stacked ? "" : "@3xl:grid-cols-2"}`}>
         <div className="flex min-w-0 flex-col">
           <PaneTitle>
             <span className="font-mono">{FILE_NAMES[kind]}</span>
@@ -161,7 +165,7 @@ export default function CodeEditor({
               {"\n\n"}
             </pre>
             <textarea
-              aria-label="Code"
+              aria-label={t("code")}
               value={code}
               onChange={(e) => edit(e.target.value)}
               onKeyDown={onKeyDown}
@@ -179,12 +183,12 @@ export default function CodeEditor({
         </div>
 
         <div className={`flex min-h-56 min-w-0 flex-col border-t border-border ${stacked ? "" : "@3xl:border-l @3xl:border-t-0"}`}>
-          <PaneTitle>{prints ? "Console" : "Result"}</PaneTitle>
+          <PaneTitle>{prints ? t("console") : t("result")}</PaneTitle>
 
           {prints ? (
             <div
               role="log"
-              aria-label="Console output"
+              aria-label={t("consoleOutput")}
               className="h-0 min-h-0 flex-1 overflow-auto px-4 py-3 font-mono sm:px-6 text-[0.8125rem] leading-6"
             >
               {output.map((line, i) => (
@@ -195,16 +199,16 @@ export default function CodeEditor({
               {output.length === 0 && (
                 <p className="text-fg-subtle">
                   {!running
-                    ? "Nothing was printed."
+                    ? t("nothingPrinted")
                     : kind === "py" && inBrowser && !pythonLoaded()
-                      ? "Loading Python… the first time takes a few seconds."
-                      : "Running…"}
+                      ? t("loadingPython")
+                      : t("running")}
                 </p>
               )}
               {kind === "js" && inBrowser && (
                 <iframe
                   ref={frameRef}
-                  title="Code runner"
+                  title={t("codeRunner")}
                   sandbox="allow-scripts"
                   srcDoc={JS_RUNNER_DOC}
                   onLoad={() => start(run.code)}
@@ -217,7 +221,7 @@ export default function CodeEditor({
               {inBrowser && (kind !== "react" || preview) && (
                 <iframe
                   key={kind === "react" ? preview.id : run.id}
-                  title="Result of your code"
+                  title={t("resultOfCode")}
                   sandbox={WEB_SANDBOX}
                   srcDoc={kind === "react" ? preview.doc : kind === "css" ? cssDocument(run.code) : webDocument(run.code)}
                   className="size-full"

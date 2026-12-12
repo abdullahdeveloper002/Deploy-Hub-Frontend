@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import CodeEditor from "@/modules/learn/components/CodeEditor";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
@@ -72,6 +73,7 @@ createRoot(document.getElementById("root")).render(<App />);`,
 
 // An empty page to experiment in. What you type is kept in this browser.
 export default function PlaygroundView() {
+  const t = useTranslations("playground");
   const [mode, setMode] = useState("web");
   // The saved draft is only known in the browser.
   const inBrowser = useInBrowser();
@@ -79,8 +81,8 @@ export default function PlaygroundView() {
   return (
     <>
       <PageHeader
-        title="Playground"
-        actions={<Dropdown label="Language" options={LANGUAGES} value={mode} onChange={setMode} />}
+        title={t("title")}
+        actions={<Dropdown label={t("language")} options={LANGUAGES} value={mode} onChange={setMode} />}
       />
       <Container className="py-6">
         {inBrowser ? (
@@ -94,11 +96,12 @@ export default function PlaygroundView() {
 }
 
 function Editor({ mode, storageKey }) {
+  const t = useTranslations("editor");
   const [draft] = useState(() => readStored(storageKey));
 
   return (
     <CodeEditor
-      title="Your code"
+      title={t("yourCode")}
       kind={mode}
       initialCode={STARTERS[mode]}
       startCode={draft ?? STARTERS[mode]}

@@ -87,6 +87,19 @@ export function resetProgress() {
   write(null);
 }
 
+// Clear one course only. The streak and the other courses stay.
+export function resetCourse(course) {
+  const progress = read();
+  const mine = new Set(course.lessons.map((lesson) => lessonKey(course.id, lesson.id)));
+  const done = Object.fromEntries(Object.entries(progress.done).filter(([key]) => !mine.has(key)));
+  write({ ...progress, done, last: mine.has(progress.last) ? null : progress.last });
+}
+
+// For the account sync (account/lib/sync.js): read and replace the whole record.
+export const currentProgress = read;
+export const replaceProgress = write;
+export const subscribeProgress = subscribe;
+
 // `ready` is false on the server and for the first paint, when nothing is known yet.
 export function useProgress() {
   const progress = useSyncExternalStore(subscribe, read, () => null);

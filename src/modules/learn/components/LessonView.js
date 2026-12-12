@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Clock } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import CodeEditor from "@/modules/learn/components/CodeEditor";
 import Quiz from "@/modules/learn/components/Quiz";
@@ -31,6 +32,8 @@ export default function LessonView({
   questions,
   children,
 }) {
+  const t = useTranslations("lesson");
+  const common = useTranslations("common");
   const router = useRouter();
   const { done } = useProgress();
   const key = lessonKey(courseId, lessonId);
@@ -46,25 +49,26 @@ export default function LessonView({
   }
 
   return (
-    <article className="flex min-w-0 flex-col gap-8">
+    // The lesson column always reads left to right: its text is English.
+    <article dir="ltr" className="flex min-w-0 flex-col gap-8">
       <header className={`border-b border-border pb-5 ${TEXT}`}>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-subtle">
           <span>
             <span className="hidden sm:inline">{section} · </span>
-            Lesson {index + 1} of {total}
+            {t("lessonOf", { number: index + 1, total })}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Clock className="size-3.5" />
-            {minutes} min
+            {common("minutes", { count: minutes })}
           </span>
           {completed && (
             <Badge tone="success">
               <Check className="size-3" />
-              Completed
+              {t("completed")}
             </Badge>
           )}
         </p>
-        <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">
+        <h1 dir="auto" className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">
           {title}
         </h1>
       </header>
@@ -82,28 +86,28 @@ export default function LessonView({
             href={lessonHref(courseId, previous.id)}
             className="min-w-0 rounded-(--radius-control) text-fg-muted hover:text-foreground"
           >
-            <span className="block text-xs text-fg-subtle">Previous</span>
+            <span className="block text-xs text-fg-subtle">{t("previous")}</span>
             <span className="block truncate text-sm font-medium">{previous.title}</span>
           </Link>
         ) : (
           <span />
         )}
 
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-          <p className="hidden text-right sm:block">
-            <span className="block text-xs text-fg-subtle">{next ? "Up next" : "Last lesson"}</span>
+        <div className="ms-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+          <p className="hidden text-end sm:block">
+            <span className="block text-xs text-fg-subtle">{next ? t("upNext") : t("lastLesson")}</span>
             <span className="block text-sm font-medium text-fg-muted">{next ? next.title : courseName}</span>
           </p>
           {completed ? (
             <>
-              <Button onClick={() => setLessonDone(key, false)}>Mark as not done</Button>
+              <Button onClick={() => setLessonDone(key, false)}>{t("markNotDone")}</Button>
               <ButtonLink variant="primary" href={next ? lessonHref(courseId, next.id) : "/dashboard"}>
-                {next ? "Next lesson" : "Back to dashboard"}
+                {next ? t("nextLesson") : t("backToDashboard")}
               </ButtonLink>
             </>
           ) : (
             <Button variant="primary" onClick={completeAndContinue}>
-              Continue
+              {t("continue")}
             </Button>
           )}
         </div>

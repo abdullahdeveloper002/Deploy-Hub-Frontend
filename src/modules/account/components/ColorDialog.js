@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useId } from "react";
 import ColorPicker from "@/modules/account/components/ColorPicker";
 import { Button, IconButton } from "@/shared/components/ui/button";
@@ -32,6 +33,8 @@ function place(popup, anchor) {
 // The app changes color while you choose; "Done" keeps it, and Cancel, the X,
 // Escape or a click outside put the old one back.
 export default function ColorDialog({ open, anchorRef, value, onChange, onDone, onCancel }) {
+  const t = useTranslations("settings.color");
+  const common = useTranslations("common");
   const dialogRef = useModalDialog(open);
   const titleId = useId();
 
@@ -56,9 +59,9 @@ export default function ColorDialog({ open, anchorRef, value, onChange, onDone, 
     >
       <div className="flex items-center justify-between gap-3 border-b border-border py-2 pl-5 pr-3">
         <h2 id={titleId} className="text-[0.9375rem] font-semibold text-foreground">
-          Choose your color
+          {t("title")}
         </h2>
-        <IconButton label="Close" onClick={onCancel}>
+        <IconButton label={common("close")} onClick={onCancel}>
           <X />
         </IconButton>
       </div>
@@ -67,9 +70,9 @@ export default function ColorDialog({ open, anchorRef, value, onChange, onDone, 
       <div className="p-5">{open && <ColorPicker value={value} onChange={onChange} />}</div>
 
       <div className="flex justify-end gap-2 border-t border-border px-5 py-3">
-        <Button onClick={onCancel}>Cancel</Button>
+        <Button onClick={onCancel}>{common("cancel")}</Button>
         <Button variant="primary" onClick={onDone}>
-          Done
+          {common("done")}
         </Button>
       </div>
     </dialog>

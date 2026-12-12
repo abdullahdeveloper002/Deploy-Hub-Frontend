@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { hexToHsv, hsvToHex } from "@/modules/theme/lib/color";
 
@@ -12,6 +13,7 @@ const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowD
 // for the hue, and the color's code. `value` is "#rrggbb". (The gradients are
 // the colors being picked from, not decoration.)
 export default function ColorPicker({ value, onChange }) {
+  const t = useTranslations("settings.color");
   const [color, setColor] = useState(() => ({ hex: value, hsv: hexToHsv(value) }));
   const [typed, setTyped] = useState(null); // the code while it is being typed
 
@@ -53,11 +55,11 @@ export default function ColorPicker({ value, onChange }) {
       <div
         role="slider"
         tabIndex={0}
-        aria-label="Saturation and brightness"
+        aria-label={t("saturation")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(s * 100)}
-        aria-valuetext={`Saturation ${Math.round(s * 100)}%, brightness ${Math.round(v * 100)}%`}
+        aria-valuetext={t("saturationValue", { saturation: Math.round(s * 100), brightness: Math.round(v * 100) })}
         onKeyDown={onKeyDown}
         onPointerDown={(event) => {
           // Keeps the drag going when the pointer leaves the square.
@@ -82,14 +84,14 @@ export default function ColorPicker({ value, onChange }) {
         max={359}
         value={Math.round(h)}
         onChange={(event) => pick({ h: Number(event.target.value) })}
-        aria-label="Hue"
+        aria-label={t("hue")}
         className="hue-slider w-full"
         style={{ "--hue": hue }}
       />
 
       <label className="flex items-center gap-3 text-sm text-fg-muted">
         <span aria-hidden="true" className="size-(--h-md) shrink-0 rounded-(--radius-control) border border-border" style={{ background: value }} />
-        Color code
+        {t("code")}
         <input
           value={typed ?? value}
           onChange={(event) => type(event.target.value)}

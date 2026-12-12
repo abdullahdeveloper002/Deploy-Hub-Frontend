@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Pipette } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import ColorDialog from "@/modules/account/components/ColorDialog";
 import SettingsSection from "@/modules/account/components/SettingsSection";
@@ -9,10 +10,7 @@ import { setTheme, useTheme } from "@/modules/theme/lib/theme";
 import SegmentedControl from "@/shared/components/ui/segmented";
 
 // Words only: no icons or preview pictures.
-const OPTIONS = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-];
+const THEMES = ["light", "dark"];
 
 const SWATCH = "flex aspect-square w-full items-center justify-center rounded-full ring-offset-2 ring-offset-surface";
 const FOCUS = "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-ring";
@@ -22,6 +20,9 @@ const tick = (color) => (contrast(color, "#ffffff") >= 3 ? "#ffffff" : "#000000"
 
 // Light or Dark (the header has the same switch), and the app's color.
 export default function AppearanceCard() {
+  const t = useTranslations("settings.appearance");
+  const common = useTranslations("settings");
+  const options = THEMES.map((value) => ({ value, label: t(value) }));
   const theme = useTheme();
   const accent = useAccent();
   const own = !ACCENTS.some((item) => item.value === accent);
@@ -41,22 +42,22 @@ export default function AppearanceCard() {
     <div className="min-w-0">
       <SettingsSection
         id="appearance"
-        title="Appearance"
-        description="Saved in this browser."
-        action={<SegmentedControl label="Theme" options={OPTIONS} value={theme} onChange={setTheme} />}
+        title={t("title")}
+        description={common("savedInBrowser")}
+        action={<SegmentedControl label={t("theme")} options={options} value={theme} onChange={setTheme} />}
       >
         <fieldset className="px-6 py-5">
-          <legend className="float-left mb-3 w-full text-sm font-medium text-foreground">Color</legend>
+          <legend className="float-left mb-3 w-full text-sm font-medium text-foreground">{t("color")}</legend>
           <div className="clear-both grid max-w-sm grid-cols-8 gap-1.5 sm:gap-2">
             {ACCENTS.map((item) => (
-              <label key={item.value} title={item.label} className="cursor-pointer">
+              <label key={item.value} title={t(item.label.toLowerCase())} className="cursor-pointer">
                 <input
                   type="radio"
                   name="accent"
                   value={item.value}
                   checked={accent === item.value}
                   onChange={() => setAccent(item.value)}
-                  aria-label={item.label}
+                  aria-label={t(item.label.toLowerCase())}
                   className="peer sr-only"
                 />
                 <span
@@ -72,8 +73,8 @@ export default function AppearanceCard() {
             <button
               ref={ownRef}
               type="button"
-              title="Your own color"
-              aria-label="Your own color"
+              title={t("own")}
+              aria-label={t("own")}
               aria-haspopup="dialog"
               onClick={() => setBefore(accent)}
               className="rounded-full"
@@ -86,7 +87,7 @@ export default function AppearanceCard() {
               </span>
             </button>
           </div>
-          <p className="mt-3 text-sm text-fg-muted">The last circle is for your own color.</p>
+          <p className="mt-3 text-sm text-fg-muted">{t("ownHint")}</p>
         </fieldset>
       </SettingsSection>
       <ColorDialog

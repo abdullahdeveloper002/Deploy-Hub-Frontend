@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { codeLanguage, highlight } from "@/modules/learn/lib/highlight";
 import CopyButton from "@/shared/components/ui/copy-button";
 
@@ -16,14 +17,16 @@ const CODE = "overflow-x-auto px-4 py-3 sm:px-6 font-mono text-[0.8125rem] leadi
 
 // Code in a lesson: the language and a copy button on top, the coloured code
 // under it, and what it prints (when there is something to print) at the bottom.
-export default function CodeBlock({ courseId, code, output }) {
+export default async function CodeBlock({ courseId, code, output }) {
+  const t = await getTranslations("lesson");
+  const common = await getTranslations("common");
   const language = codeLanguage(courseId, code);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-surface">
+    <div dir="ltr" className="overflow-hidden rounded-lg border border-border bg-surface">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/60 py-1 pl-4 pr-1.5 sm:pl-6">
         <span className="text-xs font-medium text-fg-muted">{NAMES[language]}</span>
-        <CopyButton value={code} label="Copy code" />
+        <CopyButton value={code} label={common("copyCode")} />
       </div>
       <pre className={CODE}>
         {highlight(code, language).map((piece, i) =>
@@ -38,7 +41,7 @@ export default function CodeBlock({ courseId, code, output }) {
       </pre>
       {output && (
         <div className="border-t border-border bg-muted/60">
-          <p className="px-4 pt-2 text-xs font-medium text-fg-muted sm:px-6">Output</p>
+          <p className="px-4 pt-2 text-xs font-medium text-fg-muted sm:px-6">{t("output")}</p>
           <pre className={`${CODE} pt-1`}>{output}</pre>
         </div>
       )}
