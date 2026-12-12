@@ -99,6 +99,16 @@
   --h-lg: 2.5rem;
 }
 
+/* Fingers are bigger than a mouse pointer: on touch screens every control is
+   tall enough to hit (about 44px). */
+@media (pointer: coarse) {
+  .dash {
+    --h-sm: 2.25rem;
+    --h-md: 2.75rem;
+    --h-lg: 2.75rem;
+  }
+}
+
 .dark {
   /* In dark mode the accent is a soft sage green with dark text on it. */
   --background: #0d100f;

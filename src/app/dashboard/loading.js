@@ -15,7 +15,7 @@ export default function DashboardLoading() {
           <StatCardSkeleton label="Courses started" />
           <StatCardSkeleton label="Day streak" />
         </StatGrid>
-        <div>
+        <div className="@container">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <Skeleton className="h-5 w-20" />
             <div className="flex min-w-64 flex-1 justify-end gap-2">
@@ -23,8 +23,8 @@ export default function DashboardLoading() {
               <Skeleton className="h-9 w-20" />
             </div>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
-            {[0, 1, 2, 3].map((i) => (
+          <div className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3 @min-[108rem]:grid-cols-6">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-5">
                 <div className="flex items-center gap-3">
                   <Skeleton className="size-10" />

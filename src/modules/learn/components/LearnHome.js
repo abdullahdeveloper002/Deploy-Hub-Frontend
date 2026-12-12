@@ -67,7 +67,7 @@ export default function LearnHome({ initialLayout = "cards" }) {
           />
         </StatGrid>
 
-        <section aria-labelledby="courses-title">
+        <section aria-labelledby="courses-title" className="@container">
           {/* `relative`: on phones the search results are as wide as this row. */}
           <div className="relative mb-3 flex flex-wrap items-center justify-between gap-3">
             <h2 id="courses-title" className="text-base font-semibold text-foreground">
@@ -99,7 +99,9 @@ function CourseAction({ done, total }) {
 
 function CourseCards({ items }) {
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
+    // The number of columns follows the room this list has (not the window, the
+    // sidebar takes some). 1, 2 or 3 across, and all six on a very wide screen.
+    <ul className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3 @min-[108rem]:grid-cols-6">
       {items.map(({ course, href, finished, total, percent }) => (
         <li key={course.id}>
           <Link
