@@ -218,6 +218,7 @@
       "invalid": "Revisa tus datos e inténtalo de nuevo.",
       "email": "Escribe un correo electrónico válido.",
       "password": "La contraseña debe tener al menos 8 caracteres.",
+      "common": "Esa contraseña es demasiado fácil de adivinar. Elige otra.",
       "name": "Escribe tu nombre.",
       "taken": "Ya existe una cuenta con este correo.",
       "wrong": "El correo o la contraseña no son correctos.",

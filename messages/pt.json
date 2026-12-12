@@ -218,6 +218,7 @@
       "invalid": "Confira seus dados e tente de novo.",
       "email": "Digite um e-mail válido.",
       "password": "A senha precisa ter pelo menos 8 caracteres.",
+      "common": "Essa senha é fácil demais de adivinhar. Escolha outra.",
       "name": "Digite seu nome.",
       "taken": "Já existe uma conta com este e-mail.",
       "wrong": "O e-mail ou a senha não está certo.",

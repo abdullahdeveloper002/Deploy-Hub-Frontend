@@ -35,6 +35,12 @@ export function getDb() {
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       expires_at INTEGER NOT NULL
     );
+    -- One row per try (a log in, a sign up...), so the limits survive a restart.
+    CREATE TABLE IF NOT EXISTS limits (
+      key TEXT NOT NULL,
+      at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS limits_key ON limits (key, at);
     CREATE TABLE IF NOT EXISTS progress (
       user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
       data TEXT NOT NULL,

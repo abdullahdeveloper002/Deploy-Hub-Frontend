@@ -218,6 +218,7 @@
       "invalid": "Apni tafseel check karein aur dobara koshish karein.",
       "email": "Durust email address likhein.",
       "password": "Password kam az kam 8 haroof ka hona chahiye.",
+      "common": "Yeh password bohat aasani se guess ho jata hai. Koi aur chunein.",
       "name": "Apna naam likhein.",
       "taken": "Is email se account pehle se maujood hai.",
       "wrong": "Email ya password durust nahi hai.",

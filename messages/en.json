@@ -218,6 +218,7 @@
       "invalid": "Check your details and try again.",
       "email": "Enter a valid email address.",
       "password": "The password needs at least 8 characters.",
+      "common": "That password is too easy to guess. Choose another one.",
       "name": "Enter your name.",
       "taken": "An account with this email already exists.",
       "wrong": "The email or password is not right.",

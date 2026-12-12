@@ -34,10 +34,22 @@ const now = () => Math.floor(Date.now() / 1000);
 
 const publicUser = (row) => ({ id: row.id, name: row.name, email: row.email });
 
-export function validate({ name, email, password }, { needName }) {
+// Passwords every guessing list starts with. (Not a full list: the rule is "not
+// the obvious ones", and length 8 is the other half.)
+const COMMON = new Set(
+  ("12345678 123456789 1234567890 11111111 00000000 87654321 password password1 password12 password123 passw0rd p@ssword p@ssw0rd " +
+    "qwertyui qwerty123 qwertyuiop 1q2w3e4r 1qaz2wsx iloveyou letmein1 welcome1 admin123 abc12345 abcd1234 asdfghjk zxcvbnm1 " +
+    "football baseball superman trustno1 whatever monkey123 dragon12 sunshine1 princess1 changeme").split(" "),
+);
+
+export function validate({ name, email, password }, { needName, checkStrength = false } = {}) {
   if (needName && (typeof name !== "string" || !name.trim() || name.trim().length > 60)) return "name";
   if (typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return "email";
   if (typeof password !== "string" || password.length < 8 || password.length > 200) return "password";
+  if (checkStrength) {
+    const plain = password.toLowerCase();
+    if (COMMON.has(plain) || /^(.)\1+$/.test(plain) || plain === email.trim().toLowerCase()) return "common";
+  }
   return null;
 }
 
@@ -107,18 +119,54 @@ export function sessionCookie(request, token) {
   return `${SESSION_COOKIE}=${token ?? ""}; ${flags}`;
 }
 
-// Too many tries from one place: wait. Kept in memory, so it resets when the server restarts.
-const tries = new Map();
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_TRIES = 12;
+// Limits. Every try is a row in the database (table "limits"), so they hold
+// after a restart and for every copy of the server that shares the database.
+const LONGEST_MS = 60 * 60 * 1000; // rows older than this are never needed
 
-export function tooMany(request) {
-  const who = (request.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
+// Note one more try under `key` and say how many there were in the last `windowMs`.
+function hit(key, windowMs) {
+  const db = getDb();
   const stamp = Date.now();
-  const recent = (tries.get(who) ?? []).filter((time) => stamp - time < WINDOW_MS);
-  recent.push(stamp);
-  tries.set(who, recent);
-  return recent.length > MAX_TRIES;
+  db.prepare("DELETE FROM limits WHERE at < ?").run(stamp - LONGEST_MS);
+  db.prepare("INSERT INTO limits (key, at) VALUES (?, ?)").run(key, stamp);
+  return countHits(key, windowMs);
+}
+
+function countHits(key, windowMs) {
+  return getDb().prepare("SELECT COUNT(*) AS n FROM limits WHERE key = ? AND at > ?").get(key, Date.now() - windowMs).n;
+}
+
+// Who is asking. The LAST address in X-Forwarded-For is the one our own proxy
+// added; the ones before it were typed by the caller and can be made up.
+function visitor(request) {
+  const list = (request.headers.get("x-forwarded-for") ?? "").split(",");
+  return list[list.length - 1].trim() || "local";
+}
+
+// Too many tries from one place: wait.
+export function tooMany(request) {
+  return hit(`ip:${visitor(request)}`, 10 * 60 * 1000) > 12;
+}
+
+// Wrong passwords for one ACCOUNT, whatever address they come from. Guessing one
+// password per address (a made-up X-Forwarded-For each time) doesn't get round it.
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_WRONG = 10;
+const wrongKey = (email) => `wrong:${String(email).trim().toLowerCase()}`;
+
+export function loginLocked(email) {
+  return countHits(wrongKey(email), LOGIN_WINDOW_MS) >= MAX_WRONG;
+}
+
+export function noteLogin(email, success) {
+  if (success) getDb().prepare("DELETE FROM limits WHERE key = ?").run(wrongKey(email));
+  else hit(wrongKey(email), LOGIN_WINDOW_MS);
+}
+
+// New accounts across the whole site, so one person can't fill the database by
+// changing address each time.
+export function signupsFull() {
+  return hit("signup:all", LONGEST_MS) > 60;
 }
 
 // Progress saved to the account.
