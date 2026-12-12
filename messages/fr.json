@@ -37,7 +37,10 @@
     "complete": "terminé",
     "login": "Se connecter",
     "switchToLight": "Passer au thème clair",
-    "switchToDark": "Passer au thème sombre"
+    "switchToDark": "Passer au thème sombre",
+    "challenges": "Défis",
+    "practice": "Entraînement",
+    "saved": "Enregistrés"
   },
   "bell": {
     "label": "Notifications",
@@ -66,7 +69,12 @@
     "lessonsOf": "{done} leçons sur {total}",
     "start": "Commencer",
     "continue": "Continuer",
-    "review": "Revoir"
+    "review": "Revoir",
+    "pathTitle": "Commence ici",
+    "pathIntro": "Tu débutes en programmation ? Suis les cours dans cet ordre.",
+    "step": "Étape {n}",
+    "next": "Suivant",
+    "done": "Terminé"
   },
   "lesson": {
     "lessonOf": "Leçon {number} sur {total}",
@@ -107,7 +115,8 @@
     "correctAnswer": ", bonne réponse",
     "wrongAnswer": ", mauvaise réponse",
     "correct": "Correct.",
-    "notQuite": "Pas tout à fait."
+    "notQuite": "Pas tout à fait.",
+    "lastScore": "Dernier score : {right} sur {total}."
   },
   "search": {
     "label": "Rechercher des leçons",
@@ -184,6 +193,21 @@
     "language": {
       "title": "Langue",
       "text": "Les menus et les boutons changent. Les leçons restent en anglais."
+    },
+    "certificate": {
+      "button": "Certificat",
+      "label": "Obtiens ton certificat {course}",
+      "title": "Ton certificat",
+      "text": "Écris ton nom comme tu veux qu’il apparaisse sur le certificat.",
+      "name": "Ton nom",
+      "download": "Télécharger le certificat"
+    },
+    "backup": {
+      "hint": "Garde une copie de ta progression dans un fichier, ou charges-en une ici.",
+      "download": "Télécharger la sauvegarde",
+      "restore": "Restaurer depuis un fichier",
+      "done": "Progression restaurée.",
+      "invalid": "Ce fichier n’est pas une sauvegarde de Learning Hub."
     }
   },
   "account": {
@@ -280,5 +304,63 @@
     "ctaLine2": "prend quelques minutes",
     "ctaText": "Ouvre une leçon et exécute ta première ligne de code. Pas besoin de compte.",
     "copyright": "© {year} Learning Hub"
+  },
+  "challenges": {
+    "title": "Défis",
+    "intro": "Écris le code toi-même. L’appli le vérifie pour toi.",
+    "count": "{done} sur {total} résolus",
+    "solved": "Résolu",
+    "all": "Tous les défis",
+    "task": "Ta mission",
+    "check": "Vérifier mon code",
+    "checking": "Vérification…",
+    "passed": "Correct ! Bien joué.",
+    "failed": "Pas encore. Relis la mission et réessaie.",
+    "printed": "Ton code a affiché :",
+    "expected": "Il devrait afficher :",
+    "nothing": "Rien",
+    "showHint": "Voir l’indice",
+    "hint": "Indice",
+    "showSolution": "Voir la solution",
+    "hideSolution": "Masquer la solution",
+    "solution": "Une façon de faire",
+    "next": "Défi suivant",
+    "couldNotRun": "Le code n’a pas pu s’exécuter."
+  },
+  "practice": {
+    "title": "Entraînement",
+    "intro": "Les questions que tu as ratées dans les quiz des leçons. Réponds-y bien pour les retirer.",
+    "empty": "Rien à travailler pour l’instant. Quand tu rates une question de quiz, elle apparaît ici.",
+    "loading": "Chargement de tes questions…",
+    "failed": "Impossible de charger les questions. Réessaie, s’il te plaît.",
+    "left": "{count} restantes",
+    "from": "Depuis : {lesson}",
+    "cleared": "Réussie",
+    "correct": "Correct ! Celle-ci est réussie.",
+    "notQuite": "Pas tout à fait.",
+    "tryAgain": "Réessayer",
+    "allClear": "Tout est réussi. Beau travail !"
+  },
+  "certificate": {
+    "heading": "Certificat de réussite",
+    "certifies": "Ce certificat atteste que",
+    "completed": "a terminé le cours {course}",
+    "date": "Date : {date}"
+  },
+  "saved": {
+    "title": "Enregistrés",
+    "intro": "Tes leçons enregistrées et tes notes.",
+    "lessons": "Leçons enregistrées",
+    "notes": "Mes notes",
+    "emptyLessons": "Aucune leçon enregistrée pour l’instant. Utilise Enregistrer dans une leçon.",
+    "emptyNotes": "Aucune note pour l’instant. Écris-en une en bas d’une leçon.",
+    "save": "Enregistrer la leçon",
+    "saved": "Enregistrée",
+    "notesTitle": "Mes notes",
+    "notesHelp": "Toi seul peux les voir. Elles sont gardées avec ta progression.",
+    "notesPlaceholder": "Écris une note pour cette leçon…"
+  },
+  "glossary": {
+    "label": "Sens de {word}"
   }
 }

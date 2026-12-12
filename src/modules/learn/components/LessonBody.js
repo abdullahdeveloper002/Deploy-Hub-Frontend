@@ -8,6 +8,8 @@ import { INSET, TEXT } from "@/modules/learn/lib/inset";
 
 // The text of a lesson (the block kinds are described in content/index.js).
 export default async function LessonBody({ courseId, blocks }) {
+  // A hard word is marked the first time it shows up in the whole lesson.
+  const seen = new Set();
   const t = await getTranslations("lesson");
 
   return (
@@ -17,7 +19,7 @@ export default async function LessonBody({ courseId, blocks }) {
           if (typeof block === "string") {
             return (
               <p key={i} className={`text-pretty ${TEXT}`}>
-                <Rich text={block} />
+                <Rich text={block} seen={seen} />
               </p>
             );
           }
@@ -33,7 +35,7 @@ export default async function LessonBody({ courseId, blocks }) {
               <div key={i} className={`rounded-lg border border-border bg-surface py-3 ${INSET}`}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-fg">{t("definition")}</p>
                 <p className="mt-1 text-pretty text-foreground">
-                  <Rich text={block.definition} />
+                  <Rich text={block.definition} seen={seen} />
                 </p>
               </div>
             );
@@ -49,7 +51,7 @@ export default async function LessonBody({ courseId, blocks }) {
               <ul key={i} className="mx-4 flex list-disc flex-col gap-2 pl-5 marker:text-brand sm:mx-6">
                 {block.list.map((item, n) => (
                   <li key={n}>
-                    <Rich text={item} />
+                    <Rich text={item} seen={seen} />
                   </li>
                 ))}
               </ul>
@@ -61,7 +63,7 @@ export default async function LessonBody({ courseId, blocks }) {
                 <Lightbulb className="mt-1 shrink-0 text-brand-fg" />
                 <p className="min-w-0 text-foreground">
                   <span className="block font-semibold text-brand-fg">{t("tip")}</span>
-                  <Rich text={block.note} />
+                  <Rich text={block.note} seen={seen} />
                 </p>
               </div>
             );
@@ -84,7 +86,7 @@ export default async function LessonBody({ courseId, blocks }) {
                     <tr key={r}>
                       {row.map((cell, n) => (
                         <td key={n} className="px-4 py-2 sm:first:pl-6 sm:last:pr-6">
-                          <Rich text={cell} />
+                          <Rich text={cell} seen={seen} />
                         </td>
                       ))}
                     </tr>

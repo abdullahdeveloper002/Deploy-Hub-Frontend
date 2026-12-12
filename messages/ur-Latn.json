@@ -37,7 +37,10 @@
     "complete": "mukammal",
     "login": "Log in",
     "switchToLight": "Light theme lagayein",
-    "switchToDark": "Dark theme lagayein"
+    "switchToDark": "Dark theme lagayein",
+    "challenges": "Challenges",
+    "practice": "Mashq",
+    "saved": "Mehfooz"
   },
   "bell": {
     "label": "Notifications",
@@ -66,7 +69,12 @@
     "lessonsOf": "{total} mein se {done} lessons",
     "start": "Shuru karein",
     "continue": "Jari rakhein",
-    "review": "Dohrayein"
+    "review": "Dohrayein",
+    "pathTitle": "Yahan se shuru karein",
+    "pathIntro": "Coding mein naye hain? Courses isi tarteeb se karein.",
+    "step": "Marhala {n}",
+    "next": "Agla",
+    "done": "Mukammal"
   },
   "lesson": {
     "lessonOf": "Lesson {number} / {total}",
@@ -107,7 +115,8 @@
     "correctAnswer": ", sahi jawab",
     "wrongAnswer": ", ghalat jawab",
     "correct": "Sahi.",
-    "notQuite": "Theek nahi."
+    "notQuite": "Theek nahi.",
+    "lastScore": "Pichhla score: {total} mein se {right}."
   },
   "search": {
     "label": "Lessons talash karein",
@@ -184,6 +193,21 @@
     "language": {
       "title": "Zaban",
       "text": "Menus aur buttons badal jate hain. Lessons English mein hi rehte hain."
+    },
+    "certificate": {
+      "button": "Certificate",
+      "label": "Apna {course} certificate hasil karein",
+      "title": "Aap ka certificate",
+      "text": "Apna naam waisa likhein jaisa aap certificate par chahte hain.",
+      "name": "Aap ka naam",
+      "download": "Certificate download karein"
+    },
+    "backup": {
+      "hint": "Apni progress ki ek copy file mein rakhein, ya yahan koi file load karein.",
+      "download": "Backup download karein",
+      "restore": "File se bahal karein",
+      "done": "Progress bahal ho gayi.",
+      "invalid": "Yeh file Learning Hub ka backup nahi hai."
     }
   },
   "account": {
@@ -280,5 +304,63 @@
     "ctaLine2": "bas chand minute ka hai",
     "ctaText": "Ek lesson kholein aur code ki apni pehli line chalayein. Account ki zaroorat nahi.",
     "copyright": "© {year} Learning Hub"
+  },
+  "challenges": {
+    "title": "Challenges",
+    "intro": "Code khud likhein. App aap ke liye ise check karti hai.",
+    "count": "{total} mein se {done} hal ho gaye",
+    "solved": "Hal ho gaya",
+    "all": "Tamam challenges",
+    "task": "Aap ka kaam",
+    "check": "Mera code check karein",
+    "checking": "Check ho raha hai…",
+    "passed": "Sahi! Shabash.",
+    "failed": "Abhi nahi. Kaam parhein aur dobara koshish karein.",
+    "printed": "Aap ke code ne yeh dikhaya:",
+    "expected": "Isay yeh dikhana chahiye:",
+    "nothing": "Kuch nahi",
+    "showHint": "Ishara dikhayein",
+    "hint": "Ishara",
+    "showSolution": "Hal dikhayein",
+    "hideSolution": "Hal chhupayein",
+    "solution": "Karne ka ek tareeqa",
+    "next": "Agla challenge",
+    "couldNotRun": "Code chal nahi saka."
+  },
+  "practice": {
+    "title": "Mashq",
+    "intro": "Woh sawal jo aap ne lesson ke quiz mein ghalat kiye. Inhein sahi kar ke khatam karein.",
+    "empty": "Abhi mashq ke liye kuch nahi. Jab aap quiz ka koi sawal ghalat karenge to woh yahan aa jayega.",
+    "loading": "Aap ke sawalat load ho rahe hain…",
+    "failed": "Sawalat load nahi ho sake. Meherbani karke dobara koshish karein.",
+    "left": "{count} baqi",
+    "from": "Se: {lesson}",
+    "cleared": "Khatam",
+    "correct": "Sahi! Yeh sawal khatam ho gaya.",
+    "notQuite": "Theek nahi.",
+    "tryAgain": "Dobara koshish karein",
+    "allClear": "Sab khatam. Bohat khoob!"
+  },
+  "certificate": {
+    "heading": "Takmeel ka certificate",
+    "certifies": "Tasdeeq ki jati hai ke",
+    "completed": "ne {course} course mukammal kar liya hai",
+    "date": "Tareekh: {date}"
+  },
+  "saved": {
+    "title": "Mehfooz",
+    "intro": "Aap ke mehfooz kiye hue lessons aur aap ke notes.",
+    "lessons": "Mehfooz lessons",
+    "notes": "Mere notes",
+    "emptyLessons": "Abhi koi lesson mehfooz nahi. Kisi lesson par Save dabayein.",
+    "emptyNotes": "Abhi koi note nahi. Kisi lesson ke aakhir mein ek likhein.",
+    "save": "Lesson mehfooz karein",
+    "saved": "Mehfooz",
+    "notesTitle": "Mere notes",
+    "notesHelp": "Inhein sirf aap dekh sakte hain. Yeh aap ki progress ke saath rakhe jate hain.",
+    "notesPlaceholder": "Is lesson ke liye note likhein…"
+  },
+  "glossary": {
+    "label": "{word} ka matlab"
   }
 }

@@ -37,7 +37,10 @@
     "complete": "已完成",
     "login": "登录",
     "switchToLight": "切换到浅色主题",
-    "switchToDark": "切换到深色主题"
+    "switchToDark": "切换到深色主题",
+    "challenges": "挑战",
+    "practice": "练习",
+    "saved": "收藏"
   },
   "bell": {
     "label": "通知",
@@ -66,7 +69,12 @@
     "lessonsOf": "{done}/{total} 个课时",
     "start": "开始",
     "continue": "继续",
-    "review": "复习"
+    "review": "复习",
+    "pathTitle": "从这里开始",
+    "pathIntro": "刚接触编程？按这个顺序学习课程。",
+    "step": "第 {n} 步",
+    "next": "下一步",
+    "done": "已完成"
   },
   "lesson": {
     "lessonOf": "第 {number} 课，共 {total} 课",
@@ -107,7 +115,8 @@
     "correctAnswer": "，答案正确",
     "wrongAnswer": "，答案错误",
     "correct": "答对了。",
-    "notQuite": "不太对。"
+    "notQuite": "不太对。",
+    "lastScore": "上次得分：{right}/{total}。"
   },
   "search": {
     "label": "搜索课时",
@@ -184,6 +193,21 @@
     "language": {
       "title": "语言",
       "text": "菜单和按钮会改变，课时内容仍是英文。"
+    },
+    "certificate": {
+      "button": "证书",
+      "label": "领取你的 {course} 证书",
+      "title": "你的证书",
+      "text": "输入你想显示在证书上的名字。",
+      "name": "你的名字",
+      "download": "下载证书"
+    },
+    "backup": {
+      "hint": "把你的进度保存为文件，或在这里加载一个文件。",
+      "download": "下载备份",
+      "restore": "从文件恢复",
+      "done": "进度已恢复。",
+      "invalid": "这个文件不是 Learning Hub 的备份。"
     }
   },
   "account": {
@@ -280,5 +304,63 @@
     "ctaLine2": "只需几分钟",
     "ctaText": "打开一个课时，运行你的第一行代码。无需账号。",
     "copyright": "© {year} Learning Hub"
+  },
+  "challenges": {
+    "title": "挑战",
+    "intro": "自己动手写代码，应用会帮你检查。",
+    "count": "已解决 {done}/{total} 个",
+    "solved": "已解决",
+    "all": "全部挑战",
+    "task": "你的任务",
+    "check": "检查我的代码",
+    "checking": "正在检查…",
+    "passed": "答对了！做得好。",
+    "failed": "还没对。读一读任务，再试一次。",
+    "printed": "你的代码输出了：",
+    "expected": "它应该输出：",
+    "nothing": "什么都没有",
+    "showHint": "显示提示",
+    "hint": "提示",
+    "showSolution": "显示答案",
+    "hideSolution": "隐藏答案",
+    "solution": "其中一种写法",
+    "next": "下一个挑战",
+    "couldNotRun": "代码无法运行。"
+  },
+  "practice": {
+    "title": "练习",
+    "intro": "这些是你在课时测验中答错的题。答对就能清除。",
+    "empty": "还没有要练习的题。测验里答错的题会出现在这里。",
+    "loading": "正在加载你的题目…",
+    "failed": "无法加载题目。请重试。",
+    "left": "还剩 {count} 题",
+    "from": "来自：{lesson}",
+    "cleared": "已清除",
+    "correct": "答对了！这道题已清除。",
+    "notQuite": "不太对。",
+    "tryAgain": "重试",
+    "allClear": "全部清除。太棒了！"
+  },
+  "certificate": {
+    "heading": "结业证书",
+    "certifies": "兹证明",
+    "completed": "已完成 {course} 课程",
+    "date": "日期：{date}"
+  },
+  "saved": {
+    "title": "收藏",
+    "intro": "你收藏的课时和你的笔记。",
+    "lessons": "收藏的课时",
+    "notes": "我的笔记",
+    "emptyLessons": "还没有收藏的课时。在课时中点“收藏”。",
+    "emptyNotes": "还没有笔记。在课时底部写一条吧。",
+    "save": "收藏课时",
+    "saved": "已收藏",
+    "notesTitle": "我的笔记",
+    "notesHelp": "只有你能看到。它们会和你的进度一起保存。",
+    "notesPlaceholder": "给这个课时写一条笔记…"
+  },
+  "glossary": {
+    "label": "{word} 的意思"
   }
 }

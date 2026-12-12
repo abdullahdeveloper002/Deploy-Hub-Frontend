@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, LayoutGrid, List } from "lucide-react";
+import { ArrowRight, Check, LayoutGrid, List } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { saveLayout } from "@/modules/dashboard/lib/layout";
@@ -13,6 +13,9 @@ import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import { courseStats, resumeHref, streak, useProgress } from "@/modules/learn/lib/progress";
 import { Container, IconTile, PageHeader } from "@/shared/components/ui/layout";
 import SegmentedControl from "@/shared/components/ui/segmented";
+
+// The order a beginner should take the courses in.
+const PATH = ["html", "css", "javascript", "react", "python", "dsa"];
 
 const LAYOUTS = [
   { value: "cards", key: "cards", icon: <LayoutGrid />, iconOnly: true },
@@ -69,6 +72,8 @@ export default function LearnHome({ initialLayout = "cards" }) {
           />
         </StatGrid>
 
+        <StartHere items={stats} ready={progress.ready} />
+
         <section aria-labelledby="courses-title" className="@container">
           {/* `relative`: on phones the search results are as wide as this row. */}
           <div className="relative mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -91,6 +96,56 @@ export default function LearnHome({ initialLayout = "cards" }) {
         </section>
       </Container>
     </>
+  );
+}
+
+// "Start here": the courses in the order to take them, with the next one marked.
+function StartHere({ items, ready }) {
+  const t = useTranslations("home");
+  const common = useTranslations("common");
+  const steps = PATH.map((id) => items.find((item) => item.course.id === id)).filter(Boolean);
+  const current = ready ? steps.findIndex((step) => step.finished < step.total) : -1;
+
+  return (
+    <section aria-labelledby="path-title">
+      <h2 id="path-title" className="text-base font-semibold text-foreground">
+        {t("pathTitle")}
+      </h2>
+      <p className="mb-3 mt-0.5 text-sm text-fg-muted">{t("pathIntro")}</p>
+      <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {steps.map(({ course, href, finished, total, percent }, index) => {
+          const complete = finished === total;
+          return (
+            <li key={course.id}>
+              <Link
+                href={href}
+                className={`flex items-center gap-3 rounded-lg border bg-surface px-4 py-3 transition-colors hover:border-brand ${
+                  index === current ? "border-brand" : "border-border"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
+                    complete ? "bg-brand text-brand-contrast" : "bg-brand-soft text-brand-fg"
+                  }`}
+                >
+                  {complete ? <Check className="size-4" /> : index + 1}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs text-fg-subtle">{t("step", { n: index + 1 })}</span>
+                  <span className="block truncate text-sm font-semibold text-foreground">{course.name}</span>
+                </span>
+                {ready && (
+                  <span className="shrink-0 text-xs font-medium text-brand-fg">
+                    {complete ? t("done") : index === current ? t("next") : <span className="text-fg-subtle">{common("percentComplete", { percent })}</span>}
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 

@@ -37,7 +37,10 @@
     "complete": "completado",
     "login": "Iniciar sesión",
     "switchToLight": "Cambiar al tema claro",
-    "switchToDark": "Cambiar al tema oscuro"
+    "switchToDark": "Cambiar al tema oscuro",
+    "challenges": "Retos",
+    "practice": "Práctica",
+    "saved": "Guardado"
   },
   "bell": {
     "label": "Notificaciones",
@@ -66,7 +69,12 @@
     "lessonsOf": "{done} de {total} lecciones",
     "start": "Empezar",
     "continue": "Continuar",
-    "review": "Repasar"
+    "review": "Repasar",
+    "pathTitle": "Empieza aquí",
+    "pathIntro": "¿Nuevo en la programación? Sigue los cursos en este orden.",
+    "step": "Paso {n}",
+    "next": "Siguiente",
+    "done": "Hecho"
   },
   "lesson": {
     "lessonOf": "Lección {number} de {total}",
@@ -107,7 +115,8 @@
     "correctAnswer": ", respuesta correcta",
     "wrongAnswer": ", respuesta incorrecta",
     "correct": "Correcto.",
-    "notQuite": "No exactamente."
+    "notQuite": "No exactamente.",
+    "lastScore": "Última puntuación: {right} de {total}."
   },
   "search": {
     "label": "Buscar lecciones",
@@ -184,6 +193,21 @@
     "language": {
       "title": "Idioma",
       "text": "Cambian los menús y los botones. Las lecciones siguen en inglés."
+    },
+    "certificate": {
+      "button": "Certificado",
+      "label": "Obtén tu certificado de {course}",
+      "title": "Tu certificado",
+      "text": "Escribe tu nombre como quieres que aparezca en el certificado.",
+      "name": "Tu nombre",
+      "download": "Descargar certificado"
+    },
+    "backup": {
+      "hint": "Guarda una copia de tu progreso en un archivo, o carga una aquí.",
+      "download": "Descargar copia de seguridad",
+      "restore": "Restaurar desde archivo",
+      "done": "Progreso restaurado.",
+      "invalid": "Ese archivo no es una copia de seguridad de Learning Hub."
     }
   },
   "account": {
@@ -280,5 +304,63 @@
     "ctaLine2": "toma unos minutos",
     "ctaText": "Abre una lección y ejecuta tu primera línea de código. No necesitas cuenta.",
     "copyright": "© {year} Learning Hub"
+  },
+  "challenges": {
+    "title": "Retos",
+    "intro": "Escribe el código tú mismo. La app lo revisa por ti.",
+    "count": "{done} de {total} resueltos",
+    "solved": "Resuelto",
+    "all": "Todos los retos",
+    "task": "Tu tarea",
+    "check": "Revisar mi código",
+    "checking": "Revisando…",
+    "passed": "¡Correcto! Bien hecho.",
+    "failed": "Todavía no. Lee la tarea e inténtalo de nuevo.",
+    "printed": "Tu código mostró:",
+    "expected": "Debería mostrar:",
+    "nothing": "Nada",
+    "showHint": "Mostrar pista",
+    "hint": "Pista",
+    "showSolution": "Mostrar solución",
+    "hideSolution": "Ocultar solución",
+    "solution": "Una forma de hacerlo",
+    "next": "Siguiente reto",
+    "couldNotRun": "No se pudo ejecutar el código."
+  },
+  "practice": {
+    "title": "Práctica",
+    "intro": "Preguntas que fallaste en los cuestionarios de las lecciones. Respóndelas bien para quitarlas.",
+    "empty": "Todavía no hay nada que practicar. Cuando falles una pregunta de un cuestionario, aparecerá aquí.",
+    "loading": "Cargando tus preguntas…",
+    "failed": "No se pudieron cargar las preguntas. Inténtalo de nuevo.",
+    "left": "Quedan {count}",
+    "from": "De: {lesson}",
+    "cleared": "Superada",
+    "correct": "¡Correcto! Esta ya está superada.",
+    "notQuite": "No exactamente.",
+    "tryAgain": "Intentar de nuevo",
+    "allClear": "Todo listo. ¡Buen trabajo!"
+  },
+  "certificate": {
+    "heading": "Certificado de finalización",
+    "certifies": "Este documento certifica que",
+    "completed": "ha completado el curso de {course}",
+    "date": "Fecha: {date}"
+  },
+  "saved": {
+    "title": "Guardado",
+    "intro": "Tus lecciones guardadas y tus notas.",
+    "lessons": "Lecciones guardadas",
+    "notes": "Mis notas",
+    "emptyLessons": "Todavía no hay lecciones guardadas. Usa Guardar en una lección.",
+    "emptyNotes": "Todavía no hay notas. Escribe una al final de una lección.",
+    "save": "Guardar lección",
+    "saved": "Guardada",
+    "notesTitle": "Mis notas",
+    "notesHelp": "Solo tú puedes verlas. Se guardan junto con tu progreso.",
+    "notesPlaceholder": "Escribe una nota para esta lección…"
+  },
+  "glossary": {
+    "label": "Significado de {word}"
   }
 }

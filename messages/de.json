@@ -37,7 +37,10 @@
     "complete": "abgeschlossen",
     "login": "Anmelden",
     "switchToLight": "Zum hellen Design wechseln",
-    "switchToDark": "Zum dunklen Design wechseln"
+    "switchToDark": "Zum dunklen Design wechseln",
+    "challenges": "Aufgaben",
+    "practice": "Üben",
+    "saved": "Gespeichert"
   },
   "bell": {
     "label": "Benachrichtigungen",
@@ -66,7 +69,12 @@
     "lessonsOf": "{done} von {total} Lektionen",
     "start": "Starten",
     "continue": "Weiter",
-    "review": "Wiederholen"
+    "review": "Wiederholen",
+    "pathTitle": "Starte hier",
+    "pathIntro": "Neu beim Programmieren? Folge den Kursen in dieser Reihenfolge.",
+    "step": "Schritt {n}",
+    "next": "Weiter",
+    "done": "Fertig"
   },
   "lesson": {
     "lessonOf": "Lektion {number} von {total}",
@@ -107,7 +115,8 @@
     "correctAnswer": ", richtige Antwort",
     "wrongAnswer": ", falsche Antwort",
     "correct": "Richtig.",
-    "notQuite": "Nicht ganz."
+    "notQuite": "Nicht ganz.",
+    "lastScore": "Letztes Ergebnis: {right} von {total}."
   },
   "search": {
     "label": "Lektionen suchen",
@@ -184,6 +193,21 @@
     "language": {
       "title": "Sprache",
       "text": "Menüs und Buttons ändern sich. Die Lektionen bleiben auf Englisch."
+    },
+    "certificate": {
+      "button": "Zertifikat",
+      "label": "Hol dir dein Zertifikat für {course}",
+      "title": "Dein Zertifikat",
+      "text": "Gib deinen Namen so ein, wie er auf dem Zertifikat stehen soll.",
+      "name": "Dein Name",
+      "download": "Zertifikat herunterladen"
+    },
+    "backup": {
+      "hint": "Speichere eine Kopie deines Fortschritts in einer Datei, oder lade hier eine.",
+      "download": "Sicherung herunterladen",
+      "restore": "Aus Datei wiederherstellen",
+      "done": "Fortschritt wiederhergestellt.",
+      "invalid": "Diese Datei ist keine Learning Hub-Sicherung."
     }
   },
   "account": {
@@ -280,5 +304,63 @@
     "ctaLine2": "dauert nur ein paar Minuten",
     "ctaText": "Öffne eine Lektion und führe deine erste Codezeile aus. Kein Konto nötig.",
     "copyright": "© {year} Learning Hub"
+  },
+  "challenges": {
+    "title": "Aufgaben",
+    "intro": "Schreibe den Code selbst. Die App prüft ihn für dich.",
+    "count": "{done} von {total} gelöst",
+    "solved": "Gelöst",
+    "all": "Alle Aufgaben",
+    "task": "Deine Aufgabe",
+    "check": "Meinen Code prüfen",
+    "checking": "Wird geprüft…",
+    "passed": "Richtig! Gut gemacht.",
+    "failed": "Noch nicht. Lies die Aufgabe und versuche es nochmal.",
+    "printed": "Dein Code hat ausgegeben:",
+    "expected": "Er sollte ausgeben:",
+    "nothing": "Nichts",
+    "showHint": "Hinweis anzeigen",
+    "hint": "Hinweis",
+    "showSolution": "Lösung anzeigen",
+    "hideSolution": "Lösung ausblenden",
+    "solution": "Eine Möglichkeit",
+    "next": "Nächste Aufgabe",
+    "couldNotRun": "Der Code konnte nicht ausgeführt werden."
+  },
+  "practice": {
+    "title": "Üben",
+    "intro": "Fragen, die du in Lektions-Quizzen falsch hattest. Beantworte sie richtig, dann verschwinden sie.",
+    "empty": "Noch nichts zu üben. Wenn du eine Quizfrage falsch beantwortest, erscheint sie hier.",
+    "loading": "Deine Fragen werden geladen…",
+    "failed": "Die Fragen konnten nicht geladen werden. Bitte versuche es nochmal.",
+    "left": "Noch {count}",
+    "from": "Aus: {lesson}",
+    "cleared": "Erledigt",
+    "correct": "Richtig! Diese Frage ist erledigt.",
+    "notQuite": "Nicht ganz.",
+    "tryAgain": "Nochmal versuchen",
+    "allClear": "Alles erledigt. Super gemacht!"
+  },
+  "certificate": {
+    "heading": "Abschlusszertifikat",
+    "certifies": "Hiermit wird bestätigt, dass",
+    "completed": "den Kurs {course} abgeschlossen hat",
+    "date": "Datum: {date}"
+  },
+  "saved": {
+    "title": "Gespeichert",
+    "intro": "Deine gespeicherten Lektionen und deine Notizen.",
+    "lessons": "Gespeicherte Lektionen",
+    "notes": "Meine Notizen",
+    "emptyLessons": "Noch keine gespeicherten Lektionen. Nutze „Speichern“ in einer Lektion.",
+    "emptyNotes": "Noch keine Notizen. Schreibe eine am Ende einer Lektion.",
+    "save": "Lektion speichern",
+    "saved": "Gespeichert",
+    "notesTitle": "Meine Notizen",
+    "notesHelp": "Nur du kannst sie sehen. Sie werden mit deinem Fortschritt gespeichert.",
+    "notesPlaceholder": "Schreibe eine Notiz zu dieser Lektion…"
+  },
+  "glossary": {
+    "label": "Bedeutung von {word}"
   }
 }

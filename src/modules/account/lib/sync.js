@@ -1,6 +1,6 @@
 "use client";
 
-import { currentProgress, replaceProgress, subscribeProgress } from "@/modules/learn/lib/progress";
+import { currentProgress, joinProgress, replaceProgress, subscribeProgress } from "@/modules/learn/lib/progress";
 import { readStored, writeStored } from "@/shared/lib/storage";
 
 // Keeps the learner's progress on their account and on this device the same.
@@ -13,27 +13,12 @@ import { readStored, writeStored } from "@/shared/lib/storage";
 const MARK = "learn-sync";
 const DIRTY = "learn-sync-dirty";
 
-const empty = { done: {}, days: [], last: null };
-
 function mark() {
   try {
     return JSON.parse(readStored(MARK));
   } catch {
     return null;
   }
-}
-
-// Both copies joined: every finished lesson and every day of either.
-function join(a, b) {
-  const first = a ?? empty;
-  const second = b ?? empty;
-  const done = { ...second.done };
-  for (const [key, date] of Object.entries(first.done ?? {})) done[key] = done[key] && done[key] > date ? done[key] : date;
-  return {
-    done,
-    days: [...new Set([...(first.days ?? []), ...(second.days ?? [])])].sort(),
-    last: first.last ?? second.last ?? null,
-  };
 }
 
 // While this module itself changes the record, that isn't a "change to send".
@@ -77,14 +62,14 @@ async function pull(userId) {
   const dirty = readStored(DIRTY) === "1";
 
   if (!known || known.user !== userId) {
-    apply(join(local, server.data));
+    apply(joinProgress(local, server.data));
     await push(userId);
   } else if (server.updatedAt > known.at) {
     if (dirty) {
-      apply(join(local, server.data));
+      apply(joinProgress(local, server.data));
       await push(userId);
     } else {
-      apply(server.data ?? empty);
+      apply(server.data);
       writeStored(MARK, JSON.stringify({ user: userId, at: server.updatedAt }));
     }
   } else if (dirty) {

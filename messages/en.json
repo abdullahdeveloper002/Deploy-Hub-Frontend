@@ -37,7 +37,10 @@
     "complete": "complete",
     "login": "Log in",
     "switchToLight": "Switch to light theme",
-    "switchToDark": "Switch to dark theme"
+    "switchToDark": "Switch to dark theme",
+    "challenges": "Challenges",
+    "practice": "Practice",
+    "saved": "Saved"
   },
   "bell": {
     "label": "Notifications",
@@ -66,7 +69,12 @@
     "lessonsOf": "{done} of {total} lessons",
     "start": "Start",
     "continue": "Continue",
-    "review": "Review"
+    "review": "Review",
+    "pathTitle": "Start here",
+    "pathIntro": "New to coding? Follow the courses in this order.",
+    "step": "Step {n}",
+    "next": "Next",
+    "done": "Done"
   },
   "lesson": {
     "lessonOf": "Lesson {number} of {total}",
@@ -107,7 +115,8 @@
     "correctAnswer": ", correct answer",
     "wrongAnswer": ", wrong answer",
     "correct": "Correct.",
-    "notQuite": "Not quite."
+    "notQuite": "Not quite.",
+    "lastScore": "Last score: {right} of {total}."
   },
   "search": {
     "label": "Search lessons",
@@ -184,6 +193,21 @@
     "language": {
       "title": "Language",
       "text": "The menus and buttons change. Lessons stay in English."
+    },
+    "certificate": {
+      "button": "Certificate",
+      "label": "Get your {course} certificate",
+      "title": "Your certificate",
+      "text": "Type your name as you want it on the certificate.",
+      "name": "Your name",
+      "download": "Download certificate"
+    },
+    "backup": {
+      "hint": "Keep a copy of your progress in a file, or load one here.",
+      "download": "Download backup",
+      "restore": "Restore from file",
+      "done": "Progress restored.",
+      "invalid": "That file is not a Learning Hub backup."
     }
   },
   "account": {
@@ -280,5 +304,63 @@
     "ctaLine2": "takes a few minutes",
     "ctaText": "Open a lesson and run your first line of code. No account needed.",
     "copyright": "© {year} Learning Hub"
+  },
+  "challenges": {
+    "title": "Challenges",
+    "intro": "Write the code yourself. The app checks it for you.",
+    "count": "{done} of {total} solved",
+    "solved": "Solved",
+    "all": "All challenges",
+    "task": "Your task",
+    "check": "Check my code",
+    "checking": "Checking…",
+    "passed": "Correct! Well done.",
+    "failed": "Not yet. Read the task and try again.",
+    "printed": "Your code printed:",
+    "expected": "It should print:",
+    "nothing": "Nothing",
+    "showHint": "Show hint",
+    "hint": "Hint",
+    "showSolution": "Show solution",
+    "hideSolution": "Hide solution",
+    "solution": "One way to do it",
+    "next": "Next challenge",
+    "couldNotRun": "The code could not run."
+  },
+  "practice": {
+    "title": "Practice",
+    "intro": "Questions you got wrong in lesson quizzes. Answer them right to clear them.",
+    "empty": "Nothing to practise yet. When you get a quiz question wrong, it shows up here.",
+    "loading": "Loading your questions…",
+    "failed": "Could not load the questions. Please try again.",
+    "left": "{count} left",
+    "from": "From: {lesson}",
+    "cleared": "Cleared",
+    "correct": "Correct! This one is cleared.",
+    "notQuite": "Not quite.",
+    "tryAgain": "Try again",
+    "allClear": "All clear. Great work!"
+  },
+  "certificate": {
+    "heading": "Certificate of completion",
+    "certifies": "This certifies that",
+    "completed": "has completed the {course} course",
+    "date": "Date: {date}"
+  },
+  "saved": {
+    "title": "Saved",
+    "intro": "Your saved lessons and your notes.",
+    "lessons": "Saved lessons",
+    "notes": "My notes",
+    "emptyLessons": "No saved lessons yet. Use Save on a lesson.",
+    "emptyNotes": "No notes yet. Write one at the bottom of a lesson.",
+    "save": "Save lesson",
+    "saved": "Saved",
+    "notesTitle": "My notes",
+    "notesHelp": "Only you can see these. They are kept with your progress.",
+    "notesPlaceholder": "Write a note for this lesson…"
+  },
+  "glossary": {
+    "label": "Meaning of {word}"
   }
 }

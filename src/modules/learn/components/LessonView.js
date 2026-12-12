@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Clock } from "lucide-react";
+import { Bookmark, Check, Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import CodeEditor from "@/modules/learn/components/CodeEditor";
+import NotesCard from "@/modules/learn/components/NotesCard";
 import Quiz from "@/modules/learn/components/Quiz";
 import { lessonHref, lessonKey } from "@/modules/learn/data/paths";
-import { setLessonDone, useProgress, visitLesson } from "@/modules/learn/lib/progress";
+import { setLessonDone, toggleSaved, useProgress, visitLesson } from "@/modules/learn/lib/progress";
 import Badge from "@/shared/components/ui/badge";
 import { Button, ButtonLink } from "@/shared/components/ui/button";
 import { TEXT } from "@/modules/learn/lib/inset";
@@ -35,8 +36,10 @@ export default function LessonView({
   const t = useTranslations("lesson");
   const common = useTranslations("common");
   const router = useRouter();
-  const { done } = useProgress();
+  const saves = useTranslations("saved");
+  const { done, saved } = useProgress();
   const key = lessonKey(courseId, lessonId);
+  const isSaved = saved.includes(key);
   const completed = Boolean(done[key]);
 
   useEffect(() => {
@@ -61,6 +64,17 @@ export default function LessonView({
             <Clock className="size-3.5" />
             {common("minutes", { count: minutes })}
           </span>
+          <button
+            type="button"
+            onClick={() => toggleSaved(key)}
+            aria-pressed={isSaved}
+            className={`inline-flex items-center gap-1.5 rounded-md py-1 text-sm transition-colors ${
+              isSaved ? "text-brand-fg" : "text-fg-subtle hover:text-foreground"
+            }`}
+          >
+            <Bookmark className={`size-3.5 ${isSaved ? "fill-current" : ""}`} />
+            {isSaved ? saves("saved") : saves("save")}
+          </button>
           {completed && (
             <Badge tone="brand">
               <Check className="size-3" />
@@ -78,7 +92,9 @@ export default function LessonView({
       {/* key: each lesson starts with its own code and fresh answers. */}
       <CodeEditor key={`code-${key}`} initialCode={code} kind={kind} stacked />
 
-      <Quiz key={`quiz-${key}`} questions={questions} />
+      <Quiz key={`quiz-${key}`} questions={questions} lessonKey={key} />
+
+      <NotesCard key={`notes-${key}`} lessonKey={key} />
 
       <div className={`flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5 ${TEXT}`}>
         {previous ? (

@@ -8,9 +8,12 @@ import {
   ChevronsRight,
   House,
   LayoutGrid,
+  Bookmark,
   Play,
+  Repeat,
   Settings,
   SquareTerminal,
+  Trophy,
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -31,6 +34,8 @@ import { IconTile } from "@/shared/components/ui/layout";
 const navFor = (courses, t) => [
   { section: "learn", label: t("dashboard"), href: "/dashboard", icon: LayoutGrid, matches: (p) => p === "/dashboard" },
   { section: "learn", label: t("playground"), href: "/dashboard/playground", icon: SquareTerminal },
+  { section: "learn", label: t("challenges"), href: "/dashboard/challenges", icon: Trophy },
+  { section: "learn", label: t("practice"), href: "/dashboard/practice", icon: Repeat },
   ...courses.map((course) => ({
     section: "courses",
     label: course.name,
@@ -38,6 +43,7 @@ const navFor = (courses, t) => [
     icon: (props) => <CourseIcon id={course.id} {...props} />,
     course,
   })),
+  { section: "more", label: t("saved"), href: "/dashboard/saved", icon: Bookmark },
   { section: "more", label: t("settings"), href: "/dashboard/settings", icon: Settings },
 ];
 

@@ -22,12 +22,19 @@ import { useModalDialog } from "@/shared/hooks/useModalDialog";
 const PAGES = {
   "/dashboard": "dashboard",
   "/dashboard/playground": "playground",
+  "/dashboard/challenges": "challenges",
+  "/dashboard/practice": "practice",
+  "/dashboard/saved": "saved",
   "/dashboard/settings": "settings",
 };
 
 function pageFor(pathname, courses, t) {
   const HOME = { href: "/dashboard", title: t("dashboard") };
   if (PAGES[pathname]) return { title: t(PAGES[pathname]), parents: [] };
+  // One challenge: /dashboard/challenges/<id>
+  if (pathname.startsWith("/dashboard/challenges/")) {
+    return { title: t("challenges"), parents: [HOME] };
+  }
   const { course, lessonId } = parseCoursePath(pathname, courses);
   // The course's own address, which forwards to its first lesson.
   if (pathname === courseHref(course?.id)) return { title: course.name, parents: [HOME] };

@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { Award } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import BackupControls from "@/modules/account/components/BackupControls";
+import CertificateDialog from "@/modules/account/components/CertificateDialog";
 import SettingsSection from "@/modules/account/components/SettingsSection";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
@@ -20,6 +23,7 @@ export default function ProgressCard() {
   const progress = useProgress();
   const [confirming, setConfirming] = useState(false);
   const [courseToReset, setCourseToReset] = useState(null);
+  const [certificateFor, setCertificateFor] = useState(null);
   const count = Object.keys(progress.done).length;
   const percent = Math.round((count / lessonCount) * 100);
 
@@ -35,7 +39,7 @@ export default function ProgressCard() {
       >
         <ul className="divide-y divide-border">
           {courses.map((course) => {
-            const { finished } = courseStats(course, progress.done);
+            const { finished, total } = courseStats(course, progress.done);
             return (
               <li key={course.id} className="flex items-center gap-4 px-6 py-3">
                 <Link
@@ -47,6 +51,16 @@ export default function ProgressCard() {
                   </IconTile>
                   <span className="truncate text-sm font-medium text-foreground">{course.name}</span>
                 </Link>
+                {progress.ready && finished === total && (
+                  <Button
+                    size="sm"
+                    aria-label={t("certificate.label", { course: course.name })}
+                    onClick={() => setCertificateFor(course)}
+                  >
+                    <Award />
+                    <span className="hidden sm:inline">{t("certificate.button")}</span>
+                  </Button>
+                )}
                 <Button
                   variant="danger"
                   size="sm"
@@ -60,6 +74,7 @@ export default function ProgressCard() {
             );
           })}
         </ul>
+        <BackupControls />
         <CardFooter>
           <p>{t("savedInBrowser")}</p>
           <Button variant="danger" size="sm" onClick={() => setConfirming(true)} disabled={count === 0}>
@@ -67,6 +82,7 @@ export default function ProgressCard() {
           </Button>
         </CardFooter>
       </SettingsSection>
+      <CertificateDialog course={certificateFor} onClose={() => setCertificateFor(null)} />
       {/* Beside the card, not in it, so the card doesn't draw a line for it. */}
       <ConfirmDialog
         open={confirming}

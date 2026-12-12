@@ -37,7 +37,10 @@
     "complete": "concluído",
     "login": "Entrar",
     "switchToLight": "Mudar para o tema claro",
-    "switchToDark": "Mudar para o tema escuro"
+    "switchToDark": "Mudar para o tema escuro",
+    "challenges": "Desafios",
+    "practice": "Praticar",
+    "saved": "Salvos"
   },
   "bell": {
     "label": "Notificações",
@@ -66,7 +69,12 @@
     "lessonsOf": "{done} de {total} aulas",
     "start": "Começar",
     "continue": "Continuar",
-    "review": "Revisar"
+    "review": "Revisar",
+    "pathTitle": "Comece aqui",
+    "pathIntro": "Está começando a programar? Siga os cursos nesta ordem.",
+    "step": "Passo {n}",
+    "next": "A seguir",
+    "done": "Concluído"
   },
   "lesson": {
     "lessonOf": "Aula {number} de {total}",
@@ -107,7 +115,8 @@
     "correctAnswer": ", resposta certa",
     "wrongAnswer": ", resposta errada",
     "correct": "Certo.",
-    "notQuite": "Quase."
+    "notQuite": "Quase.",
+    "lastScore": "Última pontuação: {right} de {total}."
   },
   "search": {
     "label": "Buscar aulas",
@@ -184,6 +193,21 @@
     "language": {
       "title": "Idioma",
       "text": "Os menus e os botões mudam. As aulas continuam em inglês."
+    },
+    "certificate": {
+      "button": "Certificado",
+      "label": "Receba seu certificado de {course}",
+      "title": "Seu certificado",
+      "text": "Digite seu nome como quer que apareça no certificado.",
+      "name": "Seu nome",
+      "download": "Baixar certificado"
+    },
+    "backup": {
+      "hint": "Guarde uma cópia do seu progresso em um arquivo, ou carregue uma aqui.",
+      "download": "Baixar backup",
+      "restore": "Restaurar de um arquivo",
+      "done": "Progresso restaurado.",
+      "invalid": "Esse arquivo não é um backup do Learning Hub."
     }
   },
   "account": {
@@ -280,5 +304,63 @@
     "ctaLine2": "leva poucos minutos",
     "ctaText": "Abra uma aula e execute sua primeira linha de código. Sem precisar de conta.",
     "copyright": "© {year} Learning Hub"
+  },
+  "challenges": {
+    "title": "Desafios",
+    "intro": "Escreva o código você mesmo. O app confere para você.",
+    "count": "{done} de {total} resolvidos",
+    "solved": "Resolvido",
+    "all": "Todos os desafios",
+    "task": "Sua tarefa",
+    "check": "Conferir meu código",
+    "checking": "Conferindo…",
+    "passed": "Certo! Muito bem.",
+    "failed": "Ainda não. Leia a tarefa e tente de novo.",
+    "printed": "Seu código mostrou:",
+    "expected": "Ele deveria mostrar:",
+    "nothing": "Nada",
+    "showHint": "Mostrar dica",
+    "hint": "Dica",
+    "showSolution": "Mostrar solução",
+    "hideSolution": "Ocultar solução",
+    "solution": "Uma forma de fazer",
+    "next": "Próximo desafio",
+    "couldNotRun": "Não foi possível executar o código."
+  },
+  "practice": {
+    "title": "Praticar",
+    "intro": "Perguntas que você errou nos quizzes das aulas. Acerte para tirá-las daqui.",
+    "empty": "Nada para praticar ainda. Quando você errar uma pergunta de um quiz, ela aparece aqui.",
+    "loading": "Carregando suas perguntas…",
+    "failed": "Não foi possível carregar as perguntas. Tente de novo.",
+    "left": "{count} restantes",
+    "from": "De: {lesson}",
+    "cleared": "Concluída",
+    "correct": "Certo! Esta pergunta foi concluída.",
+    "notQuite": "Quase.",
+    "tryAgain": "Tentar de novo",
+    "allClear": "Tudo limpo. Ótimo trabalho!"
+  },
+  "certificate": {
+    "heading": "Certificado de conclusão",
+    "certifies": "Certificamos que",
+    "completed": "concluiu o curso de {course}",
+    "date": "Data: {date}"
+  },
+  "saved": {
+    "title": "Salvos",
+    "intro": "Suas aulas salvas e suas anotações.",
+    "lessons": "Aulas salvas",
+    "notes": "Minhas anotações",
+    "emptyLessons": "Nenhuma aula salva ainda. Use Salvar em uma aula.",
+    "emptyNotes": "Nenhuma anotação ainda. Escreva uma no final de uma aula.",
+    "save": "Salvar aula",
+    "saved": "Salva",
+    "notesTitle": "Minhas anotações",
+    "notesHelp": "Só você pode ver. Elas ficam guardadas com o seu progresso.",
+    "notesPlaceholder": "Escreva uma anotação para esta aula…"
+  },
+  "glossary": {
+    "label": "Significado de {word}"
   }
 }
