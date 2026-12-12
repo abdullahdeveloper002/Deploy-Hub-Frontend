@@ -23,6 +23,9 @@ import react from "@/content/react";
 //   { bars: [["Linear", 100]], unit }    bars to compare numbers
 //   { tree: ["ul", "li", "li"], mark }   [value, ...children]; null = empty place
 //   { graph: { nodes: { A: [0, 0] }, edges: [["A", "B", 4]], directed, mark } }
+//   { commits: { lanes: ["main", "feature"], nodes: { A: [0, 0], B: [1, 1] }, edges: [["A", "B"]],
+//                 mark, ghost, labels: { B: "HEAD" } } }   a Git history: a lane per branch
+//   { flow: [...], via: ["git add"], mark: [2] }   flow can name what is on each arrow
 //   { chart: { x, series: [["O(n)", values]], xLabel, yLabel } }  up to 5 lines
 //
 // A block of code can name its language: { code, language: "text" } is plain and

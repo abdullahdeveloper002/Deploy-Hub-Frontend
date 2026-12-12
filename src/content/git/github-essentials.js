@@ -60,10 +60,10 @@ git push` },
     { heading: "Fetch and pull" },
     "Your teammate pushed commit D while your own `main` still ends at C. There are two ways to get it.",
     {
-      graph: {
-        nodes: { A: [0, 0], B: [1, 0], C: [2, 0], D: [3, 0] },
-        edges: [["A", "B"], ["B", "C"], ["C", "D"]],
-        directed: true,
+      commits: {
+        lanes: ["origin/main", "main (yours)"],
+        nodes: { A: [0, 0], B: [1, 0], C: [2, 0], D: [3, 0], A2: [0, 1, "A"], B2: [1, 1, "B"], C2: [2, 1, "C"] },
+        edges: [["A", "B"], ["B", "C"], ["C", "D"], ["A2", "B2"], ["B2", "C2"]],
         mark: ["D"],
       },
       caption: "The remote has A, B, C and D. Your machine has only A, B and C until you fetch or pull.",

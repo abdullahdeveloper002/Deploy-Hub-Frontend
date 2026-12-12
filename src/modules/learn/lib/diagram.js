@@ -2,7 +2,7 @@
 // A node is { x, y, width, label }, with x and y at its middle.
 
 // The block kinds that are drawn as a picture.
-export const DIAGRAM_KINDS = ["flow", "cells", "layers", "bars", "tree", "graph", "chart"];
+export const DIAGRAM_KINDS = ["flow", "cells", "layers", "bars", "tree", "graph", "commits", "chart"];
 
 const nodeWidth = (label) => Math.max(34, label.length * 8.5 + 18);
 
@@ -83,4 +83,79 @@ export function layoutGraph({ nodes, edges }) {
     width: Math.max(...list.map((n) => n.x + n.width / 2)) + 2,
     height: Math.max(...list.map((n) => n.y)) + EDGE,
   };
+}
+
+// ---- Commit graphs (the Git course) ---------------------------------------
+//
+// { commits: { lanes, nodes, edges, mark, ghost, labels } }
+//   lanes   the branches, top to bottom: ["main", "feature/search"]. A lane named ""
+//           has no name on the left (a single line of commits).
+//   nodes   { A: [column, lane] }; a third value changes the text shown: [0, 1, "A"]
+//   edges   [from, to] pairs, always going to the right (older to newer)
+//   mark    commits to highlight; ghost: commits that are gone (drawn dashed)
+//   labels  { C: "v1.0.0", E: "HEAD" } names shown above a commit (a tag, a branch tip, HEAD)
+
+const RADIUS = 15;
+const LANE_HEIGHT = 60;
+const MIN_COLUMN = 60;
+const PILL_HEIGHT = 20;
+const PILL_GAP = 4;
+const CHAR = 6.6; // width of a character at the label size
+const LANE_CHAR = 7.2;
+
+// One colour per lane: the brand colour, then the chart colours.
+export const LANE_COLOURS = ["var(--brand)", "var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)"];
+
+const pillWidth = (text) => text.length * CHAR + 16;
+
+export function layoutCommits({ lanes, nodes, edges, mark = [], ghost = [], labels = {} }) {
+  const refs = (key) => [].concat(labels[key] ?? []);
+  const widest = Math.max(0, ...Object.values(labels).flat().map(pillWidth));
+  const column = Math.max(MIN_COLUMN, widest + 8);
+  const gutter = lanes.some(Boolean) ? Math.max(...lanes.map((name) => name.length)) * LANE_CHAR + 36 : 0;
+  const pad = Math.max(RADIUS, widest / 2) + 8;
+  const stack = Math.max(0, ...Object.keys(nodes).map((key) => refs(key).length));
+  const top = (stack ? stack * (PILL_HEIGHT + PILL_GAP) + 6 : 0) + 8;
+
+  const place = Object.fromEntries(
+    Object.entries(nodes).map(([key, [col, lane, text]]) => [
+      key,
+      {
+        key,
+        label: text ?? key,
+        lane,
+        x: gutter + pad + col * column,
+        y: top + RADIUS + lane * LANE_HEIGHT,
+        marked: mark.includes(key),
+        ghost: ghost.includes(key),
+      },
+    ]),
+  );
+  const list = Object.values(place);
+
+  const lines = edges.map(([from, to]) => {
+    const a = place[from];
+    const b = place[to];
+    const middle = (a.x + b.x) / 2;
+    return {
+      d: a.y === b.y ? `M${a.x} ${a.y}L${b.x} ${b.y}` : `M${a.x} ${a.y}C${middle} ${a.y} ${middle} ${b.y} ${b.x} ${b.y}`,
+      // A line between two branches takes the colour of the side branch.
+      lane: Math.max(a.lane, b.lane),
+      ghost: a.ghost || b.ghost,
+    };
+  });
+
+  const pills = list.flatMap((node) =>
+    refs(node.key).map((text, i) => {
+      const w = pillWidth(text);
+      const bottom = node.y - RADIUS - 5 - i * (PILL_HEIGHT + PILL_GAP);
+      return { x: node.x, y: bottom - PILL_HEIGHT, w, text, lane: node.lane, head: text === "HEAD", stem: bottom };
+    }),
+  );
+
+  const width = Math.max(...list.map((n) => n.x)) + pad;
+  const height = top + RADIUS * 2 + (lanes.length - 1) * LANE_HEIGHT + 10;
+  const bands = lanes.map((name, lane) => ({ name, lane, y: top + RADIUS + lane * LANE_HEIGHT, top: top + lane * LANE_HEIGHT - 8, height: RADIUS * 2 + 16 }));
+
+  return { width, height, nodes: list, edges: lines, labels: pills, bands, gutter, byKey: place };
 }

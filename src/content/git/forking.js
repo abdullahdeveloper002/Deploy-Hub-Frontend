@@ -29,7 +29,7 @@ const lesson = {
         "Open a pull request so the maintainers can review your improvements.",
       ],
     },
-    { flow: ["Original repository", "Your fork", "Your computer", "Pull request"], caption: "Fork on GitHub, clone to your machine, push to your fork, then ask for a merge." },
+    { flow: ["Original repository", "Your fork", "Your computer", "Pull request"], via: ["Fork", "git clone", "git push"], caption: "Fork on GitHub, clone to your machine, push to your fork, then ask for a merge." },
     { syntax: `git clone git@github.com:<your-username>/<repo-name>.git
 git switch -c <branch-name>
 git push -u origin <branch-name>` },

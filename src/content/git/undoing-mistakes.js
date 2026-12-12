@@ -10,6 +10,7 @@ const lesson = {
 
     {
       flow: ["Edited", "Staged", "Committed", "Pushed"],
+      via: ["git add", "git commit", "git push"],
       caption: "Four places a change can be. The further right, the more careful the undo must be.",
     },
     {
@@ -54,20 +55,23 @@ git restore --staged .`,
     { heading: "Reset: move the branch back" },
     "`git reset` moves the branch pointer to an earlier commit, so the later commits are no longer part of the branch. `HEAD~1` means one commit before the current one.",
     {
-      graph: {
+      commits: {
+        lanes: [""],
         nodes: { A: [0, 0], B: [1, 0], C: [2, 0] },
         edges: [["A", "B"], ["B", "C"]],
-        directed: true,
         mark: ["C"],
+        labels: { C: "main" },
       },
       caption: "Before: main points at C.",
     },
     {
-      graph: {
-        nodes: { A: [0, 0], B: [1, 0] },
-        edges: [["A", "B"]],
-        directed: true,
+      commits: {
+        lanes: [""],
+        nodes: { A: [0, 0], B: [1, 0], C: [2, 0] },
+        edges: [["A", "B"], ["B", "C"]],
+        ghost: ["C"],
         mark: ["B"],
+        labels: { B: "main" },
       },
       caption: "After `git reset --hard HEAD~1`: main points at B, and C is gone from the branch.",
     },
@@ -100,11 +104,12 @@ git reset --hard HEAD~1`,
     "`git revert` does not delete anything. It makes a new commit that does the opposite of an older one. The history stays complete, so it is safe on shared branches.",
     { syntax: `git revert <commit>` },
     {
-      graph: {
+      commits: {
+        lanes: [""],
         nodes: { A: [0, 0], B: [1, 0], C: [2, 0], "C'": [3, 0] },
         edges: [["A", "B"], ["B", "C"], ["C", "C'"]],
-        directed: true,
         mark: ["C'"],
+        labels: { "C'": "main" },
       },
       caption: "C' is a new commit that reverses the changes from C. C itself stays in the history.",
     },

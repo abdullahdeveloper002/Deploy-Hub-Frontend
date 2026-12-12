@@ -17,10 +17,10 @@ const lesson = {
       ],
     },
     {
-      graph: {
-        nodes: { A: [0, 1], B: [1, 1], C: [2, 0], E: [2, 1] },
-        edges: [["A", "B"], ["B", "C"], ["B", "E"]],
-        directed: true,
+      commits: {
+        lanes: ["main", "feature/search"],
+        nodes: { A: [0, 0], B: [1, 0], E: [2, 0], C: [2, 1] },
+        edges: [["A", "B"], ["B", "E"], ["B", "C"]],
         mark: ["C", "E"],
       },
       caption: "After splitting at B, both C (your branch) and E (main) changed line 10 of the same file. Git cannot pick a winner, so that is a conflict.",

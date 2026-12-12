@@ -10,6 +10,7 @@ const lesson = {
 
     {
       flow: ["Working directory", "Staging area", "Local repository", "Remote repository"],
+      via: ["git add", "git commit", "git push"],
       caption: "Changes travel left to right. `git add`, `git commit` and `git push` are the three moves.",
     },
 

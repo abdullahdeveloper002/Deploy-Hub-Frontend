@@ -8,7 +8,15 @@ const lesson = {
     { definition: "Git is a version control system. It records the changes you make to your files over time, so you can look back at any earlier version." },
     "Think of Git as a timeline for your project. Each saved point on that timeline is called a commit. You can read the timeline, compare two points on it, and go back when something breaks.",
 
-    { cells: ["A", "B", "C"], under: ["commit 1", "commit 2", "commit 3"], mark: [2], caption: "Each box is one commit. New commits are added to the right, so the newest one is on the end." },
+    {
+      commits: {
+        lanes: [""],
+        nodes: { A: [0, 0], B: [1, 0], C: [2, 0] },
+        edges: [["A", "B"], ["B", "C"]],
+        mark: ["C"],
+        labels: { A: "commit 1", B: "commit 2", C: "commit 3" },
+      },
+      caption: "Each circle is one commit. New commits are added to the right, so the newest one is on the end." },
 
     "Git is often used together with GitHub, a website where you keep a copy of your project online, share it and work on it with other people. You will meet GitHub in its own lesson.",
 
@@ -26,6 +34,7 @@ const lesson = {
     "Almost everything you do with Git is this loop. You will learn each step properly in the next lessons.",
     {
       flow: ["Edit your files", "Stage the changes", "Commit them", "Push to GitHub"],
+      via: ["git add", "git commit", "git push"],
       caption: "The everyday workflow. Staging and committing are explained in How Git works.",
     },
 

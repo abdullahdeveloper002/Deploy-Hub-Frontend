@@ -28,11 +28,12 @@ git merge feature/search`,
     { heading: "Fast-forward merge" },
     "This happens when `main` has no new commits since the branch was created. Nothing needs to be combined, so Git just moves the `main` label forward to the end of the feature branch. No merge commit is made.",
     {
-      graph: {
+      commits: {
+        lanes: [""],
         nodes: { A: [0, 0], B: [1, 0], C: [2, 0], D: [3, 0] },
         edges: [["A", "B"], ["B", "C"], ["C", "D"]],
-        directed: true,
         mark: ["D"],
+        labels: { D: "main" },
       },
       caption: "After the merge, `main` points at D. The history stays a straight line.",
     },
@@ -47,11 +48,12 @@ git merge feature/search`,
     { heading: "Merge commit" },
     "This happens when both branches have new commits. Here the feature branch has C and D, and `main` gained E. Git combines the two and records the result as a new commit with two parents.",
     {
-      graph: {
-        nodes: { A: [0, 1], B: [1, 1], C: [2, 0], D: [3, 0], E: [2, 1], M: [4, 1] },
-        edges: [["A", "B"], ["B", "C"], ["C", "D"], ["B", "E"], ["D", "M"], ["E", "M"]],
-        directed: true,
+      commits: {
+        lanes: ["main", "feature/search"],
+        nodes: { A: [0, 0], B: [1, 0], E: [2, 0], M: [4, 0], C: [2, 1], D: [3, 1] },
+        edges: [["A", "B"], ["B", "E"], ["E", "M"], ["B", "C"], ["C", "D"], ["D", "M"]],
         mark: ["M"],
+        labels: { M: "HEAD" },
       },
       caption: "M is the merge commit. It has two parents, D and E, so the history keeps the fork visible.",
     },

@@ -7,7 +7,7 @@ import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
-import { DIAGRAM_KINDS, layoutGraph, layoutTree } from "@/modules/learn/lib/diagram";
+import { DIAGRAM_KINDS, layoutCommits, layoutGraph, layoutTree } from "@/modules/learn/lib/diagram";
 
 const KINDS = ["heading", "definition", "syntax", "code", "list", "note", "table", ...DIAGRAM_KINDS];
 
@@ -56,6 +56,17 @@ test("every picture has the numbers it needs to be drawn", () => {
       if (block.graph) {
         const { edges, width, height } = layoutGraph(block.graph);
         [width, height, ...edges.flatMap((e) => [e.x1, e.y1, e.x2, e.y2])].forEach((v) => finite(v, at));
+      }
+      if (block.commits) {
+        const { lanes, nodes, edges, mark = [], ghost = [], labels = {} } = block.commits;
+        const layout = layoutCommits(block.commits);
+        [layout.width, layout.height, ...layout.nodes.flatMap((n) => [n.x, n.y])].forEach((v) => finite(v, at));
+        for (const [from, to] of edges) {
+          assert.ok(nodes[from] && nodes[to], `${at}: edge ${from}-${to} has no commit`);
+          assert.ok(nodes[to][0] > nodes[from][0], `${at}: edge ${from}-${to} must go to the right`);
+        }
+        for (const key of [...mark, ...ghost, ...Object.keys(labels)]) assert.ok(nodes[key], `${at}: ${key} is not a commit`);
+        for (const [, lane] of Object.values(nodes)) assert.ok(Number.isInteger(lane) && lane >= 0 && lane < lanes.length, `${at}: bad lane`);
       }
       if (block.chart) {
         const { x, series } = block.chart;

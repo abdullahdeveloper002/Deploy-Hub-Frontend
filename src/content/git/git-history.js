@@ -46,11 +46,12 @@ git log --oneline -- README.md`,
     { heading: "Reading the commit graph" },
     "When a project has branches, the history is not a straight line. `git log --oneline --graph --all --decorate` draws it as a graph. Read it from left to right. Branches split, work happens in parallel, then a merge commit joins them. A tag is a label pinned to one commit.",
     {
-      graph: {
-        nodes: { A: [0, 1], B: [1, 1], C: [2, 0], D: [3, 0], E: [2, 1], M: [4, 1] },
-        edges: [["A", "B"], ["B", "C"], ["C", "D"], ["B", "E"], ["D", "M"], ["E", "M"]],
-        directed: true,
+      commits: {
+        lanes: ["main", "branch"],
+        nodes: { A: [0, 0], B: [1, 0], E: [2, 0], M: [4, 0], C: [2, 1], D: [3, 1] },
+        edges: [["A", "B"], ["B", "E"], ["E", "M"], ["B", "C"], ["C", "D"], ["D", "M"]],
         mark: ["M"],
+        labels: { B: "v1.0.0" },
       },
       caption: "C and D were made on a branch while E was made on main. M is the merge commit that joins them.",
     },

@@ -17,11 +17,12 @@ const lesson = {
       ],
     },
     {
-      graph: {
+      commits: {
+        lanes: [""],
         nodes: { A: [0, 0], B: [1, 0], C: [2, 0], D: [3, 0], E: [4, 0], F: [5, 0] },
         edges: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "E"], ["E", "F"]],
-        directed: true,
         mark: ["C"],
+        labels: { C: "v1.0.0", F: "main" },
       },
       caption: "The tag `v1.0.0` was made on C. After two more commits, `main` is at F, but the tag still points at C.",
     },

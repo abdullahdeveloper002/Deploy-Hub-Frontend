@@ -9,11 +9,12 @@ const lesson = {
     "A branch is cheap in Git. It is just a movable label on a commit. That is why professional teams make a new branch for almost every piece of work.",
 
     {
-      graph: {
+      commits: {
+        lanes: ["main", "feature/search"],
         nodes: { A: [0, 0], B: [1, 0], C: [2, 0], D: [2, 1], E: [3, 1] },
         edges: [["A", "B"], ["B", "C"], ["B", "D"], ["D", "E"]],
-        directed: true,
         mark: ["E"],
+        labels: { E: "HEAD" },
       },
       caption: "`main` holds A, B and C. A branch `feature/search` split off at B and holds D and E. Each letter is a commit, and time flows left to right.",
     },

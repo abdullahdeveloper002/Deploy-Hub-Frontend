@@ -9,19 +9,19 @@ const lesson = {
     "Your feature branch split from `main` at B. You made C and D. Meanwhile `main` moved on to E. A merge would join the two with a new commit. A rebase takes your commits and replays them on top of E, as if you had started your work from there.",
 
     {
-      graph: {
-        nodes: { A: [0, 1], B: [1, 1], E: [2, 1], C: [2, 0], D: [3, 0] },
+      commits: {
+        lanes: ["main", "feature/search"],
+        nodes: { A: [0, 0], B: [1, 0], E: [2, 0], C: [2, 1], D: [3, 1] },
         edges: [["A", "B"], ["B", "E"], ["B", "C"], ["C", "D"]],
-        directed: true,
         mark: ["D"],
       },
       caption: "Before: your branch has C and D. `main` moved to E.",
     },
     {
-      graph: {
-        nodes: { A: [0, 0], B: [1, 0], E: [2, 0], "C'": [3, 0], "D'": [4, 0] },
+      commits: {
+        lanes: ["main", "feature/search"],
+        nodes: { A: [0, 0], B: [1, 0], E: [2, 0], "C'": [3, 1], "D'": [4, 1] },
         edges: [["A", "B"], ["B", "E"], ["E", "C'"], ["C'", "D'"]],
-        directed: true,
         mark: ["C'", "D'"],
       },
       caption: "After `git rebase main`: C' and D' hold the same changes as C and D, now on top of E. The history is one line.",
@@ -52,7 +52,15 @@ git rebase main`,
         ["Safe on shared branches", "Yes", "No"],
       ],
     },
-    { cells: ["A", "B", "E", "C'", "D'"], mark: [3, 4], under: ["", "", "main", "", "feature"], caption: "Rebase gives a straight line. Merge would add a commit M to join the two." },
+    {
+      commits: {
+        lanes: [""],
+        nodes: { A: [0, 0], B: [1, 0], E: [2, 0], "C'": [3, 0], "D'": [4, 0] },
+        edges: [["A", "B"], ["B", "E"], ["E", "C'"], ["C'", "D'"]],
+        mark: ["C'", "D'"],
+        labels: { E: "main", "D'": "feature" },
+      },
+      caption: "Rebase gives a straight line. Merge would add a commit M to join the two." },
 
     { heading: "When to use rebase" },
     {

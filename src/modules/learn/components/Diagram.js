@@ -2,26 +2,34 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { useId } from "react";
 import LineChart from "@/modules/learn/components/LineChart";
 import Rich from "@/modules/learn/components/Rich";
-import { layoutGraph, layoutTree } from "@/modules/learn/lib/diagram";
+import { LANE_COLOURS, layoutCommits, layoutGraph, layoutTree } from "@/modules/learn/lib/diagram";
 
 // The pictures inside a lesson (the block kinds are described in content/index.js).
 
 const MARKED = "border-brand bg-brand-soft text-brand-fg";
 const PLAIN = "border-border-strong bg-surface text-foreground";
 
-// Boxes joined by arrows: left to right, or top to bottom on a phone.
-function Flow({ steps }) {
+// Boxes joined by arrows: left to right, or top to bottom on a phone. `via` names
+// what moves you along each arrow (a command), and `mark` highlights boxes.
+function Flow({ steps, via = [], mark = [] }) {
   return (
     <ol className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:flex-wrap">
       {steps.map((step, i) => (
         <li key={i} className="flex flex-col items-center gap-2 sm:flex-row">
           {i > 0 && (
-            <>
+            <span className="flex items-center gap-2 sm:flex-col sm:gap-1">
               <ArrowDown aria-hidden className="size-4 text-fg-subtle sm:hidden" />
               <ArrowRight aria-hidden className="hidden size-4 text-fg-subtle sm:block" />
-            </>
+              {via[i - 1] && (
+                <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-fg-muted sm:order-first">
+                  {via[i - 1]}
+                </code>
+              )}
+            </span>
           )}
-          <span className={`rounded-lg border px-3 py-1.5 text-center text-sm leading-6 ${PLAIN}`}>{step}</span>
+          <span className={`rounded-lg border px-3 py-1.5 text-center text-sm leading-6 ${mark.includes(i) ? MARKED : PLAIN}`}>
+            {step}
+          </span>
         </li>
       ))}
     </ol>
@@ -167,13 +175,81 @@ function Graph({ graph, caption }) {
   );
 }
 
+// The history of a Git project: a lane for each branch, a dot for each commit, curved
+// lines where a branch splits off or joins back, and names (HEAD, a tag) above commits.
+function CommitGraph({ commits, caption }) {
+  const { width, height, nodes, edges, labels, bands } = layoutCommits(commits);
+  const colour = (lane) => LANE_COLOURS[lane % LANE_COLOURS.length];
+  return (
+    <Drawing width={width} height={height} label={spoken(caption) ?? "Commit history"}>
+      {bands.length > 1 &&
+        bands.map((band) => (
+          <rect key={band.lane} x={0} y={band.top} width={width} height={band.height} rx={10} className="fill-muted/50" />
+        ))}
+      {bands.map(
+        (band) =>
+          band.name && (
+            <g key={band.lane}>
+              <circle cx={14} cy={band.y} r={4} style={{ fill: colour(band.lane) }} />
+              <text x={26} y={band.y} dy="0.35em" fontSize={12} className="fill-fg-muted">
+                {band.name}
+              </text>
+            </g>
+          ),
+      )}
+      {edges.map((edge, i) => (
+        <path
+          key={i}
+          d={edge.d}
+          fill="none"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeDasharray={edge.ghost ? "4 5" : undefined}
+          opacity={edge.ghost ? 0.55 : 1}
+          style={{ stroke: colour(edge.lane) }}
+        />
+      ))}
+      {labels.map((label, i) => (
+        <line key={i} x1={label.x} x2={label.x} y1={label.y + 20} y2={label.y + 25} strokeWidth={1.5} style={{ stroke: colour(label.lane) }} />
+      ))}
+      {nodes.map((node) => (
+        <g key={node.key} opacity={node.ghost ? 0.6 : 1}>
+          <circle cx={node.x} cy={node.y} r={15} strokeWidth={2} strokeDasharray={node.ghost ? "3 3" : undefined} className="fill-surface" style={{ stroke: colour(node.lane) }} />
+          {node.marked && <circle cx={node.x} cy={node.y} r={15} fillOpacity={0.22} style={{ fill: colour(node.lane) }} />}
+          <text x={node.x} y={node.y} dy="0.35em" textAnchor="middle" fontSize={13} className={node.ghost ? "fill-fg-subtle" : "fill-foreground"}>
+            {node.label}
+          </text>
+        </g>
+      ))}
+      {labels.map((label, i) => (
+        <g key={i}>
+          <rect
+            x={label.x - label.w / 2}
+            y={label.y}
+            width={label.w}
+            height={20}
+            rx={10}
+            strokeWidth={1.5}
+            className={label.head ? "fill-brand" : "fill-surface"}
+            style={{ stroke: label.head ? "var(--brand)" : colour(label.lane) }}
+          />
+          <text x={label.x} y={label.y + 10} dy="0.35em" textAnchor="middle" fontSize={11} fontWeight={600} className={label.head ? "fill-brand-contrast" : "fill-foreground"}>
+            {label.text}
+          </text>
+        </g>
+      ))}
+    </Drawing>
+  );
+}
+
 function Picture({ block }) {
-  if (block.flow) return <Flow steps={block.flow} />;
+  if (block.flow) return <Flow steps={block.flow} via={block.via} mark={block.mark} />;
   if (block.cells) return <Cells {...block} />;
   if (block.layers) return <Layers layers={block.layers} />;
   if (block.bars) return <Bars {...block} />;
   if (block.tree) return <Tree {...block} />;
   if (block.graph) return <Graph {...block} />;
+  if (block.commits) return <CommitGraph {...block} />;
   return <LineChart {...block.chart} />;
 }
 
