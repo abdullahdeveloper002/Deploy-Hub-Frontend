@@ -59,3 +59,16 @@ test("only the hash of the password is stored", async () => {
   assert.ok(!row.password_hash.includes("password123"));
   assert.match(row.password_hash, /^[0-9a-f]{32}:[0-9a-f]{128}$/);
 });
+
+test("deleting an account needs the password and removes everything of it", async () => {
+  const { user, token } = await auth.logIn({ email: "ada@example.com", password: "password123" });
+  auth.saveProgress(user.id, { done: {}, days: [], last: null });
+
+  assert.equal((await auth.deleteAccount(user.id, "wrong-password")).error, "wrong");
+  assert.equal(auth.userFor(request(token))?.id, user.id); // still there
+
+  assert.deepEqual(await auth.deleteAccount(user.id, "password123"), { ok: true });
+  assert.equal(auth.userFor(request(token)), null);
+  assert.equal(auth.readProgress(user.id).data, null);
+  assert.equal((await auth.logIn({ email: "ada@example.com", password: "password123" })).error, "wrong");
+});

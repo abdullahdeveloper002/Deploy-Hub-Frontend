@@ -61,3 +61,14 @@ export async function logOut() {
   forgetAccount();
   set({ status: "out", user: null });
 }
+
+// Delete the account (the password is asked again). On success this device is
+// logged out; the progress kept in this browser stays.
+export async function deleteAccount(password) {
+  const result = await send("/api/auth/delete", { password });
+  if (!result.error) {
+    forgetAccount();
+    set({ status: "out", user: null });
+  }
+  return result;
+}

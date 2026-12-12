@@ -68,6 +68,15 @@ export async function logIn({ email, password }) {
   return { user: publicUser(row), token: startSession(row.id) };
 }
 
+// Remove the account for good: the user, its sessions and its saved progress
+// (the tables are linked with ON DELETE CASCADE). The password is asked again.
+export async function deleteAccount(userId, password) {
+  const row = getDb().prepare("SELECT * FROM users WHERE id = ?").get(userId);
+  if (!row || !(await checkPassword(password, row.password_hash))) return { error: "wrong" };
+  getDb().prepare("DELETE FROM users WHERE id = ?").run(userId);
+  return { ok: true };
+}
+
 export function logOut(token) {
   if (token) getDb().prepare("DELETE FROM sessions WHERE token_hash = ?").run(sha(token));
 }

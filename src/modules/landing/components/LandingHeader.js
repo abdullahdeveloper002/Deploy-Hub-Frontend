@@ -43,9 +43,12 @@ export default async function LandingHeader() {
           <LanguageMenu />
           <ThemeToggle />
           <AccountButton />
-          <ButtonLink href="/dashboard" variant="primary" size="sm">
-            {common("startLearning")}
-          </ButtonLink>
+          {/* Not on phones: the bar is too narrow, and the page has its own button. */}
+          <div className="hidden sm:block">
+            <ButtonLink href="/dashboard" variant="primary" size="sm">
+              {common("startLearning")}
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </header>

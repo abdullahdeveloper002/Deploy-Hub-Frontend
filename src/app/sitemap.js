@@ -12,6 +12,7 @@ export default function sitemap() {
     page("/", 1),
     page("/dashboard", 0.8),
     page("/dashboard/playground", 0.6),
+    page("/privacy", 0.3),
     ...COURSES.flatMap((course) => course.lessons.map((lesson) => page(lessonHref(course.id, lesson.id), 0.7))),
   ];
 }

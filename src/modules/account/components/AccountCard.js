@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import SettingsSection from "@/modules/account/components/SettingsSection";
 import { logOut, useAccount } from "@/modules/account/lib/account";
@@ -45,6 +46,9 @@ export default function AccountCard() {
               {user.email}
             </p>
           </div>
+          <Link href="/delete-account" className="ms-auto shrink-0 text-sm text-fg-subtle hover:text-danger">
+            {t("deleteLink")}
+          </Link>
         </div>
       )}
     </SettingsSection>

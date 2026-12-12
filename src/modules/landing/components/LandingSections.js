@@ -184,6 +184,7 @@ export async function LandingFooter() {
   const links = [
     ...SECTIONS.map((section) => ({ href: `#${section.id}`, label: t(section.key) })),
     { href: "/dashboard", label: t("dashboard") },
+    { href: "/privacy", label: t("privacy") },
   ];
 
   return (

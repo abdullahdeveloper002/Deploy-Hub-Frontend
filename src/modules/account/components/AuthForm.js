@@ -81,6 +81,13 @@ export default function AuthForm({ mode }) {
           {t(signup ? "login" : "signup")}
         </Link>
       </p>
+      {signup && (
+        <p className="mt-2 text-center text-xs text-fg-subtle">
+          <Link href="/privacy" className="hover:text-foreground">
+            {t("privacy")}
+          </Link>
+        </p>
+      )}
     </div>
   );
 }
