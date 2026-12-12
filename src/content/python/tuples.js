@@ -45,6 +45,13 @@ name, age, city = student
 print(f"{name} ({age}) lives in {city}.")`,
       output: "Muhammad Abdullah (17) lives in Karachi.",
     },
+    {
+      cells: ["Muhammad Abdullah", "17", "Karachi"],
+      under: ["name", "age", "city"],
+      labels: { 0: "[0]", 1: "[1]", 2: "[2]" },
+      mark: [0, 1, 2],
+      caption: "Unpacking gives each item of the tuple its own name, in order.",
+    },
     "A function can return two results at once. Here they arrive as a tuple.",
     {
       code: `def smallest_and_biggest(numbers):

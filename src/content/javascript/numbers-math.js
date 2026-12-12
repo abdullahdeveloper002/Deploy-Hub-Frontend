@@ -9,6 +9,14 @@ const lesson = {
     "JavaScript has one `number` type for both whole numbers and decimals. A separate type, `bigint`, exists for very large whole numbers.",
     "The `Math` object has useful helpers for rounding, finding the largest value and making random numbers.",
 
+    {
+      cells: [3, 4, 5, 6],
+      mark: [1, 2],
+      labels: { 1: "floor", 2: "round, ceil" },
+      under: ["", "", "", ""],
+      caption: "`4.6` sits between 4 and 5. `Math.floor` goes down to 4. `Math.round` and `Math.ceil` go to 5.",
+    },
+
     { heading: "Syntax" },
     { syntax: "Math.method(value)\nNumber(text)\nnumber.toFixed(digits)" },
     {

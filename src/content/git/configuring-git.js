@@ -34,6 +34,10 @@ const lesson = {
         ["Local", "No flag, inside a repository", "That one project only"],
       ],
     },
+    {
+      layers: ["Global setting: every project on this computer", "Local setting: one project only, and it wins"],
+      caption: "Git reads the most specific setting first, so a local value overrides the global one.",
+    },
     "A local setting is useful when one project needs a different identity, for example a work email for a client repository.",
     { code: "cd my-project\ngit config user.email \"work@company.com\"" },
 

@@ -7,6 +7,11 @@ const lesson = {
   body: [
     { definition: "Styling links means changing how `a` elements look, both normally and in states such as hover, focus and visited." },
     "A new link is blue and underlined, and a visited one is purple. You can change all of this, but people must still see at a glance what is a link. They must also see which link they are on when they use the keyboard.",
+    {
+      flow: [[":link", "not visited"], [":visited", "visited before"], [":hover", "mouse over it"], [":focus-visible", "Tab key on it"], [":active", "being pressed"]],
+      via: ["then", "then", "then", "then"],
+      caption: "Write the link states in this order. If two rules are equally strong, the later one wins.",
+    },
 
     { heading: "Syntax" },
     { syntax: "a:state {\n  color: color;\n  text-decoration: line style color thickness;\n  text-underline-offset: length;\n}" },

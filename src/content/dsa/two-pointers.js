@@ -9,6 +9,9 @@ const lesson = {
     "Many array problems can be solved with two positions that move towards each other, in one pass instead of nested loops.",
     "A pointer here is just a number: the index of an item. The two can start at opposite ends and move inwards, or start together and move forwards at different speeds.",
 
+    { cells: [1, 3, 4, 6, 8, 11], mark: [0, 5], labels: { 0: "left", 5: "right" }, caption: "Looking for a pair that adds up to 10. At the start, 1 + 11 = 12 is too big, so `right` moves back." },
+    { cells: [1, 3, 4, 6, 8, 11], mark: [2, 3], labels: { 2: "left", 3: "right" }, caption: "After a few moves the pointers sit on 4 and 6. 4 + 6 = 10, so the pair is found." },
+
     { heading: "How it works" },
     "To find two numbers in a sorted array that add up to a target:",
     {

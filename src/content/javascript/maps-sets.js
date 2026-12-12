@@ -9,6 +9,14 @@ const lesson = {
     "A `Set` keeps unique values. A `Map` keeps pairs of key and value, and the key can be any type.",
     "Both remember the order in which items were added.",
 
+    {
+      compare: [
+        { title: "Set: unique values", lines: ["`new Set([1, 2, 2, 3])`", "keeps `1, 2, 3`", "each value appears once"] },
+        { title: "Map: key and value", lines: ["`new Map([[\"a\", 1]])`", "`get(\"a\")` gives `1`", "a key can be any type"] },
+      ],
+      caption: "A `Set` is a collection of values. A `Map` is a collection of pairs.",
+    },
+
     { heading: "Syntax" },
     { syntax: "const set = new Set(array);\nset.add(value);\n\nconst map = new Map([[key, value]]);\nmap.set(key, value);\nmap.get(key);" },
     {

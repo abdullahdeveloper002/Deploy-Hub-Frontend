@@ -9,6 +9,40 @@ const lesson = {
     "The browser can check a form before it is sent, without any JavaScript. You add attributes to the fields.",
     "If a field fails the check, the browser stops the form and shows a message next to the field.",
 
+    {
+      sequence: {
+        actors: [
+          "Visitor",
+          "Browser",
+          "Server"
+        ],
+        steps: [
+          [
+            "Visitor",
+            "Browser",
+            "Click Send"
+          ],
+          [
+            "Browser",
+            "Browser",
+            "Check required, type, pattern"
+          ],
+          [
+            "Browser",
+            "Visitor",
+            "Show a message on a failure",
+            "reply"
+          ],
+          [
+            "Browser",
+            "Server",
+            "Send the form when all pass"
+          ]
+        ]
+      },
+      caption: "The browser checks first. The form goes to the server only if every field passes."
+    },
+
     { heading: "Syntax" },
     { syntax: "<input type=\"text\" required minlength=\"2\" maxlength=\"20\" pattern=\"shape\" title=\"hint\">" },
     {

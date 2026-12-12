@@ -9,6 +9,30 @@ const lesson = {
     "Phones are narrow. Without a viewport tag, a phone lays the page out as if the screen were wide and then shrinks it, so the text looks tiny.",
     "A page that works well on every screen size is called responsive. The viewport tag is the first step.",
 
+    {
+      compare: [
+        {
+          title: "Without the viewport tag",
+          tone: "bad",
+          lines: [
+            "The phone lays the page out as if the screen were wide",
+            "Then it shrinks the page to fit",
+            "The text looks tiny"
+          ]
+        },
+        {
+          title: "With the viewport tag",
+          tone: "good",
+          lines: [
+            "The page width is the phone width",
+            "Text keeps a readable size",
+            "Your media queries work as planned"
+          ]
+        }
+      ],
+      caption: "One `<meta>` tag makes the difference on a phone."
+    },
+
     { heading: "Syntax" },
     { syntax: "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" },
     {

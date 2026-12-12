@@ -7,6 +7,18 @@ const lesson = {
   body: [
     { definition: "A tooltip is a small box of text that appears next to an element when the user points at it or moves keyboard focus to it." },
     "To build one, put the trigger and the tooltip text in a wrapper with `position: relative`. Hide the text, place it with `position: absolute`, and show it on hover and focus. A tooltip is for a short extra hint, never for something the user must read.",
+    {
+      tree: ["span.wrapper", ["button"], ["span.tooltip"]],
+      mark: ["span.tooltip"],
+      caption: "The wrapper is `position: relative`. The tooltip is `position: absolute` and `bottom: 100%`, so it floats above the button.",
+    },
+    {
+      compare: [
+        { title: ":hover only", tone: "bad", lines: ["Mouse users see the tip.", "Keyboard users never see it."] },
+        { title: ":hover and :focus-within", tone: "good", lines: ["Mouse users see the tip.", "Keyboard users see it too."] },
+      ],
+      caption: "Show the tooltip for both pointing and keyboard focus.",
+    },
 
     { heading: "Syntax" },
     { syntax: ".wrapper {\n  position: relative;\n}\n.tooltip {\n  position: absolute;\n  bottom: 100%;\n  visibility: hidden;\n}\n.wrapper:hover .tooltip,\n.wrapper:focus-within .tooltip {\n  visibility: visible;\n}" },

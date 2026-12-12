@@ -10,6 +10,9 @@ const lesson = {
     "On average it takes `O(n log n)`. A bad pivot every time makes it `O(n²)`.",
     "The version in the editor builds new arrays, which is easy to read. Most real quick sorts rearrange the items inside the same array, which is called sorting in place.",
 
+    { cells: [3, 1, 5, 8, 9], mark: [2], labels: { 2: "pivot" }, braces: [[0, 1, "smaller than 5"], [3, 4, "larger than 5"]], caption: "One partition step on `[8, 3, 5, 9, 1]` with the pivot 5. The pivot is now in its final place." },
+    { tree: ["pivot 5", ["pivot 3", "1", null], ["pivot 8", null, "9"]], mark: ["pivot 5"], caption: "Each side picks its own pivot and is split again. A list with one item is already sorted." },
+
     { heading: "How it works" },
     {
       list: [

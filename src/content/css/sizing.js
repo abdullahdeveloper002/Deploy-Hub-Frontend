@@ -7,6 +7,13 @@ const lesson = {
   body: [
     { definition: "Sizing sets how wide and tall a box is, and overflow decides what happens to content that does not fit." },
     "`width` and `height` set a box's size. `max-width` and `min-height` set limits that adapt better.",
+    {
+      compare: [
+        { title: "width: 600px", tone: "bad", lines: ["Always exactly 600px wide.", "On a 400px phone it sticks out.", "The page scrolls sideways."] },
+        { title: "max-width: 600px", tone: "good", lines: ["Up to 600px wide on a big screen.", "On a 400px phone it shrinks to fit.", "No sideways scrolling."] },
+      ],
+      caption: "A limit adapts to the screen. A fixed size does not.",
+    },
     "When content does not fit, `overflow` decides what happens: `visible`, `hidden` or `auto` (adds a scrollbar).",
 
     { heading: "Syntax" },

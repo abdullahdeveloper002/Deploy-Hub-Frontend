@@ -8,6 +8,24 @@ const lesson = {
     { definition: "Conditional rendering means showing different things on the screen depending on a condition." },
     "React has no special syntax for this. You use normal JavaScript: `if`, the `? :` operator and the `&&` operator.",
 
+    {
+      compare: [
+        {
+          title: "if",
+          lines: ["Picks one of two returns.", "Used before the JSX.", "Good when the whole screen changes."]
+        },
+        {
+          title: "? :",
+          lines: ["Picks one of two values.", "Used inside the JSX.", "Good for a small A or B choice."]
+        },
+        {
+          title: "&&",
+          lines: ["Shows a part or nothing.", "Used inside the JSX.", "Good for an optional piece."]
+        }
+      ],
+      caption: "Three ways to decide what to show. All are plain JavaScript."
+    },
+
     { heading: "Syntax" },
     { syntax: "if (condition) {\n  return <A />;\n}\nreturn <B />;\n\n{condition ? <A /> : <B />}\n\n{condition && <A />}" },
     {

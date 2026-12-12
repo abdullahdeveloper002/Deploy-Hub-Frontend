@@ -7,6 +7,10 @@ const lesson = {
   body: [
     { definition: "Styling buttons and forms means changing the browser's default look of controls such as buttons, text fields and checkboxes." },
     "Browsers give buttons and fields their own look. You can replace it with a few properties.",
+    {
+      layers: ["border and border-radius: the outer shape", "padding: room around the label", "the label text (font: inherit)"],
+      caption: "A button is a box. `padding` makes it roomy, `border-radius` rounds it, and `font: inherit` makes the label match the page.",
+    },
 
     { heading: "Syntax" },
     { syntax: "button { property: value; }\n\ninput[type=\"email\"] { property: value; }\n\nbutton:hover { property: value; }\n\ninput:focus-visible { property: value; }" },

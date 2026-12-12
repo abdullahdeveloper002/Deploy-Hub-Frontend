@@ -9,6 +9,9 @@ const lesson = {
     "A prefix sum list stores the total up to each position. After building it once, the sum of any range is a single subtraction.",
     "For the list `[4, 2, 7]` the prefix list is `[0, 4, 6, 13]`. The extra 0 at the start means no items yet.",
 
+    { cells: [3, 1, 4, 1, 5], mark: [1, 2, 3], braces: [[1, 3, "sum of index 1 to 3 = 6"]], caption: "The sum of a range of `[3, 1, 4, 1, 5]`. Adding 1 + 4 + 1 by hand would repeat work for every question." },
+    { cells: [0, 3, 4, 8, 9, 14], mark: [1, 4], labels: { 1: "prefix[from]", 4: "prefix[to + 1]" }, caption: "The prefix list of the same numbers. The range sum is `prefix[4] - prefix[1]` = 9 - 3 = 6, in one subtraction." },
+
     { heading: "How it works" },
     {
       list: [

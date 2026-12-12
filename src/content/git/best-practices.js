@@ -21,6 +21,14 @@ const lesson = {
 git commit -m "fix null check in user parser"
 git commit -m "add dark mode toggle to settings"` },
 
+    {
+      compare: [
+        { title: "One big commit", tone: "bad", lines: ["Login form, header spacing and footer link together", "`git commit -am \"update files\"`", "Hard to review, and hard to undo one part"] },
+        { title: "Small commits", tone: "good", lines: ["`add login form`", "`fix header spacing`", "`update footer link`", "Each one can be reviewed or reverted alone"] },
+      ],
+      caption: "One idea per commit keeps the history readable and safe to roll back.",
+    },
+
     { heading: "One feature per branch" },
     "Keep each feature in its own branch, so unrelated work never mixes.",
     { code: `git switch -c feature/dark-mode

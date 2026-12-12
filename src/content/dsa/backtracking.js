@@ -10,6 +10,9 @@ const lesson = {
     "It is used for puzzles, permutations and combinations.",
     "You can picture the choices as a tree. Backtracking is a depth-first search of that tree.",
 
+    { tree: ["[ ]", ["[1]", ["[1, 2]", "[1, 2, 3]"], "[1, 3]"], ["[2]", "[2, 3]"], "[3]"], mark: ["[1, 2, 3]"], caption: "Every subset of `[1, 2, 3]`. Each step down adds one item. At a dead end the search goes back up and tries the next choice." },
+    { flow: [["Choose", "add an item"], ["Explore", "call the function again"], ["Un-choose", "remove the item"]], mark: [2], caption: "The three moves for every choice. Un-choosing puts the answer back as it was." },
+
     { heading: "How it works" },
     {
       list: [

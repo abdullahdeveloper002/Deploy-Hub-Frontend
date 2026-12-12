@@ -48,6 +48,15 @@ print(sorted(words, key=str.lower))
 print(sorted(words, key=len))`,
       output: "['Cherry', 'banana', 'fig']\n['banana', 'Cherry', 'fig']\n['fig', 'banana', 'Cherry']",
     },
+    {
+      flow: [
+        ["['banana', 'Cherry', 'fig']", "the items"],
+        ["[6, 6, 3]", "the key of each item"],
+        ["['fig', 'banana', 'Cherry']", "items ordered by their keys"],
+      ],
+      via: ["key=len", "sort"],
+      caption: "`sorted` calls the `key` function once for each item, then orders the items by those results. Equal keys keep their order.",
+    },
     "Use a lambda to sort dictionaries or tuples by one part.",
     {
       code: `books = [("Dune", 12), ("Emma", 7), ("Ulysses", 15)]

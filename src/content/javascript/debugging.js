@@ -9,6 +9,12 @@ const lesson = {
     "Some bugs stop the program with an error message. Others are quieter: the program runs, but the result is wrong. In both cases, do not guess and change many things. Look at what the program really does.",
     "A good order is: make the bug happen again, read any error, find the first value that is wrong, fix one thing, and test again.",
 
+    {
+      flow: [["Reproduce", "make it happen again"], ["Read", "the error message"], ["Find", "the first wrong value"], ["Fix", "one change only"], ["Test", "run it again"]],
+      mark: [2],
+      caption: "Work through the steps in order. Finding the first wrong value is where most time is saved.",
+    },
+
     { heading: "Syntax" },
     { syntax: "console.log(\"label:\", value);\nconsole.table(rows);\nconsole.error(\"message\");\n\ndebugger;" },
     {

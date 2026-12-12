@@ -57,6 +57,13 @@ print(found.group(1))
 print(found.group(2))`,
       output: "abdullah\nexample",
     },
+    {
+      cells: ["abdullah", "@", "example", ".com"],
+      under: ["(\\w+)", "@", "(\\w+)", "\\.com"],
+      labels: { 0: "group 1", 2: "group 2" },
+      mark: [0, 2],
+      caption: "The pattern `(\\w+)@(\\w+)\\.com` matches the address and keeps two parts: `group(1)` is `abdullah` and `group(2)` is `example`.",
+    },
     "`fullmatch` checks the whole string. `sub` replaces matches.",
     {
       code: `import re

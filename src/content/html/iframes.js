@@ -9,6 +9,15 @@ const lesson = {
     "An `<iframe>` shows another page inside your page, such as a map or a video player. The inner page keeps its own HTML and styles.",
     "Give every iframe a `title`, so screen reader users know what it holds. `srcdoc` lets you write the inner page directly.",
 
+    {
+      layers: [
+        "Your page",
+        "`<iframe>` box",
+        "Another page with its own HTML and CSS"
+      ],
+      caption: "The frame is a window in your page. The inner page keeps its own styles and does not mix with yours."
+    },
+
     { heading: "Syntax" },
     { syntax: "<iframe src=\"address\" title=\"description\" width=\"600\" height=\"400\"></iframe>" },
     {

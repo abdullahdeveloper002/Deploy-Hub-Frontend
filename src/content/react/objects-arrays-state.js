@@ -8,6 +8,22 @@ const lesson = {
     { definition: "To update an object or array in state, you make a new copy with your change and pass the copy to the setter. You do not edit the old one." },
     "React checks whether you gave it a different object. If you change the old object and pass it back, React sees the same object and may not render again. Treat state as read only.",
 
+    {
+      compare: [
+        {
+          title: "Change the old object",
+          tone: "bad",
+          lines: ["`user.name = \"Sam\"`", "`setUser(user)`", "It is the same object, so React may not render."]
+        },
+        {
+          title: "Make a copy",
+          tone: "good",
+          lines: ["`setUser({ ...user, name: \"Sam\" })`", "A new object goes to the setter.", "React sees a change and renders."]
+        }
+      ],
+      caption: "Treat state as read only. Pass a new copy to the setter."
+    },
+
     { heading: "Syntax" },
     { syntax: "setUser({ ...user, name: \"New name\" });\n\nsetItems([...items, newItem]);\nsetItems(items.filter((item) => item.id !== id));\nsetItems(items.map((item) => (item.id === id ? { ...item, done: true } : item)));" },
     {

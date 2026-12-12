@@ -8,6 +8,19 @@ const lesson = {
     { definition: "An event is something that happens on the page, such as a click or a key press. An event handler is a function that React runs when the event happens." },
     "You give an element a prop such as `onClick` and pass it a function. You pass the function itself. You do not call it. React calls it later, when the event happens.",
 
+    {
+      sequence: {
+        actors: ["User", "React", "Your function"],
+        steps: [
+          ["User", "React", "clicks the button"],
+          ["React", "Your function", "calls onClick(event)"],
+          ["Your function", "Your function", "setCount(count + 1)"],
+          ["React", "React", "renders again"]
+        ]
+      },
+      caption: "You hand React the function. React calls it when the click happens."
+    },
+
     { heading: "Syntax" },
     { syntax: "function handleClick(event) {\n  // do something\n}\n\n<button onClick={handleClick}>Press</button>" },
     {

@@ -10,6 +10,9 @@ const lesson = {
     "Use it when the same smaller problem comes up again and again, and the big answer can be built from the small answers.",
     "There are two styles. Memoization starts from the big problem, uses recursion and remembers results. Tabulation starts from the smallest problem and fills a table upwards.",
 
+    { tree: ["fib(4)", ["fib(3)", ["fib(2)", "fib(1)", "fib(0)"], "fib(1)"], ["fib(2)", "fib(1)", "fib(0)"]], mark: ["fib(2)"], caption: "Plain recursion for `fib(4)`. `fib(2)` is worked out twice, and the repeats grow fast for bigger numbers. Saving each answer removes them." },
+    { cells: [0, 1, 2, 1, 1, 2, 2], mark: [3, 6], labels: { 3: "best[3]", 6: "best[6]" }, under: [0, 1, 2, 3, 4, 5, 6], caption: "The fewest coins for each amount from 0 to 6 with coins 1, 3 and 4. Each cell is built from a smaller one, for example `best[6] = best[3] + 1 = 2`." },
+
     { heading: "How to solve a problem" },
     {
       list: [

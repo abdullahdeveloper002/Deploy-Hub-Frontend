@@ -9,6 +9,21 @@ const lesson = {
     "HTML names the parts. CSS places them. Without CSS the parts simply appear one under another, in the order you wrote them.",
     "Two CSS tools do most layout work. Flexbox lines things up in one direction, a row or a column. Grid arranges things in rows and columns together.",
 
+    {
+      tree: [
+        "body",
+        "header",
+        "nav",
+        [
+          "main",
+          "article",
+          "aside"
+        ],
+        "footer"
+      ],
+      caption: "HTML names the parts of the page. CSS, with Flexbox or Grid, decides where each part sits."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `<style>

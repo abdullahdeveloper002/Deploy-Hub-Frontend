@@ -9,6 +9,18 @@ const lesson = {
     "JSON is a text format for data. Servers and apps use it to talk to each other.",
     "`JSON.stringify` turns a value into text. `JSON.parse` turns text back into a value.",
 
+    {
+      sequence: {
+        actors: ["Server", "Browser"],
+        steps: [
+          ["Server", "Server", "JSON.stringify(user)"],
+          ["Server", "Browser", "text: {\"name\":\"Ada\"}", "reply"],
+          ["Browser", "Browser", "JSON.parse(text)"],
+        ],
+      },
+      caption: "Only text travels between the two. Each side turns its value into text and back.",
+    },
+
     { heading: "Syntax" },
     { syntax: "const text = JSON.stringify(value, null, spaces);\nconst value = JSON.parse(text);" },
     {

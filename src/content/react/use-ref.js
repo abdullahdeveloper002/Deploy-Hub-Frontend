@@ -8,6 +8,20 @@ const lesson = {
     { definition: "A ref is a box that keeps a value between renders without causing a new render when the value changes." },
     "`useRef` gives you an object with one property, `current`. You can use it to remember something that the screen does not show. You can also use it to reach a real element on the page.",
 
+    {
+      compare: [
+        {
+          title: "State",
+          lines: ["Changing it renders again.", "What the user sees depends on it.", "Use it for data on the screen."]
+        },
+        {
+          title: "Ref",
+          lines: ["Changing `ref.current` does not render.", "The value is kept between renders.", "Use it for timers and page elements."]
+        }
+      ],
+      caption: "A ref remembers a value quietly. State changes the screen."
+    },
+
     { heading: "Syntax" },
     { syntax: "const ref = useRef(initialValue);\n\nref.current = newValue;\n\n<input ref={inputRef} />" },
     {

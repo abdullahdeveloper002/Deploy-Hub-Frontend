@@ -9,6 +9,32 @@ const lesson = {
     "Some characters have a special meaning in HTML. A `<` starts a tag and `&` starts an entity. To show them as text, write an entity.",
     "An entity starts with `&` and ends with `;`. It can use a name or a number.",
 
+    {
+      compare: [
+        {
+          title: "You type",
+          code: true,
+          lines: [
+            "&lt;",
+            "&amp;",
+            "&copy;",
+            "&nbsp;"
+          ]
+        },
+        {
+          title: "The browser shows",
+          tone: "good",
+          lines: [
+            "<",
+            "&",
+            "©",
+            "A space that never breaks the line"
+          ]
+        }
+      ],
+      caption: "Each entity turns into one character on the page."
+    },
+
     { heading: "Syntax" },
     { syntax: "&name;\n&#number;\n&#xhexnumber;" },
     {

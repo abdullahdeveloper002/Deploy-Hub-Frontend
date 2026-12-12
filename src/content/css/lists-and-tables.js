@@ -7,6 +7,13 @@ const lesson = {
   body: [
     { definition: "CSS can change the markers of a list, and the borders, spacing and colours of a table." },
     "Lists and tables already have a basic style from the browser. Lists have bullets or numbers and a space on the left. Tables have no lines and little room inside the cells. A few rules make both much easier to read.",
+    {
+      compare: [
+        { title: "Browser default", lines: ["Bullets or numbers.", "About 40px of space on the left.", "Space above and below the list."] },
+        { title: "list-style: none; margin: 0; padding: 0", tone: "good", lines: ["No bullets.", "No empty space on the left.", "Ready to become a menu."] },
+      ],
+      caption: "A list of links becomes a clean menu with three declarations.",
+    },
 
     { heading: "Syntax" },
     { syntax: "list-selector {\n  list-style: type position;\n  padding-left: length;\n}\n\ntable-selector {\n  border-collapse: collapse;\n}\n\ncell-selector {\n  border-bottom: width style color;\n  padding: length;\n  text-align: value;\n}" },

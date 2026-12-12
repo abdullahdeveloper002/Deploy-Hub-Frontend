@@ -8,6 +8,19 @@ const lesson = {
     { definition: "Local storage is a small store in the browser where a website can save text. The text is still there after the page reloads or the browser is closed." },
     "Data is saved in pairs: a key (a name) and a value. Both are strings. Each website has its own store and cannot read the store of another website.",
     "The data stays on that one browser and device. It stays until your code or the user removes it. In a private window, it is removed when you close the window.",
+
+    {
+      sequence: {
+        actors: ["Your code", "localStorage"],
+        steps: [
+          ["Your code", "localStorage", "setItem(\"theme\", \"dark\")"],
+          ["localStorage", "localStorage", "kept after a reload"],
+          ["Your code", "localStorage", "getItem(\"theme\")"],
+          ["localStorage", "Your code", "\"dark\"", "reply"],
+        ],
+      },
+      caption: "You save a value once. On a later visit you ask for it by its key.",
+    },
     "The playground on this page runs in a sandbox that has no `localStorage`. So its code makes a small stand-in with the same method names. The stand-in forgets everything after each run.",
 
     { heading: "Syntax" },

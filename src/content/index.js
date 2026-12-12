@@ -26,6 +26,12 @@ import react from "@/content/react";
 //   { commits: { lanes: ["main", "feature"], nodes: { A: [0, 0], B: [1, 1] }, edges: [["A", "B"]],
 //                 mark, ghost, labels: { B: "HEAD" } } }   a Git history: a lane per branch
 //   { flow: [...], via: ["git add"], mark: [2] }   flow can name what is on each arrow
+//   { cells: [...], labels: { 2: "top" }, braces: [[1, 3, "window"]], vertical }   cells can name a box,
+//                                          bracket a range (a window), or stand in a column (a stack)
+//   { flow: [["Title", "small note"], ...] }   a step can have a note under it
+//   { sequence: { actors: ["Browser", "Server"], steps: [["Browser", "Server", "GET /users"],
+//                  ["Server", "Browser", "200 + JSON", "reply"]] } }   who talks to whom, in order
+//   { compare: [{ title: "Wrong", tone: "bad", lines: ["..."] }, { title: "Right", tone: "good", lines: ["..."] }] }
 //   { chart: { x, series: [["O(n)", values]], xLabel, yLabel } }  up to 5 lines
 //
 // A block of code can name its language: { code, language: "text" } is plain and

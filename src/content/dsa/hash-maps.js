@@ -10,6 +10,9 @@ const lesson = {
     "Inside, a hash function turns each key into a number that picks a storage place. Two keys can pick the same place, which is called a collision. Collisions are why the worst case is slower than the average.",
     "A common trick: remember what you have seen so you never need a second loop.",
 
+    { flow: [["Key", "'apple'"], ["Hash function", "makes a number, say 7"], ["Place", "7 % 5 = 2"], ["Bucket 2", "holds the value"]], caption: "How a hash map finds a place. The same key always gives the same place, so lookup goes straight there." },
+    { cells: ["-", "-", "apple", "pear, kiwi", "-"], mark: [3], labels: { 3: "collision" }, caption: "Five buckets. Two keys, `pear` and `kiwi`, landed in bucket 3. The map compares the keys inside that bucket." },
+
     { heading: "How it works" },
     {
       list: [

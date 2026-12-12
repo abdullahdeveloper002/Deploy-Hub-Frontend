@@ -9,6 +9,12 @@ const lesson = {
     "A `Date` holds a moment in time. `new Date()` is now.",
     "Months are counted from 0, so January is 0 and December is 11. Days of the month start at 1.",
 
+    {
+      cells: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      mark: [0, 11],
+      caption: "The number under each month is what `getMonth()` returns. January is 0 and December is 11.",
+    },
+
     { heading: "Syntax" },
     { syntax: "new Date()\nnew Date(year, monthIndex, day, hours, minutes)\nnew Date(\"2026-03-15T14:30:00\")\n\ndate.getFullYear()" },
     {

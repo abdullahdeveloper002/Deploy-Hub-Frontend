@@ -47,6 +47,11 @@ const lesson = {
     { heading: "Push, fetch and pull" },
     "These buttons are in the toolbar. The Repository menu has them too.",
     {
+      flow: ["Your changes", "Local commit", "GitHub"],
+      via: ["Commit to main", "Push origin"],
+      caption: "Each button is one Git command: Commit is `git commit`, Push origin is `git push`, and Pull origin is `git pull`.",
+    },
+    {
       table: [
         ["Button", "What it does", "Terminal equivalent"],
         ["Push origin", "Sends your commits to GitHub", "`git push`"],

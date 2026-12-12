@@ -9,6 +9,24 @@ const lesson = {
     "The icon helps people find your page among many open tabs. You choose it with a `<link>` element inside the `<head>`.",
     "A favicon is a normal image file, usually square. It is shown very small, so a simple shape or one large letter works best.",
 
+    {
+      flow: [
+        [
+          "Your page",
+          "`<link rel=\"icon\">` in the head"
+        ],
+        [
+          "The browser",
+          "downloads the icon file"
+        ],
+        [
+          "The tab",
+          "shows the small icon"
+        ]
+      ],
+      caption: "One `<link>` in the head is all it takes."
+    },
+
     { heading: "Syntax" },
     { syntax: "<link rel=\"icon\" href=\"icon.png\" type=\"image/png\">" },
     {

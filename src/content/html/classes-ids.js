@@ -9,6 +9,29 @@ const lesson = {
     "CSS and JavaScript use these names to find elements. In CSS a class starts with `.` and an id with `#`.",
     "One element can have several classes, separated by spaces. It can have only one `id`.",
 
+    {
+      compare: [
+        {
+          title: "class",
+          lines: [
+            "Can be used on many elements",
+            "An element can have several",
+            "In CSS: `.card`"
+          ]
+        },
+        {
+          title: "id",
+          lines: [
+            "Must be used once per page",
+            "An element can have only one",
+            "In CSS: `#top`",
+            "A link can jump to it: `#top`"
+          ]
+        }
+      ],
+      caption: "A class names a group. An id names one element."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `<p class="note big" id="intro">Hello</p>

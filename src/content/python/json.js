@@ -8,6 +8,16 @@ const lesson = {
     { definition: "JSON is a text format for data. Programs use it to save data and to send it to each other." },
     "JSON looks a lot like Python dictionaries and lists, but it is only text. The `json` module turns Python data into JSON and back.",
 
+    {
+      flow: [
+        ["Python data", "dict, list, str, int, None ..."],
+        ["JSON text", "a string you can save or send"],
+        ["Python data", "a fresh copy, built from the text"],
+      ],
+      via: ["json.dumps()", "json.loads()"],
+      caption: "`dumps` turns Python data into text. `loads` turns the text back into Python data.",
+    },
+
     { heading: "Syntax" },
     { syntax: "import json\n\ntext = json.dumps(data, indent=2)\ndata = json.loads(text)" },
     {

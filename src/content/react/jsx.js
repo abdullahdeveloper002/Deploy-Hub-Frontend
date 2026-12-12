@@ -8,6 +8,17 @@ const lesson = {
     { definition: "JSX is a syntax that lets you write markup, which looks like HTML, inside JavaScript. A tool turns it into normal JavaScript before the browser runs it." },
     "JSX looks like HTML, but it follows stricter rules. Inside curly braces you can use any JavaScript expression. An expression is code that gives back a value.",
 
+    {
+      flow: [
+        ["JSX", "what you write"],
+        ["JavaScript", "made by a build tool"],
+        ["React elements", "plain objects"],
+        ["The page", "what React draws"]
+      ],
+      via: ["is compiled to", "runs and makes", "is drawn as"],
+      caption: "The browser never sees JSX. A tool turns it into JavaScript first."
+    },
+
     { heading: "Syntax" },
     { syntax: "const element = (\n  <div className=\"box\">\n    <p>{expression}</p>\n  </div>\n);" },
     {

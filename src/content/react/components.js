@@ -8,6 +8,16 @@ const lesson = {
     { definition: "A component is a JavaScript function that returns what should appear on the screen. You use it like your own HTML tag." },
     "An app is a tree of components. One component, often called `App`, is at the top. It uses other components, and those can use more. Each one does one small job.",
 
+    {
+      tree: [
+        "App",
+        ["Header", "Logo", "Menu"],
+        ["Main", "Card", "Card"],
+        "Footer"
+      ],
+      caption: "An app is a tree of components. `App` is at the top and uses the others."
+    },
+
     { heading: "Syntax" },
     { syntax: "function ComponentName() {\n  return <div>...</div>;\n}\n\n<ComponentName />" },
     {

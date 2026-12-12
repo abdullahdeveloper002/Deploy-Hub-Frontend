@@ -38,6 +38,13 @@ print(17 % 5)
 print(10 / 2)`,
       output: "3.4\n3\n2\n5.0",
     },
+    {
+      cells: ["5", "5", "5", "2"],
+      under: ["group 1", "group 2", "group 3", "left over"],
+      mark: [3],
+      braces: [[0, 2, "3 full groups: 17 // 5 = 3"], [3, 3, "17 % 5 = 2"]],
+      caption: "17 split into groups of 5: three full groups (`//`) and 2 left over (`%`).",
+    },
     "Decimal numbers are stored with tiny errors. Round them before showing them.",
     {
       code: `total = 0.1 + 0.2

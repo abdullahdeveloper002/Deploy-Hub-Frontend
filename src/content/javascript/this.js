@@ -7,6 +7,15 @@ const lesson = {
   body: [
     { definition: "`this` is a keyword that refers to an object. Which object it is depends on how the function is called." },
     "Inside a method, `this` means the object the method was called on.",
+
+    {
+      compare: [
+        { title: "dog.speak()", tone: "good", lines: ["`this` is `dog`"] },
+        { title: "cat.speak()", tone: "good", lines: ["`this` is `cat`"] },
+        { title: "const f = dog.speak; f()", tone: "bad", lines: ["`this` is lost"] },
+      ],
+      caption: "`this` is decided by how the function is called, not by where it is written.",
+    },
     "An arrow function has no `this` of its own. It uses the one from the code around it.",
 
     { heading: "Syntax" },

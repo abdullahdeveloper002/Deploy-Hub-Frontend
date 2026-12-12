@@ -9,6 +9,38 @@ const lesson = {
     "The `draggable=\"true\"` attribute makes an element something you can drag. Links and images can be dragged already. JavaScript decides what happens when it is dropped.",
     "The item you move and the place that receives it each get their own events. A normal element does not accept drops until you allow it.",
 
+    {
+      sequence: {
+        actors: [
+          "Item",
+          "Drop zone"
+        ],
+        steps: [
+          [
+            "Item",
+            "Item",
+            "dragstart"
+          ],
+          [
+            "Item",
+            "Drop zone",
+            "dragover: preventDefault()"
+          ],
+          [
+            "Drop zone",
+            "Drop zone",
+            "drop: read the data"
+          ],
+          [
+            "Item",
+            "Item",
+            "dragend"
+          ]
+        ]
+      },
+      caption: "The zone accepts a drop only if you call `preventDefault()` during `dragover`."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `<p id="item" draggable="true">Move me</p>

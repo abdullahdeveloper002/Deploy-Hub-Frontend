@@ -9,6 +9,33 @@ const lesson = {
     "HTML describes what things are. CSS decides how they look. Keeping the two apart makes both easier to change.",
     "A CSS rule has a selector, which picks the elements, and declarations, which say what to change.",
 
+    {
+      compare: [
+        {
+          title: "Inline",
+          lines: [
+            "The `style` attribute",
+            "Changes one element"
+          ]
+        },
+        {
+          title: "Internal",
+          lines: [
+            "A `<style>` block",
+            "Changes one page"
+          ]
+        },
+        {
+          title: "External",
+          lines: [
+            "A linked `.css` file",
+            "Changes many pages"
+          ]
+        }
+      ],
+      caption: "Three places for CSS. The wider the job, the further out the CSS should live."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `selector {

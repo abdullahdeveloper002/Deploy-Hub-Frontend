@@ -87,6 +87,10 @@ const lesson = {
     "Prefer `git revert` over `git reset --hard` once a commit has been pushed and shared with others.",
 
     { heading: "The quick workflow" },
+    {
+      flow: [["git status", "look"], ["git add", "stage"], ["git commit", "save"], ["git push", "share"]],
+      caption: "The loop you repeat all day. Run `git pull` first so you start from your team's latest work.",
+    },
     { code: `git pull origin main
 git switch -c feature/my-feature
 # edit files

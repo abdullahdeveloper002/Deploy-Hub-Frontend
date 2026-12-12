@@ -8,6 +8,20 @@ const lesson = {
     { definition: "`useEffect` runs code after React has updated the screen, to keep your component in step with something outside React, such as a timer, the browser or a server." },
     "Rendering should only work out what to show. Work that reaches outside the component goes in an effect or in an event handler. An effect can return a cleanup function that undoes its work.",
 
+    {
+      flow: [
+        ["Render", "the screen updates"],
+        ["Effect runs", "starts something"],
+        ["A dependency changes", "on a later render"],
+        ["Cleanup runs", "undoes the old work"],
+        ["Effect runs again", "starts it with new values"]
+      ],
+      mark: [
+        3
+      ],
+      caption: "Cleanup runs before the effect runs again, and when the component leaves the screen."
+    },
+
     { heading: "Syntax" },
     { syntax: "useEffect(() => {\n  // start something\n  return () => {\n    // stop it\n  };\n}, [dependencies]);" },
     {

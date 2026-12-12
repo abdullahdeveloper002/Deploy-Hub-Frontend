@@ -7,6 +7,13 @@ const lesson = {
   body: [
     { definition: "The `float` property moves an element to the left or right side of its container, so that the text after it flows around it." },
     "Think of a picture in a newspaper, with the words running beside it and then under it. That is the job of `float`. Older websites also used it to build columns, but today Flexbox and Grid do that much better.",
+    {
+      compare: [
+        { title: "Normal flow", lines: ["The picture takes a whole row.", "The text starts underneath it."] },
+        { title: "float: left", tone: "good", lines: ["The picture moves to the left side.", "The text flows along its right side, then under it."] },
+      ],
+      caption: "A floated element leaves the normal flow, and the text wraps around it.",
+    },
 
     { heading: "Syntax" },
     { syntax: "selector {\n  float: side;\n  margin: length;\n}\n\nlater-selector {\n  clear: side;\n}" },
@@ -34,6 +41,13 @@ const lesson = {
     { code: "h2 {\n  clear: both;\n}" },
     "A parent does not grow to hold a floated child. `display: flow-root` makes it wrap around the float.",
     { code: ".post {\n  display: flow-root;\n  border: 1px solid gray;\n}" },
+    {
+      compare: [
+        { title: "Parent without flow-root", tone: "bad", lines: ["The parent ignores the floated picture.", "Its border wraps only the text.", "A tall picture sticks out below."] },
+        { title: "display: flow-root", tone: "good", lines: ["The parent grows to hold the picture.", "The border wraps picture and text."] },
+      ],
+      caption: "`flow-root` makes a parent contain its floated children.",
+    },
 
     { heading: "Properties and values" },
     { table: [

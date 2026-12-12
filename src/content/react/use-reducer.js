@@ -8,6 +8,16 @@ const lesson = {
     { definition: "`useReducer` is a hook for state where all the update rules are kept in one function, called a reducer." },
     "A reducer takes the current state and an action, and returns the next state. Your event handlers only say what happened. The reducer decides how the state changes.",
 
+    {
+      flow: [
+        ["Event handler", "dispatch({ type: \"add\" })"],
+        ["Reducer", "(state, action) => next state"],
+        ["New state", "React renders again"]
+      ],
+      via: ["sends an action", "returns"],
+      caption: "The handler says what happened. The reducer decides how the state changes."
+    },
+
     { heading: "Syntax" },
     { syntax: "function reducer(state, action) {\n  switch (action.type) {\n    case \"name\":\n      return newState;\n    default:\n      throw new Error(\"Unknown action\");\n  }\n}\n\nconst [state, dispatch] = useReducer(reducer, initialState);\n\ndispatch({ type: \"name\" });" },
     {

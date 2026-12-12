@@ -118,7 +118,7 @@ function withRecursion(n) {
 console.log(withLoop(5), withRecursion(5));`,
       output: "120 120",
     },
-    { cells: ["f(5)", "f(4)", "f(3)", "f(2)", "f(1)"], under: ["", "", "", "", "top"], mark: [4], caption: "The recursion keeps 5 calls waiting at once." },
+    { cells: ["f(1)", "f(2)", "f(3)", "f(4)", "f(5)"], vertical: true, under: ["", "", "", "", ""], labels: { 0: "top" }, mark: [0], caption: "The recursion keeps 5 calls waiting at once." },
 
     { heading: "Time and space complexity" },
     {

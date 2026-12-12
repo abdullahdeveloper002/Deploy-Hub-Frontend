@@ -7,6 +7,11 @@ const lesson = {
   body: [
     { definition: "A combinator is a sign between two selectors that says how the two elements must be related in the HTML." },
     "HTML elements sit inside each other like a family tree. An element inside another is its child or descendant. Elements with the same parent are siblings. Combinators use these family links, so you can style an element because of where it is, without adding a class to it.",
+    {
+      tree: ["ul.menu", ["li", ["ul", ["li sub"]]], ["li"]],
+      mark: ["li"],
+      caption: "`.menu > li` picks only the two top items (green). `.menu li` would also pick the inner `li sub`.",
+    },
 
     { heading: "Syntax" },
     { syntax: "first combinator second {\n  property: value;\n}" },

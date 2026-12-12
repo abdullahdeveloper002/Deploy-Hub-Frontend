@@ -8,6 +8,19 @@ const lesson = {
     { definition: "Cloning downloads a complete copy of a remote repository: the project files, the full history, and the link back to the remote, all in one step." },
     "You clone when a project already exists, for example your own repository on another computer, or a team project you have just joined. After the clone you can work as usual, because the remote is already connected as `origin`.",
 
+    {
+      sequence: {
+        actors: ["You", "GitHub"],
+        steps: [
+          ["You", "GitHub", "git clone <url>"],
+          ["GitHub", "You", "files + full history", "reply"],
+          ["You", "You", "edit and commit"],
+          ["You", "GitHub", "git push"],
+        ],
+      },
+      caption: "You download the project once. After that you commit on your machine and send the work back with `git push`.",
+    },
+
     { heading: "Two ways to clone" },
     {
       table: [

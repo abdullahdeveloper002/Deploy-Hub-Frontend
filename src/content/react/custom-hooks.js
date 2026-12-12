@@ -8,6 +8,32 @@ const lesson = {
     { definition: "A custom hook is your own function whose name starts with `use` and that calls other hooks. It lets several components reuse the same logic." },
     "A component reuses screen pieces. A hook reuses behaviour, such as a toggle, a timer or a form field. The hook returns whatever the component needs.",
 
+    {
+      graph: {
+        nodes: {
+          Menu: [
+            0,
+            0
+          ],
+          Modal: [
+            0,
+            1
+          ],
+          useToggle: [
+            1,
+            0.5
+          ]
+        },
+        edges: [
+          ["Menu", "useToggle"],
+          ["Modal", "useToggle"]
+        ],
+        directed: true,
+        mark: ["useToggle"]
+      },
+      caption: "Both components call `useToggle`. The logic is shared, and each one gets its own state."
+    },
+
     { heading: "Syntax" },
     { syntax: "function useSomething(input) {\n  const [value, setValue] = useState(input);\n  // more logic\n  return [value, setValue];\n}" },
     {

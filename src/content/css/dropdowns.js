@@ -7,6 +7,17 @@ const lesson = {
   body: [
     { definition: "A dropdown is a small panel, such as a menu of links, that stays hidden until the user opens it and then appears over the page." },
     "A CSS dropdown has three parts: a wrapper, a trigger such as a button, and the panel. The wrapper is `position: relative`, so the panel can be placed under the trigger. The panel is `position: absolute`, so it does not push other content down.",
+    {
+      tree: ["div.dropdown", ["button"], ["ul.menu", ["li"], ["li"]]],
+      mark: ["ul.menu"],
+      caption: "`.dropdown` has `position: relative`. `.menu` has `position: absolute` and `top: 100%`, so it sits right under the button and hides with `display: none`.",
+    },
+    {
+      flow: [["Menu hidden", "display: none"], ["Mouse or Tab arrives", ":hover or :focus-within"], ["Menu shown", "display: block"]],
+      via: ["wrapper gets", "rule matches"],
+      mark: [2],
+      caption: "The wrapper's state decides whether the panel is shown.",
+    },
 
     { heading: "Syntax" },
     { syntax: ".wrapper {\n  position: relative;\n}\n.panel {\n  display: none;\n  position: absolute;\n  top: 100%;\n  left: 0;\n}\n.wrapper:hover .panel,\n.wrapper:focus-within .panel {\n  display: block;\n}" },

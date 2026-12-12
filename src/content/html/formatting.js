@@ -7,6 +7,31 @@ const lesson = {
   body: [
     { definition: "Formatting elements mark a few words, or a block of text, as something special. The browser usually shows them in a different style." },
     "Many of these tags give words a meaning, not only a look. A screen reader or a search engine can use that meaning.",
+
+    {
+      compare: [
+        {
+          title: "Tags that give meaning",
+          tone: "good",
+          lines: [
+            "`<strong>` important words",
+            "`<em>` words with stress",
+            "`<mark>` highlighted for reference",
+            "`<del>` and `<ins>` removed and added text"
+          ]
+        },
+        {
+          title: "Tags that only change the look",
+          tone: "plain",
+          lines: [
+            "`<b>` draws the eye, nothing more",
+            "`<i>` words in another voice or mood",
+            "`<u>` words that carry a mark, such as a misspelling"
+          ]
+        }
+      ],
+      caption: "Prefer the tags on the left when the words matter. Screen readers and search engines can use that meaning."
+    },
     "`<b>`, `<i>` and `<u>` also exist. `<b>` draws the eye to words without saying they are more important, such as a product name. `<i>` marks words in a different voice, such as a foreign phrase. `<u>` underlines words for another reason, such as showing a spelling mistake.",
 
     { heading: "Syntax" },

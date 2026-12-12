@@ -2,7 +2,7 @@
 // A node is { x, y, width, label }, with x and y at its middle.
 
 // The block kinds that are drawn as a picture.
-export const DIAGRAM_KINDS = ["flow", "cells", "layers", "bars", "tree", "graph", "commits", "chart"];
+export const DIAGRAM_KINDS = ["flow", "cells", "layers", "bars", "tree", "graph", "commits", "sequence", "compare", "chart"];
 
 const nodeWidth = (label) => Math.max(34, label.length * 8.5 + 18);
 
@@ -158,4 +158,41 @@ export function layoutCommits({ lanes, nodes, edges, mark = [], ghost = [], labe
   const bands = lanes.map((name, lane) => ({ name, lane, y: top + RADIUS + lane * LANE_HEIGHT, top: top + lane * LANE_HEIGHT - 8, height: RADIUS * 2 + 16 }));
 
   return { width, height, nodes: list, edges: lines, labels: pills, bands, gutter, byKey: place };
+}
+
+// ---- Sequence diagrams -----------------------------------------------------
+//
+// { sequence: { actors: ["Browser", "Server"], steps: [["Browser", "Server", "GET /users"],
+//                                                       ["Server", "Browser", "200 + JSON", "reply"]] } }
+// Who talks to whom, top to bottom in time order. A step from an actor to itself is
+// something it does alone. A 4th value "reply" draws a dashed arrow (an answer).
+
+const ACTOR_HEIGHT = 30;
+const STEP_HEIGHT = 46;
+
+export function layoutSequence({ actors, steps }) {
+  const wide = Math.max(...steps.map(([, , text]) => text.length)) * CHAR + 36;
+  const gap = Math.max(150, wide);
+  const widest = Math.max(...actors.map((name) => pillWidth(name) + 12));
+  const edge = Math.max(widest / 2, 20) + 6;
+  const x = Object.fromEntries(actors.map((name, i) => [name, edge + i * gap]));
+  const top = ACTOR_HEIGHT + 16;
+  const rows = steps.map(([from, to, text, kind], i) => ({
+    n: i + 1,
+    x1: x[from],
+    x2: x[to],
+    y: top + STEP_HEIGHT * i + STEP_HEIGHT / 2 + 4,
+    text,
+    self: from === to,
+    reply: kind === "reply",
+    colour: actors.indexOf(from),
+  }));
+  const selfWidth = Math.max(0, ...rows.filter((r) => r.self).map((r) => r.text.length * CHAR + 44));
+  return {
+    width: Math.max(edge + (actors.length - 1) * gap + edge, edge + (actors.length - 1) * gap + selfWidth + 8),
+    height: top + STEP_HEIGHT * steps.length + 8,
+    actors: actors.map((name, i) => ({ name, x: x[name], w: pillWidth(name) + 12, colour: i })),
+    steps: rows,
+    lifelineTop: ACTOR_HEIGHT,
+  };
 }

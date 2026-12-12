@@ -8,6 +8,21 @@ const lesson = {
     { definition: "`useMemo` remembers the result of a calculation between renders. `useCallback` remembers a function. Both are tools for speed." },
     "Normally everything inside a component is made again on each render. That is usually fine. When it is too slow, these hooks reuse the old result as long as the dependencies stay the same.",
 
+    {
+      compare: [
+        {
+          title: "Without `memo`",
+          lines: ["The parent renders.", "Every child renders too.", "Even when its props did not change."]
+        },
+        {
+          title: "With `memo`",
+          tone: "good",
+          lines: ["The parent renders.", "React compares the child's props.", "Same props: the child is skipped."]
+        }
+      ],
+      caption: "`memo` skips a child when its props are the same as last time."
+    },
+
     { heading: "Syntax" },
     { syntax: "const result = useMemo(() => calculate(a), [a]);\n\nconst handler = useCallback(() => {\n  save(id);\n}, [id]);\n\nconst Child = memo(function Child(props) {\n  return <p>{props.text}</p>;\n});" },
     {

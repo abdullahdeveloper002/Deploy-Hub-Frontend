@@ -8,6 +8,20 @@ const lesson = {
     { definition: "A fragment groups elements without adding an element to the page. A portal shows part of a component in a different place on the page." },
     "Fragments keep your HTML clean. Portals help with things that must sit above everything else, such as pop-up windows, which a parent box could otherwise cut off.",
 
+    {
+      compare: [
+        {
+          title: "Fragment",
+          lines: ["Groups elements together.", "Adds no extra element to the page."]
+        },
+        {
+          title: "Portal",
+          lines: ["Draws a child in another place on the page.", "Often into `document.body`.", "Events still bubble up the React tree."]
+        }
+      ],
+      caption: "A fragment removes a wrapper. A portal moves where something is drawn."
+    },
+
     { heading: "Syntax" },
     { syntax: "<>\n  <A />\n  <B />\n</>\n\n<Fragment key={id}>...</Fragment>\n\ncreatePortal(<Modal />, document.body)" },
     {

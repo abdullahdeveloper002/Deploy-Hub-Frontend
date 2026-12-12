@@ -36,6 +36,15 @@ const lesson = {
       ],
     },
 
+    {
+      compare: [
+        { title: "Message box", lines: ["Type your message here", "The check mark is `git commit`"] },
+        { title: "Staged Changes", tone: "good", lines: ["Files ready for the next commit", "`-` unstages one (`git restore --staged`)"] },
+        { title: "Changes", lines: ["Edited and new files", "`+` stages one (`git add`)"] },
+      ],
+      caption: "The Source Control panel from top to bottom. A file moves up from Changes to Staged Changes when you stage it.",
+    },
+
     { heading: "Sync, compare and history" },
     "Click the sync icon (circular arrows) in the status bar to pull and push in one step.",
     { code: `git pull origin main

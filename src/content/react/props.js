@@ -8,6 +8,16 @@ const lesson = {
     { definition: "Props are the values that a parent component passes to a child component. They work like the arguments of a function." },
     "Props let one component show different data each time you use it. All the props arrive together in one object. The child can read them, but it must not change them.",
 
+    {
+      flow: [
+        ["Parent", "<Child name=\"Abdullah\" />"],
+        ["props", "{ name: \"Abdullah\" }"],
+        ["Child", "reads props.name"]
+      ],
+      via: ["passes", "arrive as"],
+      caption: "Data flows one way: from the parent down to the child."
+    },
+
     { heading: "Syntax" },
     { syntax: "function Child({ name, age = 18 }) {\n  return <p>{name} is {age}</p>;\n}\n\n<Child name=\"Abdullah\" age={30} />" },
     {

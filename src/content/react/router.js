@@ -8,6 +8,16 @@ const lesson = {
     { definition: "A router shows different components for different addresses, so a React app can have several pages without reloading." },
     "React does not include a router. React Router is a popular library for this job. In your own project, install it with `npm install react-router`. This lesson uses version 8.",
 
+    {
+      flow: [
+        ["Address", "/about"],
+        ["Router", "finds the matching Route"],
+        ["Component", "<About />"]
+      ],
+      via: ["is read by", "shows"],
+      caption: "The page changes without reloading, because React swaps the component."
+    },
+
     { heading: "Syntax" },
     { syntax: "<BrowserRouter>\n  <Link to=\"/about\">About</Link>\n  <Routes>\n    <Route path=\"/\" element={<Home />} />\n    <Route path=\"/about\" element={<About />} />\n  </Routes>\n</BrowserRouter>" },
     {

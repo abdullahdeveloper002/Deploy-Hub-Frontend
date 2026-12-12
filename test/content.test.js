@@ -7,7 +7,7 @@ import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
-import { DIAGRAM_KINDS, layoutCommits, layoutGraph, layoutTree } from "@/modules/learn/lib/diagram";
+import { DIAGRAM_KINDS, layoutCommits, layoutGraph, layoutSequence, layoutTree } from "@/modules/learn/lib/diagram";
 
 const KINDS = ["heading", "definition", "syntax", "code", "list", "note", "table", ...DIAGRAM_KINDS];
 
@@ -67,6 +67,21 @@ test("every picture has the numbers it needs to be drawn", () => {
         }
         for (const key of [...mark, ...ghost, ...Object.keys(labels)]) assert.ok(nodes[key], `${at}: ${key} is not a commit`);
         for (const [, lane] of Object.values(nodes)) assert.ok(Number.isInteger(lane) && lane >= 0 && lane < lanes.length, `${at}: bad lane`);
+      }
+      if (block.sequence) {
+        const { actors, steps } = block.sequence;
+        assert.ok(actors.length > 1 && steps.length, at);
+        for (const [from, to, text] of steps) assert.ok(actors.includes(from) && actors.includes(to) && text, `${at}: bad sequence step`);
+        const layout = layoutSequence(block.sequence);
+        [layout.width, layout.height].forEach((v) => finite(v, at));
+      }
+      if (block.compare) {
+        assert.ok(block.compare.length >= 2 && block.compare.every((card) => card.title && card.lines?.length), `${at}: bad compare`);
+      }
+      if (block.cells && (block.labels || block.braces)) {
+        const n = block.cells.length;
+        for (const key of Object.keys(block.labels ?? {})) assert.ok(key >= 0 && key < n, `${at}: label outside the cells`);
+        for (const [from, to] of block.braces ?? []) assert.ok(from >= 0 && to >= from && to < n, `${at}: bad brace`);
       }
       if (block.chart) {
         const { x, series } = block.chart;

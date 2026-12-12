@@ -7,6 +7,11 @@ const lesson = {
   body: [
     { definition: "An object is a value that holds related data as pairs of a name and a value. Each pair is called a property, and its name is called a key." },
     "An object groups values under named keys. Read them with a dot, `user.name`, or brackets, `user[\"name\"]`.",
+
+    {
+      tree: ["user", "name", "age", ["address", "city", "zip"]],
+      caption: "An object is a tree of keys. `user.address.city` follows one path down the tree.",
+    },
     "A function stored in an object is called a method. Destructuring pulls values out into variables in one line.",
 
     { heading: "Syntax" },

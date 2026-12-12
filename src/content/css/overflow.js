@@ -7,6 +7,14 @@ const lesson = {
   body: [
     { definition: "The `overflow` property decides what happens when the content of a box is too big for the box." },
     "A box with no set height grows to fit its content. When you limit its size, the content may not fit. By default it spills out and can cover other things on the page. With `overflow` you can cut it off or let the reader scroll.",
+    {
+      compare: [
+        { title: "visible", lines: ["The default.", "Extra content spills out of the box.", "It can cover what is below."] },
+        { title: "hidden", lines: ["Extra content is cut off.", "Nobody can scroll to it.", "Good for rounded corners."] },
+        { title: "auto", tone: "good", lines: ["A scrollbar appears only when needed.", "All the content stays reachable."] },
+      ],
+      caption: "What each value does with content that is too big for a box that has a limited size.",
+    },
 
     { heading: "Syntax" },
     { syntax: "selector {\n  max-height: length;\n  overflow: value;\n  overflow-x: value;\n  overflow-y: value;\n}" },

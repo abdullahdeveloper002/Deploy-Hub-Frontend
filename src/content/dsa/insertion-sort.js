@@ -9,6 +9,9 @@ const lesson = {
     "Many people sort playing cards this way. You hold some cards in order, pick up a new card and slide it into its place.",
     "The left part of the list is always in order. It starts with just the first item and grows by one on each pass.",
 
+    { cells: [2, 4, 5, 1, 3], mark: [3], labels: { 3: "next item" }, braces: [[0, 2, "sorted part"]], caption: "The sorted part is `[2, 4, 5]`. The next item to insert is 1." },
+    { cells: [1, 2, 4, 5, 3], mark: [0], braces: [[0, 3, "sorted part"]], caption: "5, 4 and 2 each moved one step right, and 1 went into the gap at the start. The sorted part is one item longer." },
+
     { heading: "How it works" },
     {
       list: [

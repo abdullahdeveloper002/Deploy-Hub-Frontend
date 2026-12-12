@@ -8,6 +8,21 @@ const lesson = {
     { definition: "Styling in React uses normal CSS. You connect it to elements with `className`, or you set a few values directly with the `style` prop." },
     "Most projects keep their styles in CSS files and give elements class names. Inline styles are useful for values that come from your data, such as the width of a progress bar.",
 
+    {
+      compare: [
+        {
+          title: "className and a CSS file",
+          tone: "good",
+          lines: ["Styles live in a CSS file.", "Many elements share one class.", "Use it for most of your styles."]
+        },
+        {
+          title: "The style prop",
+          lines: ["A JavaScript object on one element.", "The value can come from your data.", "Use it for one changing value, such as a width."]
+        }
+      ],
+      caption: "Use classes by default. Use inline styles when the value comes from data."
+    },
+
     { heading: "Syntax" },
     { syntax: "<div className=\"card\">...</div>\n\n<div style={{ propertyName: value }}>...</div>" },
     {

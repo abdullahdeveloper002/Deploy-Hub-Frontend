@@ -9,6 +9,28 @@ const lesson = {
     "There are two stores. `localStorage` keeps data after the browser is closed. `sessionStorage` keeps it only for one tab, until that tab is closed.",
     "Each item has a key (its name) and a value. Both are strings. The data stays in this browser: it is not sent to a server, and another device cannot see it. Each website has its own storage.",
 
+    {
+      compare: [
+        {
+          title: "localStorage",
+          tone: "good",
+          lines: [
+            "Stays after the browser is closed",
+            "Shared by every tab of the site"
+          ]
+        },
+        {
+          title: "sessionStorage",
+          tone: "plain",
+          lines: [
+            "Gone when the tab is closed",
+            "Each tab has its own copy"
+          ]
+        }
+      ],
+      caption: "Both keep text in this browser only. Nothing is sent to a server."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `localStorage.setItem("key", "value");

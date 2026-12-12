@@ -8,6 +8,20 @@ const lesson = {
     { definition: "Fetching data means asking a server for information and showing it when it arrives." },
     "The answer takes time, so a component needs to handle three situations: still loading, failed, and ready. State holds the result, and an effect starts the request.",
 
+    {
+      sequence: {
+        actors: ["Component", "Server"],
+        steps: [
+          ["Component", "Component", "render: Loading..."],
+          ["Component", "Server", "effect asks for data"],
+          ["Server", "Component", "the answer", "reply"],
+          ["Component", "Component", "setData(result)"],
+          ["Component", "Component", "render: show the data"]
+        ]
+      },
+      caption: "The screen first shows loading. The data arrives later and sets state."
+    },
+
     { heading: "Syntax" },
     { syntax: "useEffect(() => {\n  let ignore = false;\n\n  loadSomething().then((result) => {\n    if (!ignore) setData(result);\n  });\n\n  return () => {\n    ignore = true;\n  };\n}, []);" },
     {

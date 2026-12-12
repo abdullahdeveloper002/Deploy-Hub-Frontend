@@ -8,6 +8,11 @@ const lesson = {
     { definition: "A CSS variable, also called a custom property, is a named value that you set once and reuse in other declarations." },
     "A variable stores a value so you can reuse it. Its name starts with `--`, and `var()` reads it.",
     "Change the value in one place and everything using it follows. This is how light and dark themes are made.",
+    {
+      tree: [":root", ["nav", ["a"]], [".danger", ["button"]]],
+      mark: [".danger"],
+      caption: "A variable set on `:root` reaches every element below it. `.danger` sets its own value, so only what is inside it changes.",
+    },
 
     { heading: "Syntax" },
     { syntax: "selector {\n  --name: value;\n}\n\nother-selector {\n  property: var(--name, fallback);\n}" },

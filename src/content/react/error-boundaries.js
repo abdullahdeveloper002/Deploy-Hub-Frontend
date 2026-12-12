@@ -8,6 +8,19 @@ const lesson = {
     { definition: "An error boundary is a component that catches errors thrown while its children render, and shows a backup screen in their place." },
     "Without a boundary, one error during rendering removes your whole app from the screen. React has no hook for this job, so an error boundary is still written as a class. This is the one class you are likely to need. Write it once and reuse it.",
 
+    {
+      tree: [
+        "App",
+        [
+          "ErrorBoundary",
+          ["Profile", "Avatar"]
+        ],
+        "Footer"
+      ],
+      mark: ["ErrorBoundary"],
+      caption: "An error in `Avatar` is caught by `ErrorBoundary`. `App` and `Footer` stay on the screen."
+    },
+
     { heading: "Syntax" },
     { syntax: "class ErrorBoundary extends Component {\n  state = { hasError: false };\n\n  static getDerivedStateFromError() {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error, info) {\n    console.log(error.message);\n  }\n\n  render() {\n    if (this.state.hasError) return this.props.fallback;\n    return this.props.children;\n  }\n}" },
     {

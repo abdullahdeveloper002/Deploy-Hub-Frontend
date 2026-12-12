@@ -8,6 +8,19 @@ const lesson = {
   body: [
     { definition: "Form handling means using JavaScript to read what a user entered, check it and decide what happens when the form is sent." },
     "To handle a form yourself, listen for `submit` and call `preventDefault()` so the page does not reload.",
+
+    {
+      sequence: {
+        actors: ["User", "Form", "Your code"],
+        steps: [
+          ["User", "Form", "clicks Submit"],
+          ["Form", "Your code", "submit event"],
+          ["Your code", "Your code", "preventDefault()"],
+          ["Your code", "Your code", "read values (strings)"],
+        ],
+      },
+      caption: "Your code gets the `submit` event first. `preventDefault()` stops the page from reloading.",
+    },
     "Everything you read from a text field is a string, even when the user typed a number.",
 
     { heading: "Syntax" },

@@ -9,6 +9,12 @@ const lesson = {
     "A normal search looks for exact text, such as `\"cat\"`. A regular expression can describe a shape, such as \"three digits\" or \"a word at the start\". The short name is regex.",
     "You write a regex between two slashes. Letters after the last slash are flags, which change how it searches.",
 
+    {
+      flow: [["^", "start of text"], ["\\d{3}", "three digits"], ["-", "a dash"], ["\\d{4}", "four digits"], ["$", "end of text"]],
+      mark: [1, 3],
+      caption: "The pattern `^\\d{3}-\\d{4}$` read one piece at a time. It matches `555-1234`.",
+    },
+
     { heading: "Syntax" },
     { syntax: "const pattern = /abc/flags;\nconst other = new RegExp(\"abc\", \"flags\");\n\npattern.test(text)\ntext.match(pattern)\ntext.replace(pattern, newText)" },
     {

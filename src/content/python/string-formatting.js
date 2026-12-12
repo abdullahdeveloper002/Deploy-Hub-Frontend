@@ -46,6 +46,12 @@ print(f"{price:,.2f}")
 print(f"{0.256:.1%}")`,
       output: "1234.50\n1,234.50\n25.6%",
     },
+    {
+      cells: ["{", "price", ":", ",", ".2f", "}"],
+      under: ["open", "the value", "rules follow", "thousands", "2 decimals", "close"],
+      mark: [1],
+      caption: "Reading `{price:,.2f}` piece by piece: with `price = 1234.5` it gives `1,234.50`.",
+    },
     "A width makes columns. `<` puts the value on the left and `>` puts it on the right.",
     {
       code: `for item, cost in [("Tea", 3), ("Sandwich", 12)]:

@@ -9,6 +9,43 @@ const lesson = {
     "The `type` of an `<input>` changes the keyboard, the checks and the look. On a phone, `email` and `number` can show a more suitable keyboard.",
     "If you leave `type` out, or write a type the browser does not know, you get a text field.",
 
+    {
+      compare: [
+        {
+          title: "Text-like",
+          lines: [
+            "`text`",
+            "`email`",
+            "`password`",
+            "`search`",
+            "`tel`",
+            "`url`"
+          ]
+        },
+        {
+          title: "Numbers and dates",
+          lines: [
+            "`number`",
+            "`range`",
+            "`date`",
+            "`time`",
+            "`color`"
+          ]
+        },
+        {
+          title: "Choices and actions",
+          lines: [
+            "`checkbox`",
+            "`radio`",
+            "`file`",
+            "`button`",
+            "`submit`"
+          ]
+        }
+      ],
+      caption: "The same `<input>` tag, three kinds of job. The `type` attribute picks the control."
+    },
+
     { heading: "Syntax" },
     { syntax: "<input type=\"kind\" name=\"field-name\" value=\"starting-value\">" },
     {

@@ -49,6 +49,21 @@ for number in countdown(3):
     print(number)`,
       output: "3\n2\n1",
     },
+    {
+      sequence: {
+        actors: ["for loop", "countdown(3)"],
+        steps: [
+          ["for loop", "countdown(3)", "next()"],
+          ["countdown(3)", "for loop", "yield 3", "reply"],
+          ["for loop", "countdown(3)", "next()"],
+          ["countdown(3)", "for loop", "yield 2", "reply"],
+          ["for loop", "countdown(3)", "next()"],
+          ["countdown(3)", "for loop", "yield 1", "reply"],
+          ["countdown(3)", "for loop", "nothing left: stop", "reply"],
+        ],
+      },
+      caption: "The loop asks, the generator answers with `yield` and pauses. At the end the loop stops by itself.",
+    },
     "A generator can be endless, because you decide when to stop asking.",
     {
       code: `def even_numbers():

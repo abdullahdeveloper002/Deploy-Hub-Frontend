@@ -7,6 +7,12 @@ const lesson = {
   body: [
     { definition: "A pseudo-element is a keyword added to a selector to style one part of an element, or to create an extra piece that is not in the HTML." },
     "A pseudo-element styles a part of an element, or adds a piece that is not in the HTML. It starts with two colons.",
+    {
+      cells: ["::before", "the content", "::after"],
+      under: ["added by CSS", "from the HTML", "added by CSS"],
+      mark: [0, 2],
+      caption: "`::before` and `::after` add a piece before and after the content of an element. They exist only in the CSS.",
+    },
     "`::before` and `::after` need a `content` value to appear.",
 
     { heading: "Syntax" },

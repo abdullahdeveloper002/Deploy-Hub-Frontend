@@ -9,6 +9,11 @@ const lesson = {
     "A closure is a function that remembers the variables around it, even after the outer function has finished.",
     "It is a simple way to keep data private.",
 
+    {
+      layers: ["makeCounter() scope: count = 0", "returned function: can still read count"],
+      caption: "The inner function keeps its outer scope alive, even after `makeCounter()` has finished.",
+    },
+
     { heading: "Syntax" },
     { syntax: "function outer() {\n  let remembered = value;\n\n  return function inner() {\n    // can read and change remembered\n  };\n}\n\nconst fn = outer();\nfn();" },
     {

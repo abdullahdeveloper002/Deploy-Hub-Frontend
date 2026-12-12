@@ -1,8 +1,8 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
-import { useId } from "react";
+import { ArrowDown, ArrowRight, Check, X } from "lucide-react";
+import { Fragment, useId } from "react";
 import LineChart from "@/modules/learn/components/LineChart";
 import Rich from "@/modules/learn/components/Rich";
-import { LANE_COLOURS, layoutCommits, layoutGraph, layoutTree } from "@/modules/learn/lib/diagram";
+import { LANE_COLOURS, layoutCommits, layoutGraph, layoutSequence, layoutTree } from "@/modules/learn/lib/diagram";
 
 // The pictures inside a lesson (the block kinds are described in content/index.js).
 
@@ -28,7 +28,8 @@ function Flow({ steps, via = [], mark = [] }) {
             </span>
           )}
           <span className={`rounded-lg border px-3 py-1.5 text-center text-sm leading-6 ${mark.includes(i) ? MARKED : PLAIN}`}>
-            {step}
+            {Array.isArray(step) ? step[0] : step}
+            {Array.isArray(step) && <span className="block text-xs leading-5 text-fg-subtle">{step[1]}</span>}
           </span>
         </li>
       ))}
@@ -37,21 +38,101 @@ function Flow({ steps, via = [], mark = [] }) {
 }
 
 // A row of boxes with a small label under each: an array, a stack, a queue.
-function Cells({ cells, mark = [], under = cells.map((_, i) => i) }) {
-  return (
-    <div className="overflow-x-auto">
-      <ol className="mx-auto flex w-max gap-1">
+//   under   text under each box (the index by default)
+//   labels  { 2: "top" } a name above a box, with a little stem (a pointer: left, right, front, i ...)
+//   braces  [[from, to, "window"]] a bracket under boxes from..to
+//   vertical  stack the boxes top to bottom, with the labels on the right
+function Cells({ cells, mark = [], under = cells.map((_, i) => i), labels = {}, braces = [], vertical = false }) {
+  if (vertical) {
+    return (
+      <ol className="mx-auto flex w-max flex-col gap-1">
         {cells.map((cell, i) => (
-          <li key={i} className="flex flex-col items-center gap-1">
+          <li key={i} className="flex items-center gap-3">
             <span
-              className={`flex h-11 min-w-11 items-center justify-center rounded-md border px-2 font-mono text-sm ${mark.includes(i) ? MARKED : PLAIN}`}
+              className={`flex h-10 min-w-28 items-center justify-center rounded-md border px-3 font-mono text-sm ${mark.includes(i) ? MARKED : PLAIN}`}
             >
               {cell}
             </span>
-            <span className="text-xs text-fg-subtle">{under[i]}</span>
+            <span className="w-14 text-xs text-fg-subtle">{under[i]}</span>
+            {labels[i] && <Pill text={labels[i]} side />}
           </li>
         ))}
       </ol>
+    );
+  }
+  const hasLabels = Object.keys(labels).length > 0;
+  const rowOf = (n) => ({ gridRow: n });
+  return (
+    <div className="overflow-x-auto">
+      <ol className="mx-auto grid w-max gap-x-1 gap-y-1" style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(2.75rem, auto))` }}>
+        {cells.map((cell, i) => (
+          <Fragment key={i}>
+            {hasLabels && (
+              <li aria-hidden={!labels[i]} className="flex flex-col items-center" style={{ gridColumn: i + 1, ...rowOf(1) }}>
+                {labels[i] && <Pill text={labels[i]} />}
+              </li>
+            )}
+            <li
+              className={`flex h-11 items-center justify-center rounded-md border px-2 font-mono text-sm ${mark.includes(i) ? MARKED : PLAIN}`}
+              style={{ gridColumn: i + 1, ...rowOf(2) }}
+            >
+              {cell}
+            </li>
+            <li className="text-center text-xs text-fg-subtle" style={{ gridColumn: i + 1, ...rowOf(3) }}>
+              {under[i]}
+            </li>
+          </Fragment>
+        ))}
+        {braces.map(([from, to, text], n) => (
+          <li key={n} className="mt-1 flex flex-col items-center" style={{ gridColumn: `${from + 1} / ${to + 2}`, ...rowOf(4 + n) }}>
+            <span aria-hidden className="h-2 w-full rounded-b-md border-x border-b border-brand/60" />
+            <span className="mt-1 text-xs font-medium text-brand-fg">{text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+// A name tag: above a box with a stem pointing down, or beside it pointing left.
+function Pill({ text, side = false }) {
+  return (
+    <span className={`flex items-center ${side ? "flex-row" : "flex-col"}`}>
+      {side && <span aria-hidden className="h-px w-2 bg-brand" />}
+      <span className="rounded-full border border-brand bg-surface px-2 py-px text-[0.6875rem] font-semibold leading-4 text-brand-fg">{text}</span>
+      {!side && <span aria-hidden className="h-1.5 w-px bg-brand" />}
+    </span>
+  );
+}
+
+// Two or more cards side by side: wrong and right, before and after.
+//   { compare: [{ title, tone: "bad" | "good", lines: ["text with `code`"], code: true }, ...] }
+const TONES = {
+  bad: { box: "border-danger/30", head: "text-danger", icon: X },
+  good: { box: "border-brand/30 bg-brand-soft/40", head: "text-brand-fg", icon: Check },
+  plain: { box: "border-border-strong", head: "text-foreground", icon: null },
+};
+function Compare({ compare }) {
+  return (
+    <div className={`grid gap-3 sm:grid-cols-2 ${compare.length > 2 ? "lg:grid-cols-3" : ""}`}>
+      {compare.map(({ title, tone = "plain", lines, code }, i) => {
+        const { box, head, icon: Icon } = TONES[tone];
+        return (
+          <section key={i} className={`min-w-0 rounded-lg border bg-surface p-3 ${box}`}>
+            <h3 className={`flex items-center gap-1.5 text-sm font-semibold ${head}`}>
+              {Icon && <Icon aria-hidden className="size-4" />}
+              {title}
+            </h3>
+            <ul className={`mt-2 flex flex-col gap-1 text-sm leading-6 text-fg-muted [&_code]:font-mono [&_code]:text-[0.8125rem] [&_code]:text-foreground ${code ? "font-mono text-[0.8125rem] text-foreground" : ""}`}>
+              {lines.map((line, n) => (
+                <li key={n} className="break-words">
+                  {code ? line : <Rich text={line} plain />}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -242,6 +323,56 @@ function CommitGraph({ commits, caption }) {
   );
 }
 
+// Who talks to whom over time: a column for each actor, an arrow for each message.
+function Sequence({ sequence, caption }) {
+  const arrow = useId();
+  const { width, height, actors, steps, lifelineTop } = layoutSequence(sequence);
+  const colour = (i) => LANE_COLOURS[i % LANE_COLOURS.length];
+  return (
+    <Drawing width={width} height={height} label={spoken(caption) ?? "Sequence diagram"}>
+      {actors.map((actor) => (
+        <marker key={actor.name} id={`${arrow}-${actor.colour}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 8 4 0 8Z" style={{ fill: colour(actor.colour) }} />
+        </marker>
+      ))}
+      {actors.map((actor) => (
+        <line key={actor.name} x1={actor.x} x2={actor.x} y1={lifelineTop} y2={height} strokeDasharray="3 5" className="stroke-border-strong" />
+      ))}
+      {steps.map((step) => {
+        const style = { stroke: colour(step.colour) };
+        const end = `url(#${arrow}-${step.colour})`;
+        return (
+          <g key={step.n}>
+            {step.self ? (
+              <path d={`M${step.x1} ${step.y - 8}h26v16h-26`} fill="none" strokeWidth={2} strokeLinecap="round" markerEnd={end} style={style} />
+            ) : (
+              <line x1={step.x1} x2={step.x2} y1={step.y} y2={step.y} strokeWidth={2} strokeLinecap="round" strokeDasharray={step.reply ? "5 4" : undefined} markerEnd={end} style={style} />
+            )}
+            <text
+              x={step.self ? step.x1 + 34 : (step.x1 + step.x2) / 2}
+              y={step.self ? step.y : step.y - 8}
+              dy={step.self ? "0.35em" : undefined}
+              textAnchor={step.self ? "start" : "middle"}
+              fontSize={12}
+              className="fill-foreground"
+            >
+              {step.text}
+            </text>
+          </g>
+        );
+      })}
+      {actors.map((actor) => (
+        <g key={actor.name}>
+          <rect x={actor.x - actor.w / 2} y={0} width={actor.w} height={26} rx={13} strokeWidth={1.5} className="fill-surface" style={{ stroke: colour(actor.colour) }} />
+          <text x={actor.x} y={13} dy="0.35em" textAnchor="middle" fontSize={12} fontWeight={600} className="fill-foreground">
+            {actor.name}
+          </text>
+        </g>
+      ))}
+    </Drawing>
+  );
+}
+
 function Picture({ block }) {
   if (block.flow) return <Flow steps={block.flow} via={block.via} mark={block.mark} />;
   if (block.cells) return <Cells {...block} />;
@@ -250,6 +381,8 @@ function Picture({ block }) {
   if (block.tree) return <Tree {...block} />;
   if (block.graph) return <Graph {...block} />;
   if (block.commits) return <CommitGraph {...block} />;
+  if (block.sequence) return <Sequence {...block} />;
+  if (block.compare) return <Compare compare={block.compare} />;
   return <LineChart {...block.chart} />;
 }
 

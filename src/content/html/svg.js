@@ -9,6 +9,51 @@ const lesson = {
     "An SVG picture is made of shapes and lines, not of coloured dots. The browser draws it again at any size, so it always stays sharp.",
     "You can write an `<svg>` element straight into your HTML. Positions are counted from the top left corner: `x` goes to the right and `y` goes down.",
 
+    {
+      graph: {
+        nodes: {
+          "(0,0)": [
+            0,
+            0
+          ],
+          "(100,0)": [
+            2,
+            0
+          ],
+          "(0,50)": [
+            0,
+            1
+          ],
+          "(100,50)": [
+            2,
+            1
+          ]
+        },
+        edges: [
+          [
+            "(0,0)",
+            "(100,0)"
+          ],
+          [
+            "(0,0)",
+            "(0,50)"
+          ],
+          [
+            "(100,0)",
+            "(100,50)"
+          ],
+          [
+            "(0,50)",
+            "(100,50)"
+          ]
+        ],
+        mark: [
+          "(0,0)"
+        ]
+      },
+      caption: "A picture 100 wide and 50 high. The start is the top left corner. `x` grows to the right and `y` grows downward."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `<svg width="200" height="100" viewBox="0 0 200 100">

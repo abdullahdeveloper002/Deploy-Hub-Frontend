@@ -8,6 +8,22 @@ const lesson = {
     { definition: "To show a list in React, you turn an array of data into an array of elements, usually with `map`. A key is a name that lets React tell the items apart." },
     "`map` runs a function for every item and collects the results. Each element in the list needs a `key` prop. React uses keys to match the old list with the new one when items are added, removed or moved.",
 
+    {
+      compare: [
+        {
+          title: "No key, or the index as key",
+          tone: "bad",
+          lines: ["React warns about a missing key.", "When items move, React can match the wrong ones.", "A text box may keep the wrong text."]
+        },
+        {
+          title: "A stable `id` as key",
+          tone: "good",
+          lines: ["Each item keeps its own identity.", "React matches old and new items correctly.", "Only the items that changed are updated."]
+        }
+      ],
+      caption: "A key tells React which item is which, even when the list changes order."
+    },
+
     { heading: "Syntax" },
     { syntax: "<ul>\n  {items.map((item) => (\n    <li key={item.id}>{item.name}</li>\n  ))}\n</ul>" },
     {

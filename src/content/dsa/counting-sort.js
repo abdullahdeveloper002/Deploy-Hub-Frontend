@@ -9,6 +9,9 @@ const lesson = {
     "Most sorting algorithms compare two items to decide which comes first. Counting sort never compares items with each other. It uses each value as an index in an array of counts.",
     "This can be very fast, but only when the values are whole numbers in a small range, such as test scores from 0 to 100. It does not work directly on decimals or on any text.",
 
+    { cells: [2, 1, 3], under: ["count of 1", "count of 2", "count of 3"], caption: "The counts for `[3, 1, 2, 3, 1, 3]`. The value 1 appears twice, 2 once and 3 three times." },
+    { cells: [1, 1, 2, 3, 3, 3], mark: [0, 1, 5], braces: [[0, 1, "1 twice"], [2, 2, "2 once"], [3, 5, "3 three times"]], caption: "Writing each value out as many times as it was counted gives the sorted list. No two items were compared." },
+
     { heading: "How it works" },
     {
       list: [

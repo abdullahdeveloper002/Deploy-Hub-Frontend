@@ -19,9 +19,11 @@ const lesson = {
       ],
     },
     {
-      cells: ["{", "[", "("],
-      under: ["bottom", "", "top"],
-      mark: [2],
+      cells: ["(", "[", "{"],
+      vertical: true,
+      under: ["", "", "bottom"],
+      labels: { 0: "top" },
+      mark: [0],
       caption: "After reading `{[(`. The next closing bracket must be `)`.",
     },
 

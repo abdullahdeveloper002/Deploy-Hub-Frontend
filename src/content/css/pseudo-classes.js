@@ -7,6 +7,14 @@ const lesson = {
   body: [
     { definition: "A pseudo-class is a keyword added to a selector to pick an element in a certain state or position." },
     "A pseudo-class styles an element in a certain state. It starts with one colon. You do not need to add anything to the HTML.",
+    {
+      cells: ["1", "2", "3", "4"],
+      under: ["li", "li", "li", "li"],
+      labels: { 0: ":first-child", 3: ":last-child" },
+      braces: [[1, 1, ":nth-child(2)"]],
+      mark: [0, 3],
+      caption: "Pseudo-classes can pick an item by where it sits in its list.",
+    },
 
     { heading: "Syntax" },
     { syntax: "selector:pseudo-class {\n  property: value;\n}" },

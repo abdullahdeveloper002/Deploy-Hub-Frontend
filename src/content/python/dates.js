@@ -61,6 +61,15 @@ print(meeting)
 print(meeting.hour)`,
       output: "2027-09-03 14:30:00\n14",
     },
+    {
+      flow: [
+        ["Text", "'03/09/2027 14:30'"],
+        ["datetime object", "a real date and time"],
+        ["Text again", "'03 Sep 2027, 14:30'"],
+      ],
+      via: ["strptime(text, format)", "strftime(format)"],
+      caption: "`strptime` reads text into a date. `strftime` writes a date as text in the shape you choose.",
+    },
     "To get the current moment, use `date.today()` or `datetime.now()`. The result changes every time, so no output is shown.",
     {
       code: `from datetime import date, datetime

@@ -10,8 +10,8 @@ const lesson = {
     "A million items need at most 20 looks. A linear search, which checks one item after another, may need a million.",
 
     { heading: "A search for 42" },
-    { cells: [4, 10, 15, 23, 42, 57], mark: [2], under: ["low", "", "mid", "", "", "high"], caption: "Look 1: 15 is smaller than 42, so drop the left half." },
-    { cells: [4, 10, 15, 23, 42, 57], mark: [4], under: ["", "", "", "low", "mid", "high"], caption: "Look 2: the middle of what is left is 42. Found." },
+    { cells: [4, 10, 15, 23, 42, 57], mark: [2], labels: { 0: "low", 2: "mid", 5: "high" }, caption: "Look 1: 15 is smaller than 42, so drop the left half." },
+    { cells: [4, 10, 15, 23, 42, 57], mark: [4], labels: { 3: "low", 4: "mid", 5: "high" }, caption: "Look 2: the middle of what is left is 42. Found." },
 
     { heading: "How it works" },
     {

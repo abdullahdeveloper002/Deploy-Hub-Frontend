@@ -9,6 +9,19 @@ const lesson = {
     "A normal function runs to the end and returns once. A generator stops at each `yield`, hands out a value and waits. When you ask for the next value, it goes on from the same place, with its variables unchanged.",
     "Calling a generator does not run its code. It gives you a generator object, and each call to `next()` on that object runs the code up to the next `yield`.",
 
+    {
+      sequence: {
+        actors: ["Your code", "Generator"],
+        steps: [
+          ["Your code", "Generator", "next()"],
+          ["Generator", "Your code", "yield 1 (paused)", "reply"],
+          ["Your code", "Generator", "next()"],
+          ["Generator", "Your code", "done: true", "reply"],
+        ],
+      },
+      caption: "The generator runs only when you call `next()`. It pauses at each `yield` and waits.",
+    },
+
     { heading: "Syntax" },
     { syntax: "function* name() {\n  yield first;\n  yield second;\n}\n\nconst gen = name();\ngen.next(); // { value: first, done: false }" },
     {

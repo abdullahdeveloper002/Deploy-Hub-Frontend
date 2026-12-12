@@ -9,6 +9,30 @@ const lesson = {
     "A comment starts with `<!--` and ends with `-->`. It can be on one line or on many lines.",
     "Comments are for people who read the code, including you a few weeks later. You can also use one to switch off part of a page while testing.",
 
+    {
+      compare: [
+        {
+          title: "What you write",
+          code: true,
+          lines: [
+            "<!-- Main menu -->",
+            "<nav>...</nav>",
+            "<!-- <p>Old text</p> -->"
+          ]
+        },
+        {
+          title: "What the visitor sees",
+          tone: "good",
+          lines: [
+            "The menu",
+            "Nothing for the two comments",
+            "The old paragraph is switched off"
+          ]
+        }
+      ],
+      caption: "The browser reads a comment but never shows it. Anyone who opens the page source can still read it."
+    },
+
     { heading: "Syntax" },
     { syntax: "<!-- your note -->" },
     {

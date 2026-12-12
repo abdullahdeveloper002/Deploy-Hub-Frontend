@@ -9,6 +9,33 @@ const lesson = {
     "A short quote sits inside a sentence and uses `<q>`. A long quote stands on its own and uses `<blockquote>`. The browser adds quote marks around `<q>` and normally indents a `<blockquote>`.",
     "`<cite>` marks the title of a work, such as a book, a film or an article. It is for the title, not for the name of a person.",
 
+    {
+      compare: [
+        {
+          title: "q",
+          lines: [
+            "A short quote inside a sentence",
+            "The browser adds the quote marks"
+          ]
+        },
+        {
+          title: "blockquote",
+          lines: [
+            "A long quote that stands on its own",
+            "Shown as an indented block"
+          ]
+        },
+        {
+          title: "cite",
+          lines: [
+            "The title of a work",
+            "A book, a film or an article, not a person"
+          ]
+        }
+      ],
+      caption: "Three elements for three jobs. Choose by the length and the purpose of the words."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `<p>She said <q>short quote</q>.</p>

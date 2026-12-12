@@ -8,6 +8,12 @@ const lesson = {
     { definition: "To share state between components, move it to their closest common parent. The parent passes the value down as a prop. This is called lifting state up." },
     "State inside one component is private. A sibling cannot read it. When two components need the same data, one parent should own it. The children get the value, plus a function to ask for a change.",
 
+    {
+      tree: ["Parent", "Editor", "Preview"],
+      mark: ["Parent"],
+      caption: "`Parent` owns the state. It gives `value` to both children and passes `onChange` to `Editor`."
+    },
+
     { heading: "Syntax" },
     { syntax: "function Parent() {\n  const [value, setValue] = useState(\"\");\n  return (\n    <>\n      <Editor value={value} onChange={setValue} />\n      <Preview value={value} />\n    </>\n  );\n}" },
     {

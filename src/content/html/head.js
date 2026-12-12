@@ -9,6 +9,25 @@ const lesson = {
     "Visitors do not see the head as page content. The browser, search engines and other tools read it.",
     "The head goes inside `<html>`, before `<body>`.",
 
+    {
+      tree: [
+        "html",
+        [
+          "head",
+          "title",
+          "meta",
+          "link",
+          "script"
+        ],
+        [
+          "body",
+          "h1",
+          "p"
+        ]
+      ],
+      caption: "The head holds information for the browser. The body holds what visitors see."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `<head>

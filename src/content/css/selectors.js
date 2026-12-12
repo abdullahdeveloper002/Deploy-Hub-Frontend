@@ -7,6 +7,11 @@ const lesson = {
   body: [
     { definition: "A selector is the part of a CSS rule that says which elements the rule applies to." },
     "You can pick elements in several ways: by tag name, by class, by id, by an attribute, or by where the element sits in the page.",
+    {
+      tree: ["body", ["nav", ["a"], ["a"]], ["main", ["p.red"], ["p"]]],
+      mark: ["a"],
+      caption: "The selector `nav a` picks the two links that sit inside `nav`. The paragraphs in `main` are not picked.",
+    },
 
     { heading: "Syntax" },
     { syntax: "selector {\n  property: value;\n}\n\nfirst-selector, second-selector {\n  property: value;\n}" },

@@ -8,6 +8,20 @@ const lesson = {
     { definition: "State is data that a component remembers between renders. When state changes, React renders the component again and updates the screen." },
     "A normal variable is not enough. Changing it does not tell React to render, and it starts again from the beginning on every render. The `useState` hook solves both problems.",
 
+    {
+      flow: [
+        ["Render", "uses the current state"],
+        ["Event", "a click, a key press"],
+        ["Set state", "asks for a new value"],
+        ["Render again", "a new screen"]
+      ],
+      via: ["the user acts", "you call the setter", "React renders"],
+      mark: [
+        2
+      ],
+      caption: "Calling the setter is what makes React render again."
+    },
+
     { heading: "Syntax" },
     { syntax: "const [value, setValue] = useState(initialValue);" },
     {

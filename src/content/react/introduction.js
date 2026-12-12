@@ -9,6 +9,21 @@ const lesson = {
     "With plain JavaScript, you find elements on the page and change them yourself. With React, you describe what the screen should look like for the data you have now. When the data changes, React updates the page for you.",
     "This course expects that you know some HTML and JavaScript: functions, objects, arrays and arrow functions.",
 
+    {
+      compare: [
+        {
+          title: "Plain JavaScript",
+          lines: ["You find each element yourself.", "You change it step by step.", "You must keep the page in step with your data."]
+        },
+        {
+          title: "React",
+          tone: "good",
+          lines: ["You describe the screen for the data you have now.", "React compares it with the last screen.", "React updates only what changed."]
+        }
+      ],
+      caption: "With React you describe the result. React does the page updates for you."
+    },
+
     { heading: "Syntax" },
     { syntax: "import { createRoot } from \"react-dom/client\";\n\nfunction App() {\n  return <h1>Hello</h1>;\n}\n\ncreateRoot(document.getElementById(\"root\")).render(<App />);" },
     {

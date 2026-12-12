@@ -10,6 +10,9 @@ const lesson = {
     "It is fast and simple, but only correct for some problems.",
     "It works when the best choice now can always be part of a best final answer. To trust a greedy rule you need a reason why that is true, not only a few good tests.",
 
+    { cells: ["1-4", "3-5", "0-6", "5-7", "8-9", "5-9"], mark: [0, 3, 4], under: ["take", "skip", "skip", "take", "take", "skip"], caption: "Meetings sorted by end time. Take a meeting only if it starts after the last one taken has ended. Three meetings fit." },
+    { compare: [{ title: "Greedy: biggest coin first", tone: "bad", lines: ["Coins 4, 3 and 1, amount 6", "4 + 1 + 1 = 3 coins"] }, { title: "Best answer", tone: "good", lines: ["Coins 4, 3 and 1, amount 6", "3 + 3 = 2 coins"] }], caption: "Greedy is not always right. Here the best choice now leads to a worse final answer." },
+
     { heading: "How it works" },
     {
       list: [

@@ -9,6 +9,9 @@ const lesson = {
     "Think of the list as two parts. The left part is sorted. The right part is not sorted yet.",
     "Each pass selects the smallest item on the right and adds it to the end of the left part. At the start, the left part is empty.",
 
+    { cells: [5, 3, 8, 1, 4], mark: [3], labels: { 0: "start", 3: "smallest" }, caption: "First pass over `[5, 3, 8, 1, 4]`. The smallest item is 1, at index 3. It will be swapped with the item at the start." },
+    { cells: [1, 3, 8, 5, 4], mark: [0, 1], braces: [[0, 1, "sorted"], [2, 4, "not sorted yet"]], caption: "After two passes. The left part is sorted for good, and each pass makes it one item longer." },
+
     { heading: "How it works" },
     {
       list: [

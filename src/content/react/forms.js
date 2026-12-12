@@ -8,6 +8,18 @@ const lesson = {
     { definition: "A controlled input is a form field whose value comes from React state. Every change to the field updates the state, and the state is what the field shows." },
     "Because the value is in state, you can check it, change it or use it at any moment. For example, you can disable a button until the field is filled in.",
 
+    {
+      sequence: {
+        actors: ["User", "Input", "State"],
+        steps: [
+          ["User", "Input", "types a letter"],
+          ["Input", "State", "onChange: setText(value)"],
+          ["State", "Input", "render with the new value", "reply"]
+        ]
+      },
+      caption: "In a controlled input, state is the single source of truth for what the field shows."
+    },
+
     { heading: "Syntax" },
     { syntax: "const [text, setText] = useState(\"\");\n\n<input value={text} onChange={(event) => setText(event.target.value)} />" },
     {

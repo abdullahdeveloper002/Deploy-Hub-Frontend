@@ -7,6 +7,13 @@ const lesson = {
   body: [
     { definition: "The `opacity` property sets how see-through a whole element is, from `0` (invisible) to `1` (solid)." },
     "`opacity` fades everything in the element together: the background, the text, the border and all its children. If you only want a see-through background, put the transparency in the colour instead.",
+    {
+      compare: [
+        { title: "opacity: 0.5 on the box", lines: ["The background fades.", "The text fades too.", "Every child fades with it."] },
+        { title: "rgb(0 0 0 / 0.5) as the background", tone: "good", lines: ["Only the background is see-through.", "The text stays fully solid.", "Children are not changed."] },
+      ],
+      caption: "Use `opacity` to fade a whole element. Use an alpha colour to fade only its background.",
+    },
 
     { heading: "Syntax" },
     { syntax: "selector {\n  opacity: number;\n}\n\nselector {\n  background-color: rgb(red green blue / alpha);\n}" },

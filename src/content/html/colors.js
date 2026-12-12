@@ -9,6 +9,27 @@ const lesson = {
     "HTML has no colours of its own. You set them with CSS, often in the `style` attribute. The CSS property is spelled `color`.",
     "A screen makes every colour by mixing red, green and blue light. You can write a colour as a name, a hex code, an `rgb()` value or an `hsl()` value. They are different ways to say the same thing.",
 
+    {
+      cells: [
+        "#",
+        "ff",
+        "63",
+        "47"
+      ],
+      under: [
+        "start",
+        "red",
+        "green",
+        "blue"
+      ],
+      mark: [
+        1,
+        2,
+        3
+      ],
+      caption: "The hex code `#ff6347` is three pairs. Each pair runs from `00` (none) to `ff` (the most), and together they make tomato red."
+    },
+
     { heading: "Syntax" },
     { syntax: "<tagname style=\"color: value; background-color: value;\">" },
     {

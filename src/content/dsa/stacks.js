@@ -9,7 +9,7 @@ const lesson = {
     "A stack is last in, first out, like a pile of plates. You push onto the top and pop from the top.",
     "Stacks power undo buttons, the browser's back button and function calls. In JavaScript an array works well as a stack.",
 
-    { cells: [1, 2, 3], under: ["bottom", "", "top"], mark: [2], caption: "Items go in and out at the top only. 3 came last, so it leaves first." },
+    { cells: [3, 2, 1], vertical: true, under: ["", "", "bottom"], labels: { 0: "top" }, mark: [0], caption: "Items go in and out at the top only. 3 came last, so it leaves first." },
 
     { heading: "The operations of a stack" },
     "A list of what a structure can do, without saying how it is built, is called an abstract data type (ADT).",

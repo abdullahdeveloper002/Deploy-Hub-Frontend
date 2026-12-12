@@ -9,6 +9,28 @@ const lesson = {
     "The tag only makes the space. A script asks the canvas for a drawing tool, called the context, and gives it orders such as fill this rectangle.",
     "A canvas is made of pixels (small coloured dots). After a shape is drawn, the canvas does not remember it as an object. To move something, you clear the area and draw again.",
 
+    {
+      flow: [
+        [
+          "`<canvas>`",
+          "makes an empty space"
+        ],
+        [
+          "`getContext(\"2d\")`",
+          "gives you the drawing tool"
+        ],
+        [
+          "`fillRect`, `arc`, ...",
+          "draw with orders"
+        ],
+        [
+          "Pixels",
+          "nothing is remembered as an object"
+        ]
+      ],
+      caption: "Draw something once and it is only pixels. To move it, clear the canvas and draw again."
+    },
+
     { heading: "Syntax" },
     {
       syntax: `<canvas id="board" width="300" height="150"></canvas>

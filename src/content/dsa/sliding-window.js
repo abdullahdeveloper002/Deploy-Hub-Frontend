@@ -10,6 +10,9 @@ const lesson = {
     "For a window of size `k`, this turns an `O(n × k)` solution into `O(n)`.",
     "A fixed window always has the same size. A flexible window grows and shrinks to keep a rule true, such as no repeated letters.",
 
+    { cells: [2, 1, 5, 1, 3, 2], mark: [0, 1, 2], braces: [[0, 2, "window of 3: sum 8"]], caption: "A window of size 3 over `[2, 1, 5, 1, 3, 2]`. The first sum is worked out once: 2 + 1 + 5 = 8." },
+    { cells: [2, 1, 5, 1, 3, 2], mark: [1, 2, 3], labels: { 0: "leaves", 3: "enters" }, braces: [[1, 3, "sum 8 - 2 + 1 = 7"]], caption: "The window moves one step. The 2 leaves and the 1 enters, so there is no need to add all three items again." },
+
     { heading: "How it works" },
     {
       list: [

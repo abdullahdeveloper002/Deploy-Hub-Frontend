@@ -20,6 +20,14 @@ const lesson = {
     { code: "mkdir my-project\ncd my-project\ngit init" },
     "This creates the hidden `.git` folder. Run `git init` only once per project. Running it again in a folder that is already a repository is not needed.",
 
+    {
+      compare: [
+        { title: "Before git init", lines: ["A normal folder of files", "Git is not watching it", "There is no history yet"] },
+        { title: "After git init", tone: "good", lines: ["The folder has a hidden `.git` folder", "Git tracks changes to your files", "History starts with your first commit"] },
+      ],
+      caption: "`git init` adds the `.git` folder. Your own files do not change.",
+    },
+
     { heading: "Clone an existing repository" },
     "If the project already exists on GitHub, you do not start from nothing. `git clone` downloads a complete copy to your machine: the files, the full history and the link back to the remote.",
     { syntax: "git clone <repository-url>" },

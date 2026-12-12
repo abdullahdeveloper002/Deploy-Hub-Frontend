@@ -9,6 +9,14 @@ const lesson = {
     "There are two kinds. In explicit conversion, you ask for it with `Number()`, `String()` or `Boolean()`. In implicit conversion, JavaScript converts a value by itself, because an operator needs another type.",
     "Conversion does not change the original value. It gives you a new one, so save the result in a variable.",
 
+    {
+      compare: [
+        { title: "Explicit: you ask", lines: ["`Number(\"42\")` gives `42`", "`String(42)` gives `\"42\"`", "`Boolean(\"\")` gives `false`"] },
+        { title: "Implicit: JavaScript decides", lines: ["`\"5\" + 1` gives `\"51\"`", "`\"5\" - 1` gives `4`", "`if (\"hi\")` treats the text as `true`"] },
+      ],
+      caption: "Explicit conversion is a call you write. Implicit conversion happens by itself when two types meet.",
+    },
+
     { heading: "Syntax" },
     { syntax: "Number(value)\nString(value)\nBoolean(value)\n\nparseInt(text, 10)\nparseFloat(text)\nvalue.toString()" },
     {

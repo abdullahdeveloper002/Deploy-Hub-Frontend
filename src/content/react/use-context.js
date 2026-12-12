@@ -8,6 +8,19 @@ const lesson = {
     { definition: "Context lets a component give a value to everything below it, without passing a prop through every level. A component reads that value with `useContext`." },
     "Passing a prop through many components that do not use it is called prop drilling. Context solves it. You create a context, provide a value high in the tree, and read it where you need it.",
 
+    {
+      tree: [
+        "App",
+        [
+          "Layout",
+          ["Sidebar", "Button"],
+          "Content"
+        ]
+      ],
+      mark: ["App", "Button"],
+      caption: "`App` provides a value. `Button` reads it with `useContext`. `Layout` and `Sidebar` pass nothing down."
+    },
+
     { heading: "Syntax" },
     { syntax: "const ThemeContext = createContext(\"light\");\n\n<ThemeContext value=\"dark\">\n  <Page />\n</ThemeContext>\n\nconst theme = useContext(ThemeContext);" },
     {

@@ -20,6 +20,14 @@ const lesson = {
       ],
     },
 
+    {
+      compare: [
+        { title: "Tracked and shared", tone: "good", code: true, lines: ["src/", "README.md", ".gitignore", "package.json"] },
+        { title: "Ignored, stays on your computer", code: true, lines: [".env", "node_modules/", "dist/", ".DS_Store"] },
+      ],
+      caption: "Ignored files stay in your folder. Git never lists them and never commits them.",
+    },
+
     { heading: "Creating a .gitignore file" },
     "Put the file in the root folder of your repository, next to the `.git` folder. Git reads it and skips everything that matches a line in it. Use `#` to start a comment.",
     { code: `touch .gitignore` },

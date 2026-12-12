@@ -9,6 +9,16 @@ const lesson = {
     "Real projects split code into files. Each file is a module: it exports what others may use and imports what it needs.",
     "Write `export function add() {}` in one file and `import { add } from \"./math.js\"` in another.",
 
+    {
+      graph: {
+        nodes: { "main.js": [1, 0], "math.js": [0, 1], "format.js": [2, 1] },
+        edges: [["main.js", "math.js"], ["main.js", "format.js"]],
+        directed: true,
+        mark: ["main.js"],
+      },
+      caption: "`main.js` imports from `math.js` and `format.js`. Each arrow points to the file that exports.",
+    },
+
     { heading: "Syntax" },
     { syntax: "// math.js\nexport const name = value;\nexport default mainThing;\n\n// main.js\nimport mainThing, { name } from \"./math.js\";" },
     {

@@ -9,6 +9,30 @@ const lesson = {
     "An accessible page works for people who use a keyboard instead of a mouse, a screen reader that reads the page aloud, or a large zoom.",
     "Good HTML does much of the work for you. Real buttons, links, headings and labels already behave correctly.",
 
+    {
+      compare: [
+        {
+          title: "A div made to look like a button",
+          tone: "bad",
+          lines: [
+            "The Tab key skips it",
+            "A screen reader reads plain text",
+            "Enter and Space do nothing"
+          ]
+        },
+        {
+          title: "A real button element",
+          tone: "good",
+          lines: [
+            "The Tab key reaches it",
+            "A screen reader says it is a button",
+            "Enter and Space work"
+          ]
+        }
+      ],
+      caption: "Real elements bring keyboard and screen reader support for free."
+    },
+
     { heading: "Syntax" },
     "These are the basic patterns to follow.",
     {

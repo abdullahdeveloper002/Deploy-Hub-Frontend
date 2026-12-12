@@ -32,6 +32,10 @@ const lesson = {
     { heading: "Three ways to use Git" },
     "All three use the same Git underneath, so what you learn in one carries over to the others.",
     {
+      layers: ["Your tool: command line, VS Code or GitHub Desktop", "The same Git program", "Your repository and its history"],
+      caption: "Every tool talks to one Git underneath, so the history is the same whichever one you use.",
+    },
+    {
       table: [
         ["Way", "Good for"],
         ["Command line", "Full control. It works everywhere and is the most powerful"],

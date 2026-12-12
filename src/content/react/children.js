@@ -8,6 +8,11 @@ const lesson = {
     { definition: "`children` is a special prop. It holds whatever you write between the opening and closing tags of a component." },
     "With `children`, a component can be a frame around other content. The frame does not need to know what is inside it.",
 
+    {
+      layers: ["<Box>  the frame, written once", "{children}", "<p>Any content</p>"],
+      caption: "`Box` draws the frame. Whatever you write between its tags arrives as `children`."
+    },
+
     { heading: "Syntax" },
     { syntax: "function Box({ children }) {\n  return <div className=\"box\">{children}</div>;\n}\n\n<Box>\n  <p>Any content</p>\n</Box>" },
     {
