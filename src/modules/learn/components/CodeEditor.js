@@ -139,7 +139,7 @@ export default function CodeEditor({
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <CopyButton value={code} label={common("copyCode")} />
-          <Button size="sm" onClick={reset} disabled={code === initialCode} aria-label={t("reset")} title={t("reset")}>
+          <Button size="sm" onClick={reset} disabled={code === initialCode} aria-label={t("reset")} data-tip={t("reset")}>
             <RotateCcw />
             <span className="hidden @md:inline">{t("reset")}</span>
           </Button>

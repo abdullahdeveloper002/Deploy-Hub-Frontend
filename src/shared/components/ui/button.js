@@ -36,7 +36,7 @@ export function Button({ variant, size, className, type = "button", ...props }) 
 // An icon-only button. `label` is what screen readers announce.
 export function IconButton({ label, className, children, ...props }) {
   return (
-    <Button variant="ghost" size="icon" aria-label={label} title={label} className={className} {...props}>
+    <Button variant="ghost" size="icon" aria-label={label} data-tip={label} className={className} {...props}>
       {children}
     </Button>
   );

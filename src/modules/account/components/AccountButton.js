@@ -63,7 +63,8 @@ export default function AccountButton() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={user.name}
-        title={user.name}
+        // The tip would sit on top of the open menu, so it is off while the menu is open.
+        data-tip={open ? undefined : user.name}
         onClick={() => setOpen((value) => !value)}
         className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand-fg transition-colors hover:bg-brand-soft/70"
       >

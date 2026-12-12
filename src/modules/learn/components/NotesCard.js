@@ -30,7 +30,7 @@ export default function NotesCard({ lessonKey }) {
             setText(event.target.value);
             setNote(lessonKey, event.target.value);
           }}
-          className="min-h-24 w-full resize-y rounded-(--radius-control) border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-fg-faint focus:border-brand focus:outline-none"
+          className="min-h-24 w-full resize-none rounded-(--radius-control) border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-fg-faint focus:border-brand focus:outline-none"
         />
       </div>
     </Card>

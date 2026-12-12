@@ -67,7 +67,7 @@ export default function ChallengeView({ challenge, next }) {
         </Card>
 
         {/* A new challenge starts with its own starter code. */}
-        <CodeEditor key={challenge.id} initialCode={challenge.starter} kind={challenge.kind} onChange={setCode} stacked title={t("task")} />
+        <CodeEditor key={challenge.id} initialCode={challenge.starter} kind={challenge.kind} onChange={setCode} stacked />
 
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary" onClick={check} disabled={state.status === "checking"}>

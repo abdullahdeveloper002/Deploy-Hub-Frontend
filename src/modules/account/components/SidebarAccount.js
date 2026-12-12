@@ -25,7 +25,7 @@ export default function SidebarAccount({ collapsed = false, onNavigate, bordered
           href="/login"
           onClick={onNavigate}
           aria-label={collapsed ? t("login") : undefined}
-          title={collapsed ? t("login") : undefined}
+          data-tip={collapsed ? t("login") : undefined}
           className={`${ROW} ${collapsed ? "size-9 justify-center" : "h-9 w-full gap-2.5 px-2.5"}`}
         >
           <LogIn className="size-[1.0625rem]" />
@@ -47,7 +47,7 @@ export default function SidebarAccount({ collapsed = false, onNavigate, bordered
         type="button"
         onClick={logout}
         aria-label={collapsed ? account("logout") : undefined}
-        title={collapsed ? account("logout") : undefined}
+        data-tip={collapsed ? account("logout") : undefined}
         className={`${ROW} ${collapsed ? "size-9 justify-center" : "h-9 w-full gap-2.5 px-2.5 text-start"}`}
       >
         <LogOut className="size-[1.0625rem]" />

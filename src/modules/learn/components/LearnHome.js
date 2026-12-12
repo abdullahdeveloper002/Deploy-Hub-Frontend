@@ -14,6 +14,9 @@ import { courseStats, resumeHref, streak, useProgress } from "@/modules/learn/li
 import { Container, IconTile, PageHeader } from "@/shared/components/ui/layout";
 import SegmentedControl from "@/shared/components/ui/segmented";
 
+// The "Start here" row is switched off for now. Set this to true to show it again.
+const SHOW_START_HERE = false;
+
 // The order a beginner should take the courses in.
 const PATH = ["html", "css", "javascript", "react", "python", "dsa"];
 
@@ -72,7 +75,8 @@ export default function LearnHome({ initialLayout = "cards" }) {
           />
         </StatGrid>
 
-        <StartHere items={stats} ready={progress.ready} />
+        {/* Switched off: see SHOW_START_HERE at the top of this file. */}
+        {SHOW_START_HERE && <StartHere items={stats} ready={progress.ready} />}
 
         <section aria-labelledby="courses-title" className="@container">
           {/* `relative`: on phones the search results are as wide as this row. */}

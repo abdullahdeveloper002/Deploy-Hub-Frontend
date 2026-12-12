@@ -164,7 +164,7 @@ export function joinProgress(a, b) {
 // A backup file's contents, checked: only the shapes we know, nothing else.
 export function cleanProgress(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;
-  const isDate = (v) => typeof v === "string" && /^d{4}-d{2}-d{2}$/.test(v);
+  const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
   const isKey = (k) => typeof k === "string" && k.length < 80;
   const object = (o) => (o && typeof o === "object" && !Array.isArray(o) ? Object.entries(o) : []);
   const dates = (o) => Object.fromEntries(object(o).filter(([k, v]) => isKey(k) && isDate(v)));

@@ -35,7 +35,7 @@ export default function SegmentedControl({ label, options, value, onChange, clas
             role="radio"
             aria-checked={checked}
             aria-label={option.iconOnly ? option.label : undefined}
-            title={option.iconOnly ? option.label : undefined}
+            data-tip={option.iconOnly ? option.label : undefined}
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={`inline-flex h-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius-control)-0.125rem)] text-sm transition-colors ${

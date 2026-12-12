@@ -476,3 +476,8 @@ html:has(dialog[open]) {
   background: var(--hue);
   box-shadow: 0 0 3px rgb(0 0 0 / 60%);
 }
+
+/* Text boxes keep the size they are given: no drag handle in the corner. */
+textarea {
+  resize: none;
+}

@@ -50,7 +50,7 @@ export default function AppearanceCard() {
           <legend className="float-start mb-3 w-full text-sm font-medium text-foreground">{t("color")}</legend>
           <div className="clear-both grid max-w-sm grid-cols-8 gap-1.5 sm:gap-2">
             {ACCENTS.map((item) => (
-              <label key={item.value} title={t(item.label.toLowerCase())} className="cursor-pointer">
+              <label key={item.value} data-tip={t(item.label.toLowerCase())} className="cursor-pointer">
                 <input
                   type="radio"
                   name="accent"
@@ -73,7 +73,7 @@ export default function AppearanceCard() {
             <button
               ref={ownRef}
               type="button"
-              title={t("own")}
+              data-tip={t("own")}
               aria-label={t("own")}
               aria-haspopup="dialog"
               onClick={() => setBefore(accent)}

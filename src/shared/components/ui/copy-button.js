@@ -23,7 +23,7 @@ export default function CopyButton({ value, label }) {
       type="button"
       onClick={copy}
       aria-label={copied ? t("copied") : (label ?? t("copy"))}
-      title={copied ? t("copied") : (label ?? t("copy"))}
+      data-tip={copied ? t("copied") : (label ?? t("copy"))}
       className="flex size-8 shrink-0 pointer-coarse:size-10 items-center justify-center rounded-(--radius-control) text-fg-muted transition-colors hover:bg-muted hover:text-foreground"
     >
       {copied ? <Check className="size-3.5 text-brand-fg" /> : <Copy className="size-3.5" />}

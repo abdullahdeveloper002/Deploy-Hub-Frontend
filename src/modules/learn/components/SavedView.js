@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import { useCatalog } from "@/modules/learn/components/CatalogProvider";
 import CourseIcon from "@/modules/learn/components/CourseIcon";
 import { lessonHref } from "@/modules/learn/data/paths";
-import { useProgress } from "@/modules/learn/lib/progress";
+import { toggleSaved, useProgress } from "@/modules/learn/lib/progress";
+import { IconButton } from "@/shared/components/ui/button";
 import { Card, CardHeader } from "@/shared/components/ui/card";
 import { Container, IconTile, PageHeader } from "@/shared/components/ui/layout";
 
@@ -39,10 +40,11 @@ export default function SavedView() {
           ) : (
             <ul className="divide-y divide-border">
               {savedItems.map(({ key, course, lesson }) => (
-                <li key={key}>
+                // The row opens the lesson; the bookmark beside it takes the lesson off the list.
+                <li key={key} className="flex items-center gap-2 pe-4 transition-colors hover:bg-muted">
                   <Link
                     href={lessonHref(course.id, lesson.id)}
-                    className="flex items-center gap-4 px-6 py-3 transition-colors hover:bg-muted focus-visible:-outline-offset-2"
+                    className="flex min-w-0 flex-1 items-center gap-4 py-3 ps-6 focus-visible:-outline-offset-2"
                   >
                     <IconTile>
                       <CourseIcon id={course.id} />
@@ -51,8 +53,10 @@ export default function SavedView() {
                       <span className="block truncate text-sm font-medium text-foreground">{lesson.title}</span>
                       <span className="block truncate text-xs text-fg-subtle">{course.name}</span>
                     </span>
-                    <Bookmark className="size-4 shrink-0 fill-current text-brand-fg" aria-hidden="true" />
                   </Link>
+                  <IconButton label={t("saved")} aria-pressed="true" onClick={() => toggleSaved(key)} className="text-brand-fg">
+                    <Bookmark className="fill-current" />
+                  </IconButton>
                 </li>
               ))}
             </ul>

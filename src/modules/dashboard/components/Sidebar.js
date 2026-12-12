@@ -25,6 +25,7 @@ import Topics from "@/modules/learn/components/Topics";
 import { courseHref, parseCoursePath } from "@/modules/learn/data/paths";
 import { continueTarget, courseStats, resumeHref, useProgress } from "@/modules/learn/lib/progress";
 import SidebarAccount from "@/modules/account/components/SidebarAccount";
+import { useAccount } from "@/modules/account/lib/account";
 import Logo from "@/shared/components/Logo";
 import { IconButton, buttonStyles } from "@/shared/components/ui/button";
 import { IconTile } from "@/shared/components/ui/layout";
@@ -34,8 +35,8 @@ import { IconTile } from "@/shared/components/ui/layout";
 const navFor = (courses, t) => [
   { section: "learn", label: t("dashboard"), href: "/dashboard", icon: LayoutGrid, matches: (p) => p === "/dashboard" },
   { section: "learn", label: t("playground"), href: "/dashboard/playground", icon: SquareTerminal },
-  { section: "learn", label: t("challenges"), href: "/dashboard/challenges", icon: Trophy },
-  { section: "learn", label: t("practice"), href: "/dashboard/practice", icon: Repeat },
+  { section: "learn", label: t("challenges"), href: "/dashboard/challenges", icon: Trophy, loginOnly: true },
+  { section: "learn", label: t("practice"), href: "/dashboard/practice", icon: Repeat, loginOnly: true },
   ...courses.map((course) => ({
     section: "courses",
     label: course.name,
@@ -96,7 +97,10 @@ export default function Sidebar({ pathname, onNavigate, onClose, collapsed = fal
   const common = useTranslations("common");
   const { courses } = useCatalog();
   // Kept between renders, so the course icons aren't remounted each time.
-  const nav = useMemo(() => navFor(courses, t), [courses, t]);
+  const { status } = useAccount();
+  // Challenges and Practice are for people who are logged in.
+  const all = useMemo(() => navFor(courses, t), [courses, t]);
+  const nav = useMemo(() => all.filter((item) => !item.loginOnly || status === "in"), [all, status]);
   const progress = useProgress();
   const { next, href: continueHref, started } = continueTarget(progress, courses);
   const continueLabel = !next ? common("openPlayground") : started ? t("continueLearning") : common("startLearning");

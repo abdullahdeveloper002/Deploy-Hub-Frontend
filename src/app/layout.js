@@ -6,6 +6,7 @@ import { directionOf } from "@/i18n/locales";
 import { installScript } from "@/modules/install/lib/install-script";
 import { themeScript } from "@/modules/theme/lib/theme-script";
 import Splash from "@/shared/components/Splash";
+import TooltipHost from "@/shared/components/ui/tooltip-host";
 import "./globals.css";
 
 // The app's two fonts (see globals.css): Poppins for text and headings, Red Hat
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }) {
         <NextIntlClientProvider>
           <Splash />
           {children}
+          <TooltipHost />
         </NextIntlClientProvider>
       </body>
     </html>
