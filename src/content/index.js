@@ -2,6 +2,7 @@
 import "server-only";
 import css from "@/content/css";
 import dsa from "@/content/dsa";
+import git from "@/content/git";
 import html from "@/content/html";
 import javascript from "@/content/javascript";
 import python from "@/content/python";
@@ -24,8 +25,12 @@ import react from "@/content/react";
 //   { graph: { nodes: { A: [0, 0] }, edges: [["A", "B", 4]], directed, mark } }
 //   { chart: { x, series: [["O(n)", values]], xLabel, yLabel } }  up to 5 lines
 //
+// A block of code can name its language: { code, language: "text" } is plain and
+// { code, language: "ignore" } is a .gitignore file. The Git course has no code
+// editor (`playground: false` on the course) and its lessons need no `code`.
+//
 // A lesson reads: definition, short explanation, syntax with its parts, usage,
 // examples, reference table, common mistakes, tip.
-const courses = [html, css, javascript, react, python, dsa];
+const courses = [html, css, javascript, react, python, dsa, git];
 
 export default courses;

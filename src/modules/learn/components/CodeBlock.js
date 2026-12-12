@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { codeLanguage, highlight } from "@/modules/learn/lib/highlight";
 import CopyButton from "@/shared/components/ui/copy-button";
 
-const NAMES = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", python: "Python", terminal: "Terminal" };
+const NAMES = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", python: "Python", terminal: "Terminal", ignore: ".gitignore", text: "Text" };
 const COLOURS = {
   comment: "text-fg-subtle",
   tag: "text-code-keyword",
@@ -17,10 +17,10 @@ const CODE = "overflow-x-auto px-4 py-3 sm:px-6 font-mono text-[0.8125rem] leadi
 
 // Code in a lesson: the language and a copy button on top, the coloured code
 // under it, and what it prints (when there is something to print) at the bottom.
-export default async function CodeBlock({ courseId, code, output }) {
+export default async function CodeBlock({ courseId, code, output, language: named }) {
   const t = await getTranslations("lesson");
   const common = await getTranslations("common");
-  const language = codeLanguage(courseId, code);
+  const language = codeLanguage(courseId, code, named);
 
   return (
     <div dir="ltr" className="overflow-hidden rounded-lg border border-border bg-surface">

@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import css from "@/content/css/index";
 import dsa from "@/content/dsa/index";
+import git from "@/content/git/index";
 import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
 import react from "@/content/react/index";
 import { buildIndex, searchLessons } from "@/modules/learn/lib/search";
 
-const index = buildIndex([html, css, javascript, react, python, dsa]);
+const index = buildIndex([html, css, javascript, react, python, dsa, git]);
 const find = (query, limit) => searchLessons(index, query, limit).map((r) => `${r.courseId}/${r.lessonId}`);
 
 test("every lesson can be found by its own title", () => {

@@ -41,7 +41,7 @@ export default async function LessonBody({ courseId, blocks }) {
             );
           }
           if (block.syntax || block.code) {
-            return <CodeBlock key={i} courseId={courseId} code={block.syntax ?? block.code} output={block.output} />;
+            return <CodeBlock key={i} courseId={courseId} code={block.syntax ?? block.code} output={block.output} language={block.language} />;
           }
           if (DIAGRAM_KINDS.some((kind) => block[kind])) {
             return <Diagram key={i} block={block} />;

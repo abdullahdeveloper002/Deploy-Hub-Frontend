@@ -19,10 +19,12 @@ export function findCourse(courseId) {
 }
 
 // How a lesson's code runs: "web" shows it as a page, "js" and "py" show what
-// it prints, "react" renders components.
+// it prints, "react" renders components. A course with `playground: false` (Git:
+// commands cannot run in a browser) has no editor, so this is null.
 const KINDS = { javascript: "js", dsa: "js", python: "py", react: "react" };
 
 export function runKind(course, lesson) {
+  if (course.playground === false) return null;
   return lesson.kind ?? KINDS[course.id] ?? "web";
 }
 

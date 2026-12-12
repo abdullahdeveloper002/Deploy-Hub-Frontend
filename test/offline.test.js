@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import css from "@/content/css/index";
 import dsa from "@/content/dsa/index";
+import git from "@/content/git/index";
 import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
@@ -19,7 +20,7 @@ test("the service worker reads the same two stores the Save button fills", () =>
 });
 
 test("every lesson is on the list to save, once", () => {
-  const courses = withLessons([html, css, javascript, react, python, dsa]);
+  const courses = withLessons([html, css, javascript, react, python, dsa, git]);
   const paths = lessonPaths(courses);
   assert.equal(paths.length, courses.reduce((total, course) => total + course.lessons.length, 0));
   assert.equal(new Set(paths).size, paths.length);

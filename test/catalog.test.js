@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import css from "@/content/css/index";
 import dsa from "@/content/dsa/index";
+import git from "@/content/git/index";
 import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
@@ -9,7 +10,7 @@ import react from "@/content/react/index";
 import { toCatalog, withLessons } from "@/modules/learn/data/catalog";
 import { parseCoursePath } from "@/modules/learn/data/paths";
 
-const content = [html, css, javascript, react, python, dsa];
+const content = [html, css, javascript, react, python, dsa, git];
 
 test("the browser's course list has every topic and none of the lesson text", () => {
   const full = withLessons(content);

@@ -39,6 +39,19 @@ const LANGUAGES = {
     ["number", /#[0-9a-fA-F]{3,8}\b|-?(?<![\w-])\d*\.?\d+(?:%|[a-z]+)?/],
     ["function", /[\w-]+(?=\()/],
   ]),
+  // Commands typed in a terminal (the Git course): a # comment, a string, a flag
+  // such as -m or --oneline, and the program name at the start of a line.
+  terminal: rules([
+    ["comment", /(?:^|(?<=s))#.*/m],
+    ["string", STRING],
+    ["attr", /(?<=s)--?[A-Za-z][w-]*/],
+    ["keyword", /^[ 	]*(?:git|sudo|brew|winget|mkdir|cd|ls|echo|touch|apt|xcode-select|npm|npx|pip|node|python)(?=s|$)/m],
+  ]),
+  // A .gitignore file: comments, and ! for an exception.
+  ignore: rules([
+    ["comment", /^#.*/m],
+    ["keyword", /^!/m],
+  ]),
   python: rules([
     ["comment", /#.*/],
     ["string", new RegExp(`(?:\\b[rfbRFB]{1,2})?(?:"""[\\s\\S]*?"""|'''[\\s\\S]*?'''|${STRING.source})`)],
@@ -107,7 +120,10 @@ export function highlight(code, language) {
 }
 
 // Which language a lesson example is written in, from its course and its text.
-export function codeLanguage(courseId, code) {
+// A block can name its own with `language` ("text" is plain, "ignore" a .gitignore file).
+export function codeLanguage(courseId, code, language) {
+  if (language) return language;
+  if (courseId === "git") return "terminal";
   if (/^(?:npm|npx|pip|node|python|cd) /.test(code)) return "terminal";
   if (courseId === "python") return "python";
   if (courseId === "react") return "jsx";

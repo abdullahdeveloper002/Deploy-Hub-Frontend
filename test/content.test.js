@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import css from "@/content/css/index";
 import dsa from "@/content/dsa/index";
+import git from "@/content/git/index";
 import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
@@ -10,16 +11,18 @@ import { DIAGRAM_KINDS, layoutGraph, layoutTree } from "@/modules/learn/lib/diag
 
 const KINDS = ["heading", "definition", "syntax", "code", "list", "note", "table", ...DIAGRAM_KINDS];
 
-const lessons = [html, css, javascript, react, python, dsa].flatMap((course) =>
-  course.sections.flatMap((section) => section.lessons.map((lesson) => ({ at: `${course.id}/${lesson.id}`, lesson }))),
+const lessons = [html, css, javascript, react, python, dsa, git].flatMap((course) =>
+  course.sections.flatMap((section) =>
+    section.lessons.map((lesson) => ({ at: `${course.id}/${lesson.id}`, lesson, tryIt: course.playground !== false })),
+  ),
 );
 
-test("every lesson has a unique id, code to try and a quiz with valid answers", () => {
+test("every lesson has a unique id, code to try (when its course has an editor) and a quiz with valid answers", () => {
   const seen = new Set();
-  for (const { at, lesson } of lessons) {
+  for (const { at, lesson, tryIt } of lessons) {
     assert.ok(!seen.has(at), `${at} is listed twice`);
     seen.add(at);
-    assert.ok(lesson.title && lesson.minutes > 0 && lesson.body.length && lesson.code && lesson.quiz.length, at);
+    assert.ok(lesson.title && lesson.minutes > 0 && lesson.body.length && (lesson.code || !tryIt) && lesson.quiz.length, at);
     for (const { question, options, answer, why } of lesson.quiz) {
       assert.ok(question && why && options.length > 1, `${at}: ${question}`);
       assert.ok(Number.isInteger(answer) && answer >= 0 && answer < options.length, `${at}: ${question}`);

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import css from "@/content/css/index";
 import dsa from "@/content/dsa/index";
+import git from "@/content/git/index";
 import html from "@/content/html/index";
 import javascript from "@/content/javascript/index";
 import python from "@/content/python/index";
@@ -12,11 +13,11 @@ const join = (pieces) => pieces.map((piece) => piece.text).join("");
 const typed = (code, language) => highlight(code, language).filter((p) => p.type).map((p) => `${p.type}:${p.text}`);
 
 test("colouring never changes the code of any lesson", () => {
-  for (const course of [html, css, javascript, react, python, dsa]) {
+  for (const course of [html, css, javascript, react, python, dsa, git]) {
     for (const lesson of course.sections.flatMap((section) => section.lessons)) {
       for (const block of lesson.body) {
         const code = block.syntax ?? block.code;
-        if (code) assert.equal(join(highlight(code, codeLanguage(course.id, code))), code, `${course.id}/${lesson.id}`);
+        if (code) assert.equal(join(highlight(code, codeLanguage(course.id, code, block.language))), code, `${course.id}/${lesson.id}`);
       }
     }
   }
